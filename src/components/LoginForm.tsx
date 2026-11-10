@@ -1,39 +1,56 @@
 import { useState, type FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router'
-import { iniciarSesion } from '../sesion'
+import { iniciarSesionServidor } from '../api'
+import { guardarSesion } from '../sesion'
 import './Formulario.css'
 
 // Tarjeta con el formulario de acceso.
-// Si el usuario y la contraseña son correctos, lleva a la página del garaje.
+// Envía email y contraseña al servidor; si son correctos, lleva a la página del garaje.
 function LoginForm() {
-  const [usuario, setUsuario] = useState('')
-  const [contrasena, setContrasena] = useState('')
-  const [error, setError] = useState(false)
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
+  const [enviando, setEnviando] = useState(false)
+  // Texto del error a mostrar; vacío si no hay error
+  const [error, setError] = useState('')
   const navigate = useNavigate()
 
-  function enviarFormulario(evento: FormEvent) {
+  async function enviarFormulario(evento: FormEvent) {
     evento.preventDefault()
+    setEnviando(true)
+    setError('')
 
-    if (iniciarSesion(usuario, contrasena)) {
-      navigate('/garaje')
-    } else {
-      setError(true)
+    try {
+      const correcto = await iniciarSesionServidor({ email, password })
+
+      if (correcto) {
+        guardarSesion(email)
+        navigate('/garaje')
+      } else {
+        setError('Email o contraseña incorrectos')
+      }
+    } catch (excepcion) {
+      // fetch falla si no hay conexión o el servidor no responde
+      console.error(excepcion)
+      setError('No se ha podido conectar con el servidor')
     }
+
+    setEnviando(false)
   }
 
   return (
     <form className="formulario" onSubmit={enviarFormulario}>
       <h2 className="formulario-titulo">Acceso a tu cuenta</h2>
 
-      <label className="formulario-etiqueta" htmlFor="usuario">
-        Usuario
+      <label className="formulario-etiqueta" htmlFor="email">
+        Email
       </label>
       <input
         className="formulario-input"
-        id="usuario"
-        type="text"
-        value={usuario}
-        onChange={(evento) => setUsuario(evento.target.value)}
+        id="email"
+        type="email"
+        required
+        value={email}
+        onChange={(evento) => setEmail(evento.target.value)}
       />
 
       <label className="formulario-etiqueta" htmlFor="contrasena">
@@ -43,14 +60,16 @@ function LoginForm() {
         className="formulario-input"
         id="contrasena"
         type="password"
-        value={contrasena}
-        onChange={(evento) => setContrasena(evento.target.value)}
+        required
+        value={password}
+        onChange={(evento) => setPassword(evento.target.value)}
       />
 
-      {error && <p className="formulario-error">Usuario o contraseña incorrectos</p>}
+      {error && <p className="formulario-error">{error}</p>}
 
-      <button className="boton boton-principal" type="submit">
-        Iniciar sesión
+      {/* Desactivado mientras se espera la respuesta para evitar envíos repetidos */}
+      <button className="boton boton-principal" type="submit" disabled={enviando}>
+        {enviando ? 'Entrando...' : 'Iniciar sesión'}
       </button>
 
       <p className="formulario-texto">

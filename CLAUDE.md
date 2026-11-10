@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Proyecto
 
-CoidaCar es una aplicación web para registrar el mantenimiento de vehículos. Se está construyendo poco a poco: de momento existen las pantallas de inicio de sesión, registro y «Mi garaje». Solo funciona el inicio de sesión; el resto es únicamente visual.
+CoidaCar es una aplicación web para registrar el mantenimiento de vehículos. Se está construyendo poco a poco: de momento existen las pantallas de inicio de sesión, registro y «Mi garaje». El inicio de sesión y el registro funcionan contra el servidor; «Mi garaje» es únicamente visual.
 
 - `frontend/`: React + TypeScript con Vite.
 - `backend/` (previsto, aún no existe): Java con Spring Boot.
@@ -31,7 +31,7 @@ Todavía no hay tests. La herramienta prevista es **Vitest**; consulta antes de 
 ## Arquitectura del frontend
 
 - La navegación usa **React Router** (paquete `react-router`). Las rutas están definidas en `App.tsx`: `/` (login), `/registro` y `/garaje`. Para enlazar páginas se usa `<Link to="...">`, no `<a href>`.
-- Sesión simulada (todavía no hay backend) en `src/sesion.ts`: el único usuario válido es `admin` / `admin`, y la sesión se guarda en `localStorage`. Las páginas privadas comprueban `haySesion()` y, si no hay sesión, redirigen a `/` con `<Navigate>`. El `Header` muestra «Mi garaje» y «Cerrar sesión» solo cuando hay sesión; usa `useLocation()` para volver a dibujarse al cambiar de página.
+- Las llamadas al servidor (`https://coidacar-frmo.onrender.com`) están en `src/api.ts`: `POST /auth/registro` y `POST /auth/login` (body `{ email, password }`). `src/sesion.ts` solo recuerda en `localStorage` que hay sesión (guarda el email). Las páginas privadas comprueban `haySesion()` y, si no hay sesión, redirigen a `/` con `<Navigate>`. El `Header` muestra «Mi garaje» y «Cerrar sesión» solo cuando hay sesión; usa `useLocation()` para volver a dibujarse al cambiar de página.
 - `src/pages/`: una página por ruta. Cada página envuelve su formulario en `PaginaConFoto`.
 - `src/components/PaginaConFoto.tsx`: plantilla común con el título y el subtítulo a la izquierda, el formulario (que recibe como `children`) debajo, y la foto a la derecha. Las páginas nuevas de este tipo deben reutilizarla.
 - `src/components/Formulario.css`: estilos compartidos por todos los formularios (`formulario-*`). Los botones (`boton`, `boton-principal`) son globales y están en `src/index.css`. Para poner dos campos en la misma línea se usa `formulario-fila` con un `formulario-campo` por cada campo.

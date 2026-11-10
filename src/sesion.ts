@@ -1,16 +1,12 @@
-// Funciones para gestionar la sesión del usuario.
-// De momento no hay backend: el único usuario válido es admin / admin
-// y la sesión se guarda en el localStorage del navegador.
+// Funciones para gestionar la sesión del usuario en el navegador.
+// El servidor comprueba el email y la contraseña (ver api.ts);
+// aquí solo se recuerda que hay una sesión iniciada, usando localStorage.
 
 const CLAVE_SESION = 'coidacar-sesion'
 
-// Comprueba el usuario y la contraseña. Si son correctos guarda la sesión y devuelve true.
-export function iniciarSesion(usuario: string, contrasena: string): boolean {
-  if (usuario === 'admin' && contrasena === 'admin') {
-    localStorage.setItem(CLAVE_SESION, usuario)
-    return true
-  }
-  return false
+// Guarda la sesión con el email del usuario que ha entrado.
+export function guardarSesion(email: string) {
+  localStorage.setItem(CLAVE_SESION, email)
 }
 
 export function cerrarSesion() {
