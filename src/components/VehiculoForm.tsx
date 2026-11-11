@@ -139,9 +139,9 @@ function VehiculoForm() {
             onChange={(evento) => setTipoVehiculo(evento.target.value)}
           >
             <option value="">Selecciona...</option>
-            <option value="Turismo">Coche</option>
-            <option value="Motocicleta">Moto</option>
-            <option value="Furgoneta">Furgoneta</option>
+            <option value="TURISMO">Coche</option>
+            <option value="MOTOCICLETA">Moto</option>
+            <option value="FURGONETA">Furgoneta</option>
           </select>
         </div>
 

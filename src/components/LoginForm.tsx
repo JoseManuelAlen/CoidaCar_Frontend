@@ -29,10 +29,10 @@ function LoginForm() {
     setError('')
 
     try {
-      const correcto = await iniciarSesionServidor({ email, password })
+      const token = await iniciarSesionServidor({ email, password })
 
-      if (correcto) {
-        guardarSesion(email)
+      if (token) {
+        guardarSesion(email, token)
         navigate('/garaje')
       } else {
         setError('Email o contraseña incorrectos')

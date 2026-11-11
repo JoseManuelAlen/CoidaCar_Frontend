@@ -1,5 +1,7 @@
 // Funciones para comunicarse con el servidor (backend en Render conectado a Supabase).
 
+import { obtenerToken } from './sesion'
+
 const URL_REGISTRO = 'https://coidacar-frmo.onrender.com/auth/registro'
 const URL_LOGIN = 'https://coidacar-frmo.onrender.com/auth/login'
 const URL_COCHES = 'https://coidacar-frmo.onrender.com/coches'
@@ -33,16 +35,23 @@ export type Credenciales = {
 }
 
 // Envía el email y la contraseña al servidor.
-// Devuelve true si son correctos y false si el servidor los rechaza.
+// Si son correctos, el servidor responde con un token (algo como { "token": "eyJ..." })
+// que hay que enviar después en las peticiones protegidas, como añadir un vehículo.
+// Devuelve el token, o null si el servidor rechaza los datos.
 // Si no se puede contactar con el servidor, fetch lanza una excepción.
-export async function iniciarSesionServidor(credenciales: Credenciales): Promise<boolean> {
+export async function iniciarSesionServidor(credenciales: Credenciales): Promise<string | null> {
   const respuesta = await fetch(URL_LOGIN, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(credenciales),
   })
 
-  return respuesta.ok
+  if (!respuesta.ok) {
+    return null
+  }
+
+  const datos = await respuesta.json()
+  return datos.token
 }
 
 // Datos que se envían al añadir un vehículo.
@@ -59,15 +68,41 @@ export type NuevoVehiculo = {
 }
 
 // Envía los datos del vehículo en formato JSON.
+// Esta ruta está protegida: hay que mandar el token del login en la cabecera
+// Authorization; sin él, el servidor responde 401 (Unauthorized).
 // Si el servidor responde con un error, lanza una excepción.
 export async function anadirVehiculo(vehiculo: NuevoVehiculo): Promise<void> {
   const respuesta = await fetch(URL_COCHES, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${obtenerToken()}`,
+    },
     body: JSON.stringify(vehiculo),
   })
 
   if (!respuesta.ok) {
     throw new Error(`Error del servidor: ${respuesta.status}`)
   }
+}
+
+// Vehículo tal como lo devuelve el servidor: los mismos datos que se envían al añadirlo
+// y, además, el identificador que le asigna la base de datos.
+export type Vehiculo = NuevoVehiculo & {
+  id: number
+}
+
+// Pide al servidor los vehículos del usuario que ha iniciado sesión.
+// El servidor sabe de qué usuario se trata gracias al token.
+// Si el servidor responde con un error, lanza una excepción.
+export async function obtenerVehiculos(): Promise<Vehiculo[]> {
+  const respuesta = await fetch(URL_COCHES, {
+    headers: { Authorization: `Bearer ${obtenerToken()}` },
+  })
+
+  if (!respuesta.ok) {
+    throw new Error(`Error del servidor: ${respuesta.status}`)
+  }
+
+  return respuesta.json()
 }

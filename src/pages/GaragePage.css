@@ -92,6 +92,48 @@
   color: var(--color-texto-suave);
 }
 
+/* Rejilla con las tarjetas de los vehículos: tantas columnas como quepan */
+.garaje-lista {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.garaje-tarjeta {
+  background-color: var(--color-blanco);
+  border: 1px solid var(--color-borde);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.06);
+}
+
+.garaje-tarjeta-titulo {
+  font-family: var(--fuente-titulo);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.garaje-tarjeta-version {
+  color: var(--color-texto-suave);
+  margin-top: 4px;
+}
+
+/* Matrícula destacada en una etiqueta verde claro */
+.garaje-tarjeta-matricula {
+  display: inline-block;
+  margin: 16px 0 12px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background-color: var(--color-verde-claro);
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.garaje-tarjeta-datos {
+  font-size: 15px;
+  color: var(--color-texto-suave);
+}
+
 /* En móvil el botón va debajo del texto y ocupa todo el ancho */
 @media (max-width: 768px) {
   .garaje {
