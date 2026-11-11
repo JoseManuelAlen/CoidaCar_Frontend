@@ -36,7 +36,7 @@ function VehiculoForm() {
         tipoVehiculo,
         tipoCombustible,
         fechaMatriculacion,
-        kilometraje: Number(kilometraje),
+        kilometrajeActual: Number(kilometraje),
       })
       setExito(true)
       // Tras 2 segundos mostrando el mensaje, volvemos al garaje

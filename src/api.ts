@@ -55,7 +55,7 @@ export type NuevoVehiculo = {
   tipoVehiculo: string
   tipoCombustible: string
   fechaMatriculacion: string // formato AAAA-MM-DD, el que da el campo de fecha
-  kilometraje: number
+  kilometrajeActual: number
 }
 
 // Envía los datos del vehículo en formato JSON.
