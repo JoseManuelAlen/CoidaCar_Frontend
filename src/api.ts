@@ -48,11 +48,14 @@ export async function iniciarSesionServidor(credenciales: Credenciales): Promise
 // Datos que se envían al añadir un vehículo.
 export type NuevoVehiculo = {
   matricula: string
+  numeroBastidor: string
   marca: string
   modelo: string
   version: string
   tipoVehiculo: string
-  combustible: string
+  tipoCombustible: string
+  fechaMatriculacion: string // formato AAAA-MM-DD, el que da el campo de fecha
+  kilometraje: number
 }
 
 // Envía los datos del vehículo en formato JSON.

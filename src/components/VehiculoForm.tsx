@@ -7,11 +7,15 @@ import './Formulario.css'
 // Envía los datos al servidor y, si todo va bien, vuelve a «Mi garaje».
 function VehiculoForm() {
   const [matricula, setMatricula] = useState('')
+  const [numeroBastidor, setNumeroBastidor] = useState('')
   const [marca, setMarca] = useState('')
   const [modelo, setModelo] = useState('')
   const [version, setVersion] = useState('')
   const [tipoVehiculo, setTipoVehiculo] = useState('')
-  const [combustible, setCombustible] = useState('')
+  const [tipoCombustible, setTipoCombustible] = useState('')
+  const [fechaMatriculacion, setFechaMatriculacion] = useState('')
+  // Se guarda como texto mientras se escribe y se convierte a número al enviar
+  const [kilometraje, setKilometraje] = useState('')
   const [enviando, setEnviando] = useState(false)
   const [exito, setExito] = useState(false)
   const [error, setError] = useState(false)
@@ -23,7 +27,17 @@ function VehiculoForm() {
     setError(false)
 
     try {
-      await anadirVehiculo({ matricula, marca, modelo, version, tipoVehiculo, combustible })
+      await anadirVehiculo({
+        matricula,
+        numeroBastidor,
+        marca,
+        modelo,
+        version,
+        tipoVehiculo,
+        tipoCombustible,
+        fechaMatriculacion,
+        kilometraje: Number(kilometraje),
+      })
       setExito(true)
       // Tras 2 segundos mostrando el mensaje, volvemos al garaje
       setTimeout(() => navigate('/garaje'), 2000)
@@ -38,17 +52,36 @@ function VehiculoForm() {
     <form className="formulario" onSubmit={enviarFormulario}>
       <h2 className="formulario-titulo">Añade un vehículo</h2>
 
-      <label className="formulario-etiqueta" htmlFor="matricula">
-        Matrícula
-      </label>
-      <input
-        className="formulario-input"
-        id="matricula"
-        type="text"
-        required
-        value={matricula}
-        onChange={(evento) => setMatricula(evento.target.value)}
-      />
+      {/* Matrícula y Número de bastidor en la misma línea */}
+      <div className="formulario-fila">
+        <div className="formulario-campo">
+          <label className="formulario-etiqueta" htmlFor="matricula">
+            Matrícula
+          </label>
+          <input
+            className="formulario-input"
+            id="matricula"
+            type="text"
+            required
+            value={matricula}
+            onChange={(evento) => setMatricula(evento.target.value)}
+          />
+        </div>
+
+        <div className="formulario-campo">
+          <label className="formulario-etiqueta" htmlFor="numero-bastidor">
+            Número de bastidor
+          </label>
+          <input
+            className="formulario-input"
+            id="numero-bastidor"
+            type="text"
+            required
+            value={numeroBastidor}
+            onChange={(evento) => setNumeroBastidor(evento.target.value)}
+          />
+        </div>
+      </div>
 
       {/* Marca y Modelo en la misma línea */}
       <div className="formulario-fila">
@@ -112,15 +145,15 @@ function VehiculoForm() {
         </div>
 
         <div className="formulario-campo">
-          <label className="formulario-etiqueta" htmlFor="combustible">
-            Combustible
+          <label className="formulario-etiqueta" htmlFor="tipo-combustible">
+            Tipo de combustible
           </label>
           <select
             className="formulario-input"
-            id="combustible"
+            id="tipo-combustible"
             required
-            value={combustible}
-            onChange={(evento) => setCombustible(evento.target.value)}
+            value={tipoCombustible}
+            onChange={(evento) => setTipoCombustible(evento.target.value)}
           >
             <option value="">Selecciona...</option>
             <option value="Gasolina">Gasolina</option>
@@ -128,6 +161,38 @@ function VehiculoForm() {
             <option value="Híbrido">Híbrido</option>
             <option value="Eléctrico">Eléctrico</option>
           </select>
+        </div>
+      </div>
+
+      {/* Fecha de matriculación y Kilometraje en la misma línea */}
+      <div className="formulario-fila">
+        <div className="formulario-campo">
+          <label className="formulario-etiqueta" htmlFor="fecha-matriculacion">
+            Fecha de matriculación
+          </label>
+          <input
+            className="formulario-input"
+            id="fecha-matriculacion"
+            type="date"
+            required
+            value={fechaMatriculacion}
+            onChange={(evento) => setFechaMatriculacion(evento.target.value)}
+          />
+        </div>
+
+        <div className="formulario-campo">
+          <label className="formulario-etiqueta" htmlFor="kilometraje">
+            Kilometraje
+          </label>
+          <input
+            className="formulario-input"
+            id="kilometraje"
+            type="number"
+            min="0"
+            required
+            value={kilometraje}
+            onChange={(evento) => setKilometraje(evento.target.value)}
+          />
         </div>
       </div>
 
