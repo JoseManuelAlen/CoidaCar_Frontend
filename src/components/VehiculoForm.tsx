@@ -139,8 +139,9 @@ function VehiculoForm() {
             onChange={(evento) => setTipoVehiculo(evento.target.value)}
           >
             <option value="">Selecciona...</option>
-            <option value="Coche">Coche</option>
-            <option value="Moto">Moto</option>
+            <option value="Turismo">Coche</option>
+            <option value="Motocicleta">Moto</option>
+            <option value="Furgoneta">Furgoneta</option>
           </select>
         </div>
 
@@ -156,10 +157,13 @@ function VehiculoForm() {
             onChange={(evento) => setTipoCombustible(evento.target.value)}
           >
             <option value="">Selecciona...</option>
-            <option value="Gasolina">Gasolina</option>
-            <option value="Diésel">Diésel</option>
-            <option value="Híbrido">Híbrido</option>
-            <option value="Eléctrico">Eléctrico</option>
+            <option value="GASOLINA">Gasolina</option>
+            <option value="DIESEL">Diésel</option>
+            <option value="HIBRIDO">Híbrido</option>
+            <option value="ELECTRICO">Eléctrico</option>
+            <option value="GLP">Gas</option>
+            <option value="GNC">GNC</option>
+            <option value="OTRO">Otro</option>
           </select>
         </div>
       </div>
