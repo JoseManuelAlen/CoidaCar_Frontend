@@ -2,6 +2,7 @@
 
 const URL_REGISTRO = 'https://coidacar-frmo.onrender.com/auth/registro'
 const URL_LOGIN = 'https://coidacar-frmo.onrender.com/auth/login'
+const URL_COCHES = 'https://coidacar-frmo.onrender.com/coches'
 
 // Datos que se envían al registrar un usuario (columnas de la base de datos).
 export type NuevoUsuario = {
@@ -42,4 +43,28 @@ export async function iniciarSesionServidor(credenciales: Credenciales): Promise
   })
 
   return respuesta.ok
+}
+
+// Datos que se envían al añadir un vehículo.
+export type NuevoVehiculo = {
+  matricula: string
+  marca: string
+  modelo: string
+  version: string
+  tipoVehiculo: string
+  combustible: string
+}
+
+// Envía los datos del vehículo en formato JSON.
+// Si el servidor responde con un error, lanza una excepción.
+export async function anadirVehiculo(vehiculo: NuevoVehiculo): Promise<void> {
+  const respuesta = await fetch(URL_COCHES, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(vehiculo),
+  })
+
+  if (!respuesta.ok) {
+    throw new Error(`Error del servidor: ${respuesta.status}`)
+  }
 }

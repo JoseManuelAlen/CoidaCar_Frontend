@@ -3,6 +3,7 @@ import Header from './components/Header'
 import LoginPage from './pages/LoginPage'
 import RegisterPage from './pages/RegisterPage'
 import GaragePage from './pages/GaragePage'
+import NuevoVehiculoPage from './pages/NuevoVehiculoPage'
 
 // Componente principal: muestra la cabecera y la página que toca según la URL
 function App() {
@@ -13,6 +14,7 @@ function App() {
         <Route path="/" element={<LoginPage />} />
         <Route path="/registro" element={<RegisterPage />} />
         <Route path="/garaje" element={<GaragePage />} />
+        <Route path="/garaje/nuevo-vehiculo" element={<NuevoVehiculoPage />} />
       </Routes>
     </BrowserRouter>
   )

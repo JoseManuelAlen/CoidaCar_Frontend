@@ -1,10 +1,12 @@
-import { Navigate } from 'react-router'
+import { Navigate, useNavigate } from 'react-router'
 import { haySesion } from '../sesion'
 import './GaragePage.css'
 
 // Página "Mi garaje": se muestra después de iniciar sesión.
-// Por ahora no hay vehículos y el botón "Añadir vehículo" todavía no hace nada.
+// Por ahora no se muestran vehículos; el botón "Añadir vehículo" lleva al formulario.
 function GaragePage() {
+  const navigate = useNavigate()
+
   // Si no hay sesión iniciada, volvemos al login
   if (!haySesion()) {
     return <Navigate to="/" replace />
@@ -23,7 +25,11 @@ function GaragePage() {
           </p>
         </div>
 
-        <button className="boton boton-principal garaje-boton" type="button">
+        <button
+          className="boton boton-principal garaje-boton"
+          type="button"
+          onClick={() => navigate('/garaje/nuevo-vehiculo')}
+        >
           Añadir vehículo
         </button>
       </div>

@@ -16,6 +16,15 @@ function LoginForm() {
 
   async function enviarFormulario(evento: FormEvent) {
     evento.preventDefault()
+
+    // Acceso de prueba solo en local (npm run dev): no consulta al servidor.
+    // import.meta.env.DEV es false en el build de producción, así que allí no funciona.
+    if (import.meta.env.DEV && email === 'admin@admin.com' && password === 'admin') {
+      guardarSesion(email)
+      navigate('/garaje')
+      return
+    }
+
     setEnviando(true)
     setError('')
 
