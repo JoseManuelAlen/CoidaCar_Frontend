@@ -89,7 +89,7 @@ export async function anadirVehiculo(vehiculo: NuevoVehiculo): Promise<void> {
 // Vehículo tal como lo devuelve el servidor: los mismos datos que se envían al añadirlo
 // y, además, el identificador que le asigna la base de datos.
 export type Vehiculo = NuevoVehiculo & {
-  id: number
+  idCoche: number
 }
 
 // Pide al servidor los vehículos del usuario que ha iniciado sesión.
@@ -105,4 +105,17 @@ export async function obtenerVehiculos(): Promise<Vehiculo[]> {
   }
 
   return respuesta.json()
+}
+
+// Elimina un vehículo del usuario a partir de su identificador.
+// Si el servidor responde con un error, lanza una excepción.
+export async function eliminarVehiculo(id: number): Promise<void> {
+  const respuesta = await fetch(`${URL_COCHES}/${id}`, {
+    method: 'DELETE',
+    headers: { Authorization: `Bearer ${obtenerToken()}` },
+  })
+
+  if (!respuesta.ok) {
+    throw new Error(`Error del servidor: ${respuesta.status}`)
+  }
 }

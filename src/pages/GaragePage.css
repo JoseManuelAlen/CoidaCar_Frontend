@@ -105,6 +105,47 @@
   border-radius: 16px;
   padding: 24px;
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.06);
+  /* Datos a la izquierda y botones a la derecha */
+  display: flex;
+  gap: 12px;
+}
+
+/* Columna de la izquierda con los datos; ocupa todo el espacio que sobra */
+.garaje-tarjeta-contenido {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Columna de la derecha con los botones, uno debajo de otro */
+.garaje-tarjeta-acciones {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+/* Botón cuadrado que solo contiene un icono */
+.garaje-icono {
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 8px;
+  background-color: transparent;
+  color: var(--color-texto-suave);
+  cursor: pointer;
+}
+
+.garaje-icono:hover {
+  background-color: var(--color-verde-claro);
+  color: var(--color-verde);
+}
+
+/* La papelera se pone roja al pasar el ratón, porque borra */
+.garaje-icono-eliminar:hover {
+  color: var(--color-error);
 }
 
 .garaje-tarjeta-titulo {
