@@ -1,12 +1,15 @@
-import PaginaConFoto from '../components/PaginaConFoto'
+import PaginaLibro from '../components/PaginaLibro'
 import RegisterForm from '../components/RegisterForm'
 
 // Página de registro de un nuevo usuario
 function RegisterPage() {
   return (
-    <PaginaConFoto>
+    <PaginaLibro
+      titulo="Abre tu libro"
+      subtitulo="Crea tu cuenta y guarda tus vehículos en un solo lugar."
+    >
       <RegisterForm />
-    </PaginaConFoto>
+    </PaginaLibro>
   )
 }
 

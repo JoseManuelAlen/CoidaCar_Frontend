@@ -1,79 +1,116 @@
-.header {
-  border-bottom: 1px solid var(--color-borde);
+/* Cabecera: franja burdeos, como la tapa del libro de revisiones */
+.cabecera {
+  background-color: var(--color-tapa);
+  color: var(--color-hoja);
 }
 
-.header-contenido {
+.cabecera-contenido {
   max-width: 1200px;
+  height: 72px;
   margin: 0 auto;
-  padding: 12px 24px;
+  padding: 0 24px;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 16px;
 }
 
-.header-marca {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.header-logo {
-  width: 36px;
-  height: 36px;
-  border-radius: 8px;
-  background-color: var(--color-verde);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.header-nombre {
-  font-size: 22px;
-  font-weight: 600;
-  color: var(--color-texto);
-}
-
-.header-menu {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-/* Enlace "MI GARAJE" con forma de pastilla */
-.header-enlace {
-  padding: 6px 12px;
-  border: 1px solid var(--color-borde);
-  border-radius: 999px;
-  font-size: 12px;
-  font-weight: 600;
+/* La marca, en mayúsculas espaciadas como el rótulo de una tapa */
+.cabecera-marca {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   text-decoration: none;
-  color: var(--color-texto);
+  color: var(--color-hoja);
 }
 
-.header-salir {
-  height: 36px;
+.cabecera-menu {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 100%;
+}
+
+/* Enlaces del menú: texto blanco con una raya debajo en la página actual */
+.cabecera-enlace {
+  height: 100%;
+  display: flex;
+  align-items: center;
   padding: 0 14px;
-  border: 1px solid var(--color-borde);
-  border-radius: 999px;
-  background-color: var(--color-fondo);
-  font-family: var(--fuente-texto);
-  font-size: 14px;
+  border: none;
+  border-bottom: 3px solid transparent;
+  border-top: 3px solid transparent;
+  background: none;
+  font-family: var(--fuente);
+  font-size: 15px;
   font-weight: 600;
-  color: var(--color-texto);
+  text-decoration: none;
+  color: var(--color-tapa-texto);
   cursor: pointer;
+  transition: border-color 0.15s ease-out, color 0.15s ease-out;
 }
 
-/* Al pasar el ratón, los dos se ven como el botón principal */
-.header-enlace:hover,
-.header-salir:hover {
-  background-color: var(--color-verde-oscuro);
-  border-color: var(--color-verde-oscuro);
-  color: var(--color-blanco);
+.cabecera-enlace:hover {
+  color: var(--color-hoja);
+  border-bottom-color: rgba(255, 255, 255, 0.45);
 }
 
+.cabecera-enlace.active {
+  color: var(--color-hoja);
+  border-bottom-color: var(--color-hoja);
+}
+
+/* El foco del teclado, en blanco para que se vea sobre el burdeos */
+.cabecera-marca:focus-visible,
+.cabecera-enlace:focus-visible {
+  outline-color: var(--color-hoja);
+  outline-offset: -4px;
+}
+
+/* «Cerrar sesión» separado del resto por una línea fina */
+.cabecera-salir {
+  margin-left: 10px;
+  padding-left: 24px;
+  position: relative;
+}
+
+.cabecera-salir::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 26px;
+  bottom: 26px;
+  border-left: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+/* En móvil: márgenes más cortos y sin «Añadir vehículo» (ya está en la página) */
 @media (max-width: 768px) {
-  .header-contenido {
-    padding: 12px 16px;
+  .cabecera-contenido {
+    height: 60px;
+    padding: 0 16px;
+  }
+
+  .cabecera-marca {
+    font-size: 17px;
+  }
+
+  .cabecera-enlace {
+    padding: 0 10px;
+    font-size: 14px;
+  }
+
+  .cabecera-enlace-anadir {
+    display: none;
+  }
+
+  .cabecera-salir {
+    margin-left: 4px;
+    padding-left: 14px;
+  }
+
+  .cabecera-salir::before {
+    top: 20px;
+    bottom: 20px;
   }
 }

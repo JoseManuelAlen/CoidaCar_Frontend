@@ -50,8 +50,6 @@ function VehiculoForm() {
 
   return (
     <form className="formulario" onSubmit={enviarFormulario}>
-      <h2 className="formulario-titulo">Añade un vehículo</h2>
-
       {/* Matrícula y Número de bastidor en la misma línea */}
       <div className="formulario-fila">
         <div className="formulario-campo">
@@ -186,7 +184,7 @@ function VehiculoForm() {
 
         <div className="formulario-campo">
           <label className="formulario-etiqueta" htmlFor="kilometraje">
-            Kilometraje
+            Kilometraje actual (km)
           </label>
           <input
             className="formulario-input"
@@ -200,8 +198,17 @@ function VehiculoForm() {
         </div>
       </div>
 
-      {exito && <p className="formulario-exito">Vehículo añadido correctamente</p>}
-      {error && <p className="formulario-error">No se ha podido añadir el vehículo</p>}
+      {/* role="status" y role="alert" hacen que los lectores de pantalla lean el mensaje */}
+      {exito && (
+        <p className="formulario-exito" role="status">
+          Vehículo añadido. Volviendo a Mi garaje...
+        </p>
+      )}
+      {error && (
+        <p className="formulario-error" role="alert">
+          No se ha podido añadir el vehículo. Revisa los datos e inténtalo de nuevo.
+        </p>
+      )}
 
       {/* Desactivado mientras se envía (o tras añadirlo) para evitar envíos repetidos */}
       <button className="boton boton-principal" type="submit" disabled={enviando}>

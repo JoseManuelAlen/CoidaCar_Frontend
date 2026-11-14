@@ -1,38 +1,53 @@
+/* Estilos compartidos por todos los formularios.
+   El formulario va dentro de la hoja del libro, así que no lleva caja propia. */
 .formulario {
-  background-color: var(--color-blanco);
-  border: 1px solid var(--color-borde);
-  border-radius: 16px;
-  padding: 28px 24px;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.06);
   display: flex;
   flex-direction: column;
 }
 
-.formulario-titulo {
-  font-size: 22px;
-  font-weight: 600;
-  margin-bottom: 36px;
-}
-
+/* Etiqueta encima de cada campo, en mayúsculas como la cabecera de una casilla */
 .formulario-etiqueta {
-  font-size: 14px;
-  font-weight: 600;
-  margin-bottom: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-tinta-suave);
+  margin-bottom: 6px;
 }
 
 .formulario-input {
-  height: 44px;
-  padding: 0 12px;
-  margin-bottom: 18px;
-  border: 1px solid var(--color-borde);
-  border-radius: 8px;
-  background-color: var(--color-input);
-  font-family: var(--fuente-texto);
-  font-size: 15px;
+  height: 48px;
+  padding: 0 14px;
+  margin-bottom: 20px;
+  border: 1px solid var(--color-pauta-fuerte);
+  border-radius: 4px;
+  background-color: var(--color-hoja);
+  font-family: var(--fuente);
+  font-size: 16px;
+  color: var(--color-tinta);
+  transition: border-color 0.15s ease-out;
 }
 
+/* Al pasar el ratón, el borde se oscurece para indicar que se puede escribir */
+.formulario-input:hover {
+  border-color: var(--color-tinta-suave);
+}
+
+/* Listas desplegables: flecha propia en tinta en lugar de la del navegador */
+select.formulario-input {
+  appearance: none;
+  padding-right: 40px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%231b1b1f' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  cursor: pointer;
+}
+
+/* Al escribir, el borde pasa a tinta y aparece el contorno violeta de sello */
 .formulario-input:focus {
-  outline: 2px solid var(--color-verde);
+  outline: 2px solid var(--color-sello);
+  outline-offset: 0;
+  border-color: var(--color-tinta);
 }
 
 /* Fila con dos campos uno al lado del otro (ej. Nombre y Apellidos) */
@@ -50,35 +65,51 @@
 
 .formulario-texto {
   text-align: center;
-  font-size: 14px;
-  color: var(--color-texto-suave);
-  margin-top: 18px;
+  font-size: 15px;
+  color: var(--color-tinta-suave);
+  margin-top: 20px;
 }
 
 .formulario-enlace {
-  color: var(--color-verde);
+  color: var(--color-tapa);
   font-weight: 700;
-  text-decoration: none;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
 }
 
 .formulario-enlace:hover {
-  text-decoration: underline;
+  text-decoration-thickness: 2px;
 }
 
 /* Mensaje de error (ej. usuario o contraseña incorrectos) */
 .formulario-error {
+  padding: 10px 14px;
+  background-color: var(--color-error-claro);
   color: var(--color-error);
-  font-size: 14px;
-  margin-bottom: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 16px;
 }
 
-/* Mensaje de éxito (ej. usuario registrado correctamente) */
+/* Mensaje de éxito (ej. cuenta creada) */
 .formulario-exito {
-  color: var(--color-verde);
-  font-size: 14px;
-  margin-bottom: 12px;
+  padding: 10px 14px;
+  background-color: var(--color-exito-claro);
+  color: var(--color-exito);
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 16px;
 }
 
 .formulario .boton-principal {
-  margin-top: 4px;
+  margin-top: 6px;
+}
+
+/* En móvil los campos de una fila se ponen uno debajo de otro */
+@media (max-width: 480px) {
+  .formulario-fila {
+    flex-direction: column;
+    gap: 0;
+  }
 }

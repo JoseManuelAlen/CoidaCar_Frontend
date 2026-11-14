@@ -1,12 +1,15 @@
-import PaginaConFoto from '../components/PaginaConFoto'
+import PaginaLibro from '../components/PaginaLibro'
 import LoginForm from '../components/LoginForm'
 
 // Página de inicio de sesión
 function LoginPage() {
   return (
-    <PaginaConFoto>
+    <PaginaLibro
+      titulo="Tu libro de revisiones"
+      subtitulo="Gestiona el mantenimiento de tus vehículos."
+    >
       <LoginForm />
-    </PaginaConFoto>
+    </PaginaLibro>
   )
 }
 

@@ -1,16 +1,9 @@
 .garaje {
+  /* Ocupa todo el ancho disponible hasta 1200 px, centrado */
+  width: 100%;
   max-width: 1200px;
   margin: 0 auto;
-  padding: 60px 24px;
-}
-
-/* Texto pequeño en mayúsculas encima del título */
-.garaje-antetitulo {
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  margin-bottom: 12px;
+  padding: 48px 24px 72px;
 }
 
 .garaje-cabecera {
@@ -18,175 +11,529 @@
   justify-content: space-between;
   align-items: flex-end;
   gap: 24px;
-  margin-bottom: 48px;
+  margin-bottom: 36px;
 }
 
 .garaje-titulo {
-  font-family: var(--fuente-titulo);
-  font-size: 48px;
+  font-size: 60px;
   font-weight: 800;
-  margin-bottom: 12px;
+  letter-spacing: -0.03em;
 }
 
 .garaje-subtitulo {
-  max-width: 620px;
+  margin-top: 10px;
   font-size: 18px;
-  color: var(--color-texto-suave);
+  color: var(--color-tinta-suave);
+  font-variant-numeric: tabular-nums;
 }
 
 .garaje-boton {
-  height: 48px;
   flex-shrink: 0;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
 }
 
-/* Título "Tus vehículos" y el contador */
-.garaje-seccion {
+/* Título "Tus vehículos" solo para lectores de pantalla (y para recibir el foco) */
+.garaje-oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- Estados: cargando y error ---------- */
+
+.garaje-estado {
   display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 28px;
+  border: 1px solid var(--color-tinta);
+  border-radius: 4px;
+}
+
+.garaje-estado-error {
   justify-content: space-between;
-  align-items: baseline;
-  margin-bottom: 20px;
+  flex-wrap: wrap;
+  border-color: var(--color-error);
 }
 
-.garaje-seccion-titulo {
-  font-family: var(--fuente-titulo);
-  font-size: 26px;
+.garaje-estado-titulo {
+  font-size: 18px;
   font-weight: 700;
 }
 
-.garaje-contador {
-  font-size: 15px;
-  color: var(--color-texto-suave);
-}
-
-/* Tarjeta que se muestra cuando no hay vehículos */
-.garaje-vacio {
-  background-color: var(--color-blanco);
-  border: 1px dashed var(--color-borde);
-  border-radius: 16px;
-  padding: 40px 24px;
-  text-align: center;
-}
-
-.garaje-vacio-icono {
-  width: 52px;
-  height: 52px;
-  margin: 0 auto 16px;
-  border-radius: 12px;
-  background-color: var(--color-verde-claro);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.garaje-vacio-titulo {
-  font-family: var(--fuente-titulo);
-  font-size: 20px;
-  font-weight: 700;
-  margin-bottom: 8px;
-}
-
-.garaje-vacio-texto {
-  max-width: 400px;
-  margin: 0 auto;
-  color: var(--color-texto-suave);
-}
-
-/* Rejilla con las tarjetas de los vehículos: tantas columnas como quepan */
-.garaje-lista {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 20px;
-}
-
-.garaje-tarjeta {
-  background-color: var(--color-blanco);
-  border: 1px solid var(--color-borde);
-  border-radius: 16px;
-  padding: 24px;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.06);
-  /* Datos a la izquierda y botones a la derecha */
-  display: flex;
-  gap: 12px;
-}
-
-/* Columna de la izquierda con los datos; ocupa todo el espacio que sobra */
-.garaje-tarjeta-contenido {
-  flex: 1;
-  min-width: 0;
-}
-
-/* Columna de la derecha con los botones, uno debajo de otro */
-.garaje-tarjeta-acciones {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  flex-shrink: 0;
-}
-
-/* Botón cuadrado que solo contiene un icono */
-.garaje-icono {
-  width: 34px;
-  height: 34px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: none;
-  border-radius: 8px;
-  background-color: transparent;
-  color: var(--color-texto-suave);
-  cursor: pointer;
-}
-
-.garaje-icono:hover {
-  background-color: var(--color-verde-claro);
-  color: var(--color-verde);
-}
-
-/* La papelera se pone roja al pasar el ratón, porque borra */
-.garaje-icono-eliminar:hover {
+.garaje-estado-error .garaje-estado-titulo {
   color: var(--color-error);
 }
 
-.garaje-tarjeta-titulo {
-  font-family: var(--fuente-titulo);
-  font-size: 20px;
-  font-weight: 700;
-}
-
-.garaje-tarjeta-version {
-  color: var(--color-texto-suave);
-  margin-top: 4px;
-}
-
-/* Matrícula destacada en una etiqueta verde claro */
-.garaje-tarjeta-matricula {
-  display: inline-block;
-  margin: 16px 0 12px;
-  padding: 4px 10px;
-  border-radius: 6px;
-  background-color: var(--color-verde-claro);
-  font-weight: 700;
-  letter-spacing: 1px;
-}
-
-.garaje-tarjeta-datos {
+.garaje-estado-texto {
   font-size: 15px;
-  color: var(--color-texto-suave);
+  color: var(--color-tinta-suave);
 }
 
-/* En móvil el botón va debajo del texto y ocupa todo el ancho */
+/* Cargando: el texto arriba y debajo una hoja que va trazando su pauta */
+.garaje-estado-cargando {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.garaje-cargando span {
+  display: block;
+  height: 44px;
+  border-bottom: 1px solid var(--color-pauta);
+  /* Cada línea se dibuja de izquierda a derecha, una detrás de otra, y vuelve a empezar */
+  transform-origin: left;
+  animation: garaje-pautar 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.garaje-cargando span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.garaje-cargando span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+.garaje-cargando span:nth-child(4) {
+  animation-delay: 0.6s;
+}
+
+@keyframes garaje-pautar {
+  0% {
+    transform: scaleX(0);
+  }
+  40%,
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+/* ---------- Libro vacío ---------- */
+
+/* Una hoja en blanco con su pauta y el botón para empezar */
+.garaje-vacio {
+  padding: 64px 32px;
+  border: 1px solid var(--color-tinta);
+  border-radius: 4px;
+  text-align: center;
+}
+
+.garaje-vacio-titulo {
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.garaje-vacio-texto {
+  max-width: 44ch;
+  margin: 8px auto 28px;
+  font-size: 17px;
+  color: var(--color-tinta-suave);
+}
+
+/* ---------- Libro con vehículos: pestañas ---------- */
+
+.garaje-pestanas {
+  display: flex;
+  gap: 6px;
+  /* Si hay muchas pestañas, se desplazan en horizontal en vez de amontonarse */
+  overflow-x: auto;
+  scrollbar-width: none;
+  /* Al desplazar, deja ver un trozo de las pestañas vecinas */
+  scroll-padding-inline: 48px;
+  /* Las pestañas se apoyan sobre el borde de la hoja */
+  margin-bottom: -1px;
+  position: relative;
+  z-index: 1;
+}
+
+.garaje-pestanas::-webkit-scrollbar {
+  display: none;
+}
+
+.garaje-pestana {
+  flex-shrink: 0;
+  min-height: 56px;
+  padding: 10px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  border: 1px solid var(--color-pauta-fuerte);
+  border-bottom-color: var(--color-tinta);
+  border-radius: 4px 4px 0 0;
+  background-color: var(--color-hoja-gris);
+  font-family: var(--fuente);
+  color: var(--color-tinta-suave);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.15s ease-out, color 0.15s ease-out;
+}
+
+.garaje-pestana:hover {
+  color: var(--color-tinta);
+  background-color: var(--color-pauta);
+}
+
+/* Pestaña abierta: blanca, unida a la hoja, con una franja burdeos arriba.
+   .garaje-pestana-activa es la pestaña fija de la página «Añadir vehículo». */
+.garaje-pestana[aria-selected='true'],
+.garaje-pestana-activa {
+  background-color: var(--color-hoja);
+  color: var(--color-tinta);
+  border-color: var(--color-tinta);
+  border-bottom-color: var(--color-hoja);
+  box-shadow: inset 0 3px 0 var(--color-tapa);
+}
+
+.garaje-pestana:focus-visible {
+  outline-offset: -4px;
+}
+
+.garaje-pestana-nombre {
+  /* Los nombres muy largos se cortan con «…» */
+  max-width: 280px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.garaje-pestana-matricula {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- La hoja del vehículo ---------- */
+
+.garaje-hoja {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  border: 1px solid var(--color-tinta);
+  border-radius: 0 4px 4px 4px;
+}
+
+/* Ficha: datos del vehículo */
+.garaje-ficha {
+  padding: 32px;
+  border-right: 1px solid var(--color-tinta);
+  display: flex;
+  flex-direction: column;
+}
+
+.garaje-ficha-nombre {
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+
+.garaje-ficha-version {
+  margin-top: 6px;
+  font-size: 16px;
+  color: var(--color-tinta-suave);
+  overflow-wrap: anywhere;
+}
+
+/* Matrícula como una placa: blanca, borde de tinta y letras espaciadas */
+.garaje-placa {
+  align-self: flex-start;
+  margin-top: 20px;
+  padding: 6px 16px;
+  border: 2px solid var(--color-tinta);
+  border-radius: 4px;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Lista de datos: etiqueta a la izquierda, valor a la derecha, separados por la pauta */
+.garaje-datos {
+  margin-top: 24px;
+}
+
+.garaje-datos div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--color-pauta);
+}
+
+.garaje-datos dt {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-tinta-suave);
+}
+
+.garaje-datos dd {
+  font-weight: 600;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.garaje-datos-km {
+  font-size: 20px;
+  font-weight: 800;
+}
+
+/* Acciones de la ficha: abajo del todo */
+.garaje-ficha-acciones {
+  margin-top: auto;
+  padding-top: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Acción de texto: botón sin caja, con 44 px de alto para pulsarlo bien */
+.garaje-accion {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0;
+  border: none;
+  background: none;
+  font-family: var(--fuente);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--color-tinta);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.garaje-accion:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* Acción que aún no existe: sin subrayado y con la etiqueta violeta de sello */
+.garaje-accion[aria-disabled='true'] {
+  color: var(--color-tinta-suave);
+  text-decoration: none;
+  cursor: not-allowed;
+}
+
+.garaje-pronto {
+  padding: 2px 8px;
+  border: 1px solid var(--color-sello);
+  border-radius: 2px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-sello);
+}
+
+.garaje-accion-eliminar {
+  color: var(--color-error);
+}
+
+/* Textos de la página «Añadir vehículo», en la columna de la izquierda */
+.garaje-alta-texto {
+  margin-top: 12px;
+  font-size: 16px;
+  color: var(--color-tinta-suave);
+}
+
+/* Columna del formulario en la página «Añadir vehículo» */
+.garaje-hoja-formulario {
+  padding: 32px;
+}
+
+/* Hoja de revisiones: tabla pautada con el sello encima */
+.garaje-revisiones {
+  position: relative;
+  padding: 32px;
+}
+
+.garaje-tabla {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.garaje-tabla-titulo {
+  text-align: left;
+  font-size: 22px;
+  font-weight: 800;
+  padding-bottom: 14px;
+}
+
+.garaje-tabla th {
+  padding: 8px 10px;
+  border-bottom: 2px solid var(--color-tinta);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-align: left;
+  color: var(--color-tinta-suave);
+}
+
+.garaje-tabla .garaje-tabla-num {
+  text-align: right;
+}
+
+.garaje-tabla td {
+  height: 52px;
+  border-bottom: 1px solid var(--color-pauta);
+}
+
+/* El sello violeta: doble marco, letras espaciadas y un poco girado */
+.garaje-sello {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-8deg);
+  padding: 4px;
+  border: 3px solid var(--color-sello);
+  border-radius: 4px;
+  color: var(--color-sello);
+  pointer-events: none;
+  /* Entra como si se estampara: aparece algo más grande y se asienta */
+  animation: garaje-estampar 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.garaje-sello span {
+  display: block;
+  padding: 8px 22px;
+  border: 1px solid var(--color-sello);
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  background-color: rgba(255, 255, 255, 0.85);
+}
+
+@keyframes garaje-estampar {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(-8deg) scale(1.35);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) rotate(-8deg) scale(1);
+  }
+}
+
+.garaje-revisiones-nota {
+  margin-top: 16px;
+  font-size: 15px;
+  color: var(--color-tinta-suave);
+}
+
+/* Número de hoja, abajo a la derecha */
+.garaje-folio {
+  margin-top: 24px;
+  text-align: right;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--color-tinta-suave);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Aviso flotante ---------- */
+
+.garaje-aviso-zona {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100% - 32px);
+  z-index: 10;
+}
+
+.garaje-aviso {
+  padding: 14px 20px;
+  border-radius: 4px;
+  background-color: var(--color-tinta);
+  color: var(--color-hoja);
+  font-weight: 600;
+  /* Sin sombra: el borde blanco interior lo separa del contenido de debajo */
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+  animation: garaje-aviso-entrar 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes garaje-aviso-entrar {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- Pantallas medianas y móvil ---------- */
+
+@media (max-width: 960px) {
+  .garaje-hoja {
+    grid-template-columns: 1fr;
+  }
+
+  .garaje-ficha {
+    border-right: none;
+    border-bottom: 1px solid var(--color-tinta);
+  }
+}
+
 @media (max-width: 768px) {
   .garaje {
-    padding: 32px 16px;
+    padding: 28px 16px 56px;
   }
 
   .garaje-cabecera {
     flex-direction: column;
     align-items: stretch;
+    margin-bottom: 28px;
   }
 
   .garaje-titulo {
-    font-size: 38px;
+    font-size: 40px;
+  }
+
+  .garaje-ficha,
+  .garaje-revisiones,
+  .garaje-hoja-formulario {
+    padding: 22px 18px;
+  }
+
+  .garaje-ficha-nombre {
+    font-size: 28px;
+  }
+
+  /* En móvil, si quedan pestañas por ver a la derecha, el borde se difumina para indicarlo */
+  .garaje-pestanas-mas {
+    mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent);
+  }
+
+  .garaje-pestana-nombre {
+    max-width: 60vw;
+  }
+
+  /* En móvil la tabla deja solo Fecha y Trabajo, que son las que caben */
+  .garaje-tabla th:nth-child(2),
+  .garaje-tabla td:nth-child(2),
+  .garaje-tabla th:nth-child(4),
+  .garaje-tabla td:nth-child(4) {
+    display: none;
+  }
+
+  .garaje-sello span {
+    font-size: 20px;
+    padding: 6px 16px;
   }
 }

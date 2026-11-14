@@ -1,20 +1,39 @@
-/* Estilos globales de la aplicación */
+/* Estilos globales de la aplicación.
+   Mundo visual: el libro de revisiones del vehículo.
+   Tapa burdeos, hoja blanca con pauta gris, tinta casi negra y tinta violeta de sello. */
 
 /* Colores y fuentes que usamos en toda la app */
 :root {
-  --color-verde: #234536;
-  --color-verde-oscuro: #1b3a2c;
-  --color-fondo: #f6f5f0;
-  --color-blanco: #ffffff;
-  --color-texto: #1b3a2c;
-  --color-texto-suave: #4a4f4b;
-  --color-borde: #e2e1dc;
-  --color-input: #f6f5f2;
-  --color-verde-claro: #e8ece6;
-  --color-error: #b3261e;
+  /* Tapa del libro: cabecera, portada y botón principal */
+  --color-tapa: #6e1f2b;
+  --color-tapa-oscura: #561722;
+  /* Texto claro sobre la tapa (menos blanco que el título) */
+  --color-tapa-texto: #f1dfe2;
 
-  --fuente-titulo: 'Fraunces', Georgia, serif;
-  --fuente-texto: 'DM Sans', Arial, sans-serif;
+  /* Tinta: textos */
+  --color-tinta: #1b1b1f;
+  --color-tinta-suave: #4a4a52;
+
+  /* Hoja: fondos */
+  --color-hoja: #ffffff;
+  --color-hoja-gris: #f4f2ee;
+
+  /* Pauta: líneas y bordes */
+  --color-pauta: #d9d6cf;
+  --color-pauta-fuerte: #a8a399;
+
+  /* Sello: tinta violeta, solo para estados (próximamente, foco) */
+  --color-sello: #433a8f;
+  --color-sello-claro: #ecebf6;
+
+  /* Estados */
+  --color-error: #b42318;
+  --color-error-oscuro: #8c1b12;
+  --color-error-claro: #fbeae8;
+  --color-exito: #1f6f43;
+  --color-exito-claro: #e6f2ea;
+
+  --fuente: 'Libre Franklin', Arial, sans-serif;
 }
 
 * {
@@ -24,28 +43,102 @@
 }
 
 body {
-  background-color: var(--color-fondo);
-  color: var(--color-texto);
-  font-family: var(--fuente-texto);
-}
-
-/* Botones que se usan en toda la app */
-.boton {
-  height: 44px;
-  padding: 0 20px;
-  border-radius: 8px;
-  font-family: var(--fuente-texto);
+  background-color: var(--color-hoja);
+  color: var(--color-tinta);
+  font-family: var(--fuente);
   font-size: 16px;
-  font-weight: 600;
-  cursor: pointer;
+  line-height: 1.5;
+  /* Color del cursor de escritura y de los controles nativos (fechas, listas) */
+  caret-color: var(--color-tapa);
+  accent-color: var(--color-tapa);
 }
 
+/* La app ocupa al menos todo el alto de la ventana.
+   Cabecera arriba y la página debajo, ocupando el espacio que sobra
+   (así las páginas pueden centrar su contenido en vertical). */
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Texto seleccionado con la tinta de sello */
+::selection {
+  background-color: var(--color-sello-claro);
+  color: var(--color-tinta);
+}
+
+/* Los títulos reparten mejor las palabras entre líneas */
+h1,
+h2,
+h3 {
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+/* Contorno violeta (tinta de sello) al moverse con el teclado (Tab) */
+:focus-visible {
+  outline: 2px solid var(--color-sello);
+  outline-offset: 2px;
+}
+
+/* Botones que se usan en toda la app: rectos, firmes, de 48 px de alto */
+.boton {
+  height: 48px;
+  padding: 0 22px;
+  border-radius: 4px;
+  font-family: var(--fuente);
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease-out, border-color 0.15s ease-out;
+}
+
+/* Botón desactivado (por ejemplo, mientras se envía un formulario) */
+.boton:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+/* Botón principal: el color de la tapa del libro */
 .boton-principal {
-  background-color: var(--color-verde);
-  color: var(--color-blanco);
+  background-color: var(--color-tapa);
+  color: var(--color-hoja);
   border: none;
 }
 
-.boton-principal:hover {
-  background-color: var(--color-verde-oscuro);
+.boton-principal:hover:not(:disabled) {
+  background-color: var(--color-tapa-oscura);
+}
+
+/* Botón secundario: hoja blanca con borde de tinta, para «Cancelar» o «Reintentar» */
+.boton-secundario {
+  background-color: var(--color-hoja);
+  color: var(--color-tinta);
+  border: 1px solid var(--color-tinta);
+}
+
+.boton-secundario:hover:not(:disabled) {
+  background-color: var(--color-hoja-gris);
+}
+
+/* Botón de peligro: solo para confirmar que se borra algo */
+.boton-peligro {
+  background-color: var(--color-error);
+  color: var(--color-hoja);
+  border: none;
+}
+
+.boton-peligro:hover:not(:disabled) {
+  background-color: var(--color-error-oscuro);
+}
+
+/* Si el usuario ha pedido menos animaciones en su sistema, las quitamos */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
 }

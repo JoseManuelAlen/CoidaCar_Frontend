@@ -48,8 +48,6 @@ function LoginForm() {
 
   return (
     <form className="formulario" onSubmit={enviarFormulario}>
-      <h2 className="formulario-titulo">Acceso a tu cuenta</h2>
-
       <label className="formulario-etiqueta" htmlFor="email">
         Email
       </label>
@@ -57,6 +55,7 @@ function LoginForm() {
         className="formulario-input"
         id="email"
         type="email"
+        autoComplete="email"
         required
         value={email}
         onChange={(evento) => setEmail(evento.target.value)}
@@ -69,12 +68,17 @@ function LoginForm() {
         className="formulario-input"
         id="contrasena"
         type="password"
+        autoComplete="current-password"
         required
         value={password}
         onChange={(evento) => setPassword(evento.target.value)}
       />
 
-      {error && <p className="formulario-error">{error}</p>}
+      {error && (
+        <p className="formulario-error" role="alert">
+          {error}
+        </p>
+      )}
 
       {/* Desactivado mientras se espera la respuesta para evitar envíos repetidos */}
       <button className="boton boton-principal" type="submit" disabled={enviando}>

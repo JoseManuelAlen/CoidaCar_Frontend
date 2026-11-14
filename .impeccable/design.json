@@ -1,0 +1,575 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-14T00:00:00Z",
+  "title": "Design System: CoidaCar",
+  "extensions": {
+    "colorMeta": {
+      "tapa": {
+        "role": "primary",
+        "displayName": "Burdeos de tapa",
+        "canonical": "oklch(36.9% 0.111 15.8)",
+        "tonalRamp": [
+          "#1a0305",
+          "#411419",
+          "#6b2931",
+          "#96434c",
+          "#bb656c",
+          "#da8c91",
+          "#f3b7ba",
+          "#ffe3e4"
+        ]
+      },
+      "tapa-oscura": {
+        "role": "primary",
+        "displayName": "Burdeos de tapa en sombra",
+        "canonical": "oklch(31.2% 0.093 14.2)",
+        "tonalRamp": [
+          "#180507",
+          "#3d181c",
+          "#652e35",
+          "#8e4951",
+          "#b36a71",
+          "#d29196",
+          "#edbabe",
+          "#ffe5e7"
+        ]
+      },
+      "tapa-texto": {
+        "role": "primary",
+        "displayName": "Rosa pálido de rótulo",
+        "canonical": "oklch(91.9% 0.020 6.0)",
+        "tonalRamp": [
+          "#0e0a0b",
+          "#2b2324",
+          "#4b3e40",
+          "#6c5d5f",
+          "#8e7e80",
+          "#afa1a3",
+          "#d1c6c8",
+          "#f4eced"
+        ]
+      },
+      "tapa-noche": {
+        "role": "primary",
+        "displayName": "Burdeos noche (fondo modal al 45 %)",
+        "canonical": "oklch(23.4% 0.064 13.1)",
+        "tonalRamp": [
+          "#140708",
+          "#361d1f",
+          "#5c353a",
+          "#815257",
+          "#a57377",
+          "#c5979b",
+          "#e2bfc2",
+          "#ffe8e9"
+        ]
+      },
+      "sello": {
+        "role": "secondary",
+        "displayName": "Violeta de sello",
+        "canonical": "oklch(40.7% 0.135 283.4)",
+        "tonalRamp": [
+          "#090621",
+          "#211c4c",
+          "#3c367c",
+          "#5953aa",
+          "#7975d0",
+          "#9b9beb",
+          "#c1c2ff",
+          "#e9ebff"
+        ]
+      },
+      "sello-claro": {
+        "role": "secondary",
+        "displayName": "Violeta lavado",
+        "canonical": "oklch(94.4% 0.015 290.3)",
+        "tonalRamp": [
+          "#0b0b0e",
+          "#252429",
+          "#424148",
+          "#616069",
+          "#82818b",
+          "#a5a4ad",
+          "#c9c8cf",
+          "#eeeef2"
+        ]
+      },
+      "tinta": {
+        "role": "neutral",
+        "displayName": "Tinta",
+        "canonical": "oklch(22.4% 0.008 285.8)",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#252527",
+          "#414145",
+          "#616165",
+          "#828287",
+          "#a4a4a9",
+          "#c9c9cc",
+          "#eeeef0"
+        ]
+      },
+      "tinta-suave": {
+        "role": "neutral",
+        "displayName": "Tinta suave",
+        "canonical": "oklch(41.2% 0.013 285.8)",
+        "tonalRamp": [
+          "#0b0b0d",
+          "#252529",
+          "#414148",
+          "#606069",
+          "#81818a",
+          "#a4a4ac",
+          "#c8c8ce",
+          "#eeeef2"
+        ]
+      },
+      "hoja": {
+        "role": "neutral",
+        "displayName": "Hoja",
+        "canonical": "oklch(100.0% 0.000 89.9)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "hoja-gris": {
+        "role": "neutral",
+        "displayName": "Hoja gris",
+        "canonical": "oklch(96.2% 0.006 84.6)",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#262523",
+          "#43423f",
+          "#63615e",
+          "#84827e",
+          "#a6a5a2",
+          "#cac9c6",
+          "#efeeed"
+        ]
+      },
+      "pauta": {
+        "role": "neutral",
+        "displayName": "Pauta",
+        "canonical": "oklch(87.6% 0.010 87.5)",
+        "tonalRamp": [
+          "#0c0b09",
+          "#262522",
+          "#44423d",
+          "#64615b",
+          "#85827c",
+          "#a7a59f",
+          "#cbc9c5",
+          "#efeeeb"
+        ]
+      },
+      "pauta-fuerte": {
+        "role": "neutral",
+        "displayName": "Pauta fuerte",
+        "canonical": "oklch(71.7% 0.015 84.6)",
+        "tonalRamp": [
+          "#0c0b08",
+          "#272520",
+          "#45423a",
+          "#656158",
+          "#878278",
+          "#a9a59c",
+          "#ccc9c2",
+          "#f0eeea"
+        ]
+      },
+      "error": {
+        "role": "error",
+        "displayName": "Rojo de error",
+        "canonical": "oklch(50.0% 0.182 29.5)",
+        "tonalRamp": [
+          "#220000",
+          "#4f0000",
+          "#810000",
+          "#b12015",
+          "#da4a3b",
+          "#f77a69",
+          "#ffac9d",
+          "#ffddd2"
+        ]
+      },
+      "error-oscuro": {
+        "role": "error",
+        "displayName": "Rojo de error oscuro",
+        "canonical": "oklch(41.8% 0.150 29.5)",
+        "tonalRamp": [
+          "#1e0000",
+          "#490a05",
+          "#781b13",
+          "#a53529",
+          "#cc594a",
+          "#ea8475",
+          "#ffb2a5",
+          "#ffe0d7"
+        ]
+      },
+      "error-claro": {
+        "role": "error",
+        "displayName": "Rojo lavado",
+        "canonical": "oklch(95.0% 0.019 25.6)",
+        "tonalRamp": [
+          "#0e0a09",
+          "#2b2322",
+          "#4a3f3e",
+          "#6c5d5c",
+          "#8d7e7d",
+          "#afa1a0",
+          "#d1c6c5",
+          "#f3edec"
+        ]
+      },
+      "exito": {
+        "role": "success",
+        "displayName": "Verde de éxito",
+        "canonical": "oklch(48.2% 0.104 154.8)",
+        "tonalRamp": [
+          "#001004",
+          "#002e16",
+          "#084f2c",
+          "#237246",
+          "#499566",
+          "#76b68c",
+          "#a8d6b7",
+          "#daf7e2"
+        ]
+      },
+      "exito-claro": {
+        "role": "success",
+        "displayName": "Verde lavado",
+        "canonical": "oklch(95.0% 0.017 156.9)",
+        "tonalRamp": [
+          "#090c0a",
+          "#212723",
+          "#3c443f",
+          "#5a645d",
+          "#7b857e",
+          "#9ea8a1",
+          "#c4cbc6",
+          "#ebf0ed"
+        ]
+      },
+      "mascara": {
+        "role": "utility",
+        "displayName": "Máscara (solo canal alfa del mask-image de pestañas; nunca color visible)",
+        "canonical": "#000000",
+        "tonalRamp": [
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Título de página («Mi garaje»). Uno por página."
+      },
+      "display-movil": {
+        "displayName": "Display movil",
+        "purpose": "Título de página en móvil."
+      },
+      "portada": {
+        "displayName": "Portada",
+        "purpose": "Título de la tapa en inicio de sesión y registro."
+      },
+      "portada-media": {
+        "displayName": "Portada media",
+        "purpose": "Título de la tapa por debajo de 960px."
+      },
+      "portada-movil": {
+        "displayName": "Portada movil",
+        "purpose": "Título de la tapa en móvil."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Nombre del vehículo en la ficha."
+      },
+      "headline-vacio": {
+        "displayName": "Headline vacio",
+        "purpose": "Título del libro vacío."
+      },
+      "headline-movil": {
+        "displayName": "Headline movil",
+        "purpose": "Nombre del vehículo en móvil."
+      },
+      "sello": {
+        "displayName": "Sello",
+        "purpose": "Texto del sello."
+      },
+      "sello-movil": {
+        "displayName": "Sello movil",
+        "purpose": "Texto del sello en móvil."
+      },
+      "title-dialogo": {
+        "displayName": "Title dialogo",
+        "purpose": "Título del diálogo de confirmación."
+      },
+      "placa": {
+        "displayName": "Placa",
+        "purpose": "Matrícula en la placa."
+      },
+      "title-tabla": {
+        "displayName": "Title tabla",
+        "purpose": "Título de la tabla de revisiones."
+      },
+      "marca": {
+        "displayName": "Marca",
+        "purpose": "Marca CoidaCar en la cabecera."
+      },
+      "marca-movil": {
+        "displayName": "Marca movil",
+        "purpose": "Marca en móvil."
+      },
+      "dato-destacado": {
+        "displayName": "Dato destacado",
+        "purpose": "Kilómetros en la ficha."
+      },
+      "title-estado": {
+        "displayName": "Title estado",
+        "purpose": "Título de los estados de carga y error."
+      },
+      "body-grande": {
+        "displayName": "Body grande",
+        "purpose": "Subtítulo de página."
+      },
+      "body-entrada": {
+        "displayName": "Body entrada",
+        "purpose": "Subtítulo de portada y texto del libro vacío."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Texto corriente, campos y botones."
+      },
+      "body-pequeno": {
+        "displayName": "Body pequeno",
+        "purpose": "Notas, mensajes y acciones de texto."
+      },
+      "nav": {
+        "displayName": "Nav",
+        "purpose": "Enlaces de la cabecera."
+      },
+      "nav-movil": {
+        "displayName": "Nav movil",
+        "purpose": "Enlaces de la cabecera en móvil."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Etiquetas de campo, términos de ficha, cabeceras de tabla."
+      },
+      "label-sello": {
+        "displayName": "Label sello",
+        "purpose": "Etiqueta «Próximamente»."
+      }
+    },
+    "shadows": [
+      {
+        "name": "filete-tapa",
+        "value": "inset 0 0 0 10px var(--color-tapa), inset 0 0 0 11px rgba(255, 255, 255, 0.3)",
+        "purpose": "Línea grabada dentro de la portada; se quita en móvil."
+      },
+      {
+        "name": "franja-pestana",
+        "value": "inset 0 3px 0 var(--color-tapa)",
+        "purpose": "Franja burdeos de la pestaña abierta."
+      },
+      {
+        "name": "borde-aviso",
+        "value": "inset 0 0 0 1px rgba(255, 255, 255, 0.25)",
+        "purpose": "Separa el aviso flotante sin sombra."
+      }
+    ],
+    "motion": [
+      {
+        "name": "cambio-estado",
+        "value": "0.15s ease-out",
+        "purpose": "Hover de botones, campos, pestañas y menú."
+      },
+      {
+        "name": "ease-sello",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Entradas: sello (0.4s), diálogo (0.2s, sube 8px), aviso (0.25s, sube 12px), trazado de la pauta en carga (2.4s en bucle)."
+      },
+      {
+        "name": "reducido",
+        "value": "prefers-reduced-motion: reduce",
+        "purpose": "Sin transiciones ni animaciones."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "hoja-apilada",
+        "value": "960px"
+      },
+      {
+        "name": "movil",
+        "value": "768px"
+      },
+      {
+        "name": "libro-apilado",
+        "value": "680px"
+      },
+      {
+        "name": "estrecho",
+        "value": "480px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botón principal",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "La acción principal de la pantalla, en el burdeos de la tapa. Una por pantalla.",
+      "html": "<button class=\"ds-btn ds-btn-principal\">Añadir vehículo</button>",
+      "css": ".ds-btn { height: 48px; padding: 0 22px; border-radius: 4px; font-family: var(--fuente, 'Libre Franklin', Arial, sans-serif); font-size: 16px; font-weight: 700; cursor: pointer; transition: background-color 0.15s ease-out, border-color 0.15s ease-out; } .ds-btn:focus-visible { outline: 2px solid var(--color-sello, #433a8f); outline-offset: 2px; } .ds-btn:disabled { opacity: 0.6; cursor: wait; } .ds-btn-principal { background-color: var(--color-tapa, #6e1f2b); color: var(--color-hoja, #ffffff); border: none; } .ds-btn-principal:hover:not(:disabled) { background-color: var(--color-tapa-oscura, #561722); }"
+    },
+    {
+      "name": "Botón secundario",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Hoja blanca con borde de tinta, para Cancelar o Reintentar.",
+      "html": "<button class=\"ds-btn ds-btn-secundario\">Cancelar</button>",
+      "css": ".ds-btn { height: 48px; padding: 0 22px; border-radius: 4px; font-family: var(--fuente, 'Libre Franklin', Arial, sans-serif); font-size: 16px; font-weight: 700; cursor: pointer; transition: background-color 0.15s ease-out, border-color 0.15s ease-out; } .ds-btn:focus-visible { outline: 2px solid var(--color-sello, #433a8f); outline-offset: 2px; } .ds-btn:disabled { opacity: 0.6; cursor: wait; } .ds-btn-secundario { background-color: var(--color-hoja, #ffffff); color: var(--color-tinta, #1b1b1f); border: 1px solid var(--color-tinta, #1b1b1f); } .ds-btn-secundario:hover:not(:disabled) { background-color: var(--color-hoja-gris, #f4f2ee); }"
+    },
+    {
+      "name": "Botón de peligro",
+      "kind": "button",
+      "refersTo": "button-danger",
+      "description": "Solo para confirmar un borrado, dentro del diálogo.",
+      "html": "<button class=\"ds-btn ds-btn-peligro\">Eliminar</button>",
+      "css": ".ds-btn { height: 48px; padding: 0 22px; border-radius: 4px; font-family: var(--fuente, 'Libre Franklin', Arial, sans-serif); font-size: 16px; font-weight: 700; cursor: pointer; transition: background-color 0.15s ease-out, border-color 0.15s ease-out; } .ds-btn:focus-visible { outline: 2px solid var(--color-sello, #433a8f); outline-offset: 2px; } .ds-btn:disabled { opacity: 0.6; cursor: wait; } .ds-btn-peligro { background-color: var(--color-error, #b42318); color: var(--color-hoja, #ffffff); border: none; } .ds-btn-peligro:hover:not(:disabled) { background-color: var(--color-error-oscuro, #8c1b12); }"
+    },
+    {
+      "name": "Campo de formulario",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Etiqueta en mayúsculas encima y campo de 48px con foco violeta de sello.",
+      "html": "<label class=\"ds-etiqueta\" for=\"ds-matricula\">Matrícula</label><input class=\"ds-input\" id=\"ds-matricula\" placeholder=\"1234 ABC\">",
+      "css": ".ds-etiqueta { display: block; font-family: var(--fuente, 'Libre Franklin', Arial, sans-serif); font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-tinta-suave, #4a4a52); margin-bottom: 6px; } .ds-input { height: 48px; padding: 0 14px; border: 1px solid var(--color-pauta-fuerte, #a8a399); border-radius: 4px; background-color: var(--color-hoja, #ffffff); font-family: var(--fuente, 'Libre Franklin', Arial, sans-serif); font-size: 16px; color: var(--color-tinta, #1b1b1f); transition: border-color 0.15s ease-out; } .ds-input:hover { border-color: var(--color-tinta-suave, #4a4a52); } .ds-input:focus { outline: 2px solid var(--color-sello, #433a8f); outline-offset: 0; border-color: var(--color-tinta, #1b1b1f); }"
+    },
+    {
+      "name": "Cabecera",
+      "kind": "nav",
+      "refersTo": "header",
+      "description": "La tapa burdeos con la marca en mayúsculas espaciadas y la navegación.",
+      "html": "<header class=\"ds-cabecera\"><a class=\"ds-marca\" href=\"#\">CoidaCar</a><nav class=\"ds-menu\"><a class=\"ds-enlace ds-activo\" href=\"#\">Mi garaje</a><a class=\"ds-enlace\" href=\"#\">Añadir vehículo</a><button class=\"ds-enlace ds-salir\">Cerrar sesión</button></nav></header>",
+      "css": ".ds-cabecera { background-color: var(--color-tapa, #6e1f2b); height: 72px; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; } .ds-marca { font-family: var(--fuente, 'Libre Franklin', Arial, sans-serif); font-size: 20px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; text-decoration: none; color: var(--color-hoja, #ffffff); } .ds-menu { display: flex; height: 100%; gap: 4px; } .ds-enlace { height: 100%; display: flex; align-items: center; padding: 0 14px; border: none; border-top: 3px solid transparent; border-bottom: 3px solid transparent; background: none; font-family: var(--fuente, 'Libre Franklin', Arial, sans-serif); font-size: 15px; font-weight: 600; text-decoration: none; color: var(--color-tapa-texto, #f1dfe2); cursor: pointer; transition: border-color 0.15s ease-out, color 0.15s ease-out; } .ds-enlace:hover { color: var(--color-hoja, #ffffff); border-bottom-color: rgba(255, 255, 255, 0.45); } .ds-enlace.ds-activo { color: var(--color-hoja, #ffffff); border-bottom-color: var(--color-hoja, #ffffff); } .ds-enlace:focus-visible, .ds-marca:focus-visible { outline: 2px solid var(--color-hoja, #ffffff); outline-offset: -4px; } .ds-salir { margin-left: 10px; padding-left: 24px; box-shadow: inset 1px 0 0 rgba(255, 255, 255, 0.35); }"
+    },
+    {
+      "name": "Pestañas y hoja de vehículo",
+      "kind": "custom",
+      "refersTo": "tab",
+      "description": "La seña del sistema: cada vehículo es una pestaña; la abierta se funde con la hoja y lleva la franja burdeos.",
+      "html": "<div class=\"ds-pestanas\"><button class=\"ds-pestana\" aria-selected=\"true\"><span class=\"ds-pestana-nombre\">Seat Ibiza</span><span class=\"ds-pestana-matricula\">1234 ABC</span></button><button class=\"ds-pestana\" aria-selected=\"false\"><span class=\"ds-pestana-nombre\">Renault Clio</span><span class=\"ds-pestana-matricula\">5678 DEF</span></button></div><div class=\"ds-hoja\"><h3 class=\"ds-ficha-nombre\">Seat Ibiza</h3><p class=\"ds-placa\">1234 ABC</p></div>",
+      "css": ".ds-pestanas { display: flex; gap: 6px; margin-bottom: -1px; position: relative; z-index: 1; } .ds-pestana { min-height: 56px; padding: 10px 20px; display: flex; flex-direction: column; align-items: flex-start; border: 1px solid var(--color-pauta-fuerte, #a8a399); border-bottom-color: var(--color-tinta, #1b1b1f); border-radius: 4px 4px 0 0; background-color: var(--color-hoja-gris, #f4f2ee); font-family: var(--fuente, 'Libre Franklin', Arial, sans-serif); color: var(--color-tinta-suave, #4a4a52); text-align: left; cursor: pointer; transition: background-color 0.15s ease-out, color 0.15s ease-out; } .ds-pestana:hover { color: var(--color-tinta, #1b1b1f); background-color: var(--color-pauta, #d9d6cf); } .ds-pestana[aria-selected='true'] { background-color: var(--color-hoja, #ffffff); color: var(--color-tinta, #1b1b1f); border-color: var(--color-tinta, #1b1b1f); border-bottom-color: var(--color-hoja, #ffffff); box-shadow: inset 0 3px 0 var(--color-tapa, #6e1f2b); } .ds-pestana:focus-visible { outline: 2px solid var(--color-sello, #433a8f); outline-offset: -4px; } .ds-pestana-nombre { font-size: 16px; font-weight: 700; } .ds-pestana-matricula { font-size: 13px; font-weight: 600; letter-spacing: 0.08em; font-variant-numeric: tabular-nums; } .ds-hoja { padding: 32px; border: 1px solid var(--color-tinta, #1b1b1f); border-radius: 0 4px 4px 4px; background: var(--color-hoja, #ffffff); } .ds-ficha-nombre { font-family: var(--fuente, 'Libre Franklin', Arial, sans-serif); font-size: 34px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; color: var(--color-tinta, #1b1b1f); margin: 0; } .ds-placa { display: inline-block; margin: 20px 0 0; padding: 6px 16px; border: 2px solid var(--color-tinta, #1b1b1f); border-radius: 4px; font-family: var(--fuente, 'Libre Franklin', Arial, sans-serif); font-size: 24px; font-weight: 800; letter-spacing: 0.1em; font-variant-numeric: tabular-nums; color: var(--color-tinta, #1b1b1f); }"
+    },
+    {
+      "name": "Acción «Próximamente»",
+      "kind": "chip",
+      "refersTo": "chip-proximamente",
+      "description": "Acción aún no construida: visible, enfocable, en tinta suave y con la etiqueta violeta de sello.",
+      "html": "<button class=\"ds-accion\" aria-disabled=\"true\">Editar datos <span class=\"ds-pronto\">Próximamente</span></button>",
+      "css": ".ds-accion { min-height: 44px; display: inline-flex; align-items: center; gap: 10px; padding: 0; border: none; background: none; font-family: var(--fuente, 'Libre Franklin', Arial, sans-serif); font-size: 15px; font-weight: 700; color: var(--color-tinta-suave, #4a4a52); cursor: not-allowed; } .ds-accion:focus-visible { outline: 2px solid var(--color-sello, #433a8f); outline-offset: 2px; } .ds-pronto { padding: 2px 8px; border: 1px solid var(--color-sello, #433a8f); border-radius: 2px; font-size: 11px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-sello, #433a8f); }"
+    },
+    {
+      "name": "Sello",
+      "kind": "custom",
+      "refersTo": "sello",
+      "description": "El movimiento propio del mundo: sello violeta de doble marco, girado -8°, que se estampa sobre la hoja de revisiones.",
+      "html": "<div class=\"ds-sello-zona\"><div class=\"ds-sello\"><span>Próximamente</span></div></div>",
+      "css": ".ds-sello-zona { position: relative; height: 160px; background: repeating-linear-gradient(to bottom, transparent 0 51px, var(--color-pauta, #d9d6cf) 51px 52px); } .ds-sello { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(-8deg); padding: 4px; border: 3px solid var(--color-sello, #433a8f); border-radius: 4px; color: var(--color-sello, #433a8f); animation: ds-estampar 0.4s cubic-bezier(0.16, 1, 0.3, 1) both; } .ds-sello span { display: block; padding: 8px 22px; border: 1px solid var(--color-sello, #433a8f); font-family: var(--fuente, 'Libre Franklin', Arial, sans-serif); font-size: 26px; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; background-color: rgba(255, 255, 255, 0.85); } @keyframes ds-estampar { from { opacity: 0; transform: translate(-50%, -50%) rotate(-8deg) scale(1.35); } to { opacity: 1; transform: translate(-50%, -50%) rotate(-8deg) scale(1); } }"
+    },
+    {
+      "name": "Diálogo de confirmación",
+      "kind": "card",
+      "refersTo": "dialog",
+      "description": "Hoja del libro con título subrayado en tinta, para confirmar acciones destructivas.",
+      "html": "<div class=\"ds-dialogo\"><h2 class=\"ds-dialogo-titulo\">¿Eliminar este vehículo?</h2><p class=\"ds-dialogo-texto\">Se borrará <strong>1234 ABC</strong> y su hoja de revisiones.</p><div class=\"ds-dialogo-botones\"><button class=\"ds-b ds-b2\">Cancelar</button><button class=\"ds-b ds-b3\">Eliminar</button></div></div>",
+      "css": ".ds-dialogo { width: min(460px, 100%); padding: 28px 28px 24px; border: 1px solid var(--color-tinta, #1b1b1f); border-radius: 4px; background-color: var(--color-hoja, #ffffff); color: var(--color-tinta, #1b1b1f); font-family: var(--fuente, 'Libre Franklin', Arial, sans-serif); } .ds-dialogo-titulo { font-size: 24px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.1; margin: 0 0 14px; padding-bottom: 14px; border-bottom: 2px solid var(--color-tinta, #1b1b1f); } .ds-dialogo-texto { margin: 0; color: var(--color-tinta-suave, #4a4a52); } .ds-dialogo-texto strong { color: var(--color-tinta, #1b1b1f); letter-spacing: 0.06em; } .ds-dialogo-botones { display: flex; justify-content: flex-end; gap: 12px; margin-top: 28px; } .ds-b { height: 48px; padding: 0 22px; border-radius: 4px; font-family: var(--fuente, 'Libre Franklin', Arial, sans-serif); font-size: 16px; font-weight: 700; cursor: pointer; } .ds-b:focus-visible { outline: 2px solid var(--color-sello, #433a8f); outline-offset: 2px; } .ds-b2 { background: var(--color-hoja, #ffffff); color: var(--color-tinta, #1b1b1f); border: 1px solid var(--color-tinta, #1b1b1f); } .ds-b2:hover { background: var(--color-hoja-gris, #f4f2ee); } .ds-b3 { background: var(--color-error, #b42318); color: var(--color-hoja, #ffffff); border: none; } .ds-b3:hover { background: var(--color-error-oscuro, #8c1b12); }"
+    },
+    {
+      "name": "Aviso flotante",
+      "kind": "custom",
+      "refersTo": "toast",
+      "description": "Aviso breve en tinta, sin sombra, con borde interior blanco.",
+      "html": "<div class=\"ds-aviso\">Podrás editar los datos del vehículo muy pronto.</div>",
+      "css": ".ds-aviso { display: inline-block; padding: 14px 20px; border-radius: 4px; background-color: var(--color-tinta, #1b1b1f); color: var(--color-hoja, #ffffff); font-family: var(--fuente, 'Libre Franklin', Arial, sans-serif); font-weight: 600; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Libro de revisiones",
+    "overview": "**Creative North Star: \"Libro de revisiones\"**\n\nCoidaCar se presenta como el libro de revisiones que el fabricante entrega con cada vehículo: una tapa de vinilo burdeos, hojas blancas con pauta gris piedra, tinta casi negra para escribir y una tinta violeta de sello reservada para marcar estados. Cada vehículo es una pestaña del libro y su ficha es una hoja pautada lista para sellar. La cabecera y la portada de las páginas de acceso son la tapa; todo lo demás es la hoja.\n\nEl sistema es plano y de papel: la profundidad se dibuja con reglas de tinta de 1 px y con la pauta, nunca con sombras difusas. Las esquinas son casi rectas (4 px). Una sola familia, Libre Franklin, hace todo el trabajo: títulos en peso 800 con el tracking cerrado, etiquetas en mayúsculas espaciadas como las cabeceras de las casillas de un formulario impreso, la marca en mayúsculas muy espaciadas como el rótulo de una tapa. La densidad es la de un documento: datos alineados con números tabulares, filas separadas por la pauta.\n\nCompromisos de marca que limitan el sistema: el único elemento fijo es el nombre CoidaCar; toda la interfaz está en español; el resultado no debe parecer infantil. La rejilla de tarjetas de SaaS y la foto de coche como decorado quedan rechazadas: el mundo anterior («El garaje bien cuidado», crema y verde con foto) está retirado.",
+    "keyCharacteristics": [
+      "Tapa burdeos para la cabecera, la portada y la acción principal; hoja blanca para el contenido.",
+      "Reglas de tinta de 1 px en lugar de sombras; pauta gris piedra para separar filas.",
+      "Tinta violeta de sello solo para estados: «Próximamente», el foco del teclado y la selección de texto.",
+      "Una sola familia (Libre Franklin 400 a 800), títulos en 800 con tracking negativo y etiquetas en mayúsculas espaciadas.",
+      "Esquinas casi rectas (4 px; 2 px en la etiqueta «Próximamente»).",
+      "Movimiento corto y con propósito: el sello se estampa, la pauta se traza mientras se carga."
+    ],
+    "rules": [
+      {
+        "name": "The Sello Rule",
+        "body": "El violeta de sello solo marca estados: «Próximamente», el foco y la selección. Nunca decora, nunca es un botón ni un enlace.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tapa Rule",
+        "body": "El burdeos es la tapa y la acción principal. Una pantalla tiene una sola acción burdeos rellena.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Family Rule",
+        "body": "Libre Franklin de 400 a 800 y nada más. La jerarquía sale del peso, el tamaño y el tracking, no de una segunda familia.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Rule",
+        "body": "Matrículas, kilómetros, fechas y contadores llevan `font-variant-numeric: tabular-nums`.",
+        "section": "typography"
+      },
+      {
+        "name": "The Ruled Edge Rule",
+        "body": "Si algo necesita separarse de lo que tiene detrás, lleva una regla de tinta de 1 px, no una sombra.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** separar planos con reglas de tinta de 1px y filas con la pauta.",
+      "**Do** usar las variables de `src/index.css` (`--color-tapa`, `--color-tinta`, `--color-sello`...) en lugar de valores escritos a mano.",
+      "**Do** reservar el violeta de sello para estados: «Próximamente», foco y selección.",
+      "**Do** poner un solo título de página (h1) por pantalla.",
+      "**Do** mostrar las funciones aún no construidas como «Próximamente»: visibles, enfocables y con un aviso al pulsarlas.",
+      "**Do** confirmar las acciones destructivas con el diálogo del libro (`DialogoConfirmar`), con «Cancelar» enfocado por defecto.",
+      "**Do** usar números tabulares en matrículas, kilómetros, fechas y contadores.",
+      "**Do** mantener toda la interfaz en español y con un tono adulto.",
+      "**Do** respetar `prefers-reduced-motion`: sin transiciones ni animaciones."
+    ],
+    "donts": [
+      "**Don't** poner etiquetas o antetítulos (eyebrows) encima de los títulos.",
+      "**Don't** usar sombras difusas para separar o elevar; las únicas sombras son líneas interiores nítidas.",
+      "**Don't** usar el violeta de sello como color de marca, de botón o de enlace.",
+      "**Don't** dejar botones muertos y silenciosos para funciones que no existen.",
+      "**Don't** usar `window.confirm` ni diálogos del navegador.",
+      "**Don't** volver a la rejilla de tarjetas de SaaS ni a la foto de coche como decorado.",
+      "**Don't** añadir una segunda familia tipográfica.",
+      "**Don't** hacer que la interfaz parezca infantil: ni radios por encima de 4px ni colores fuera de esta paleta."
+    ]
+  }
+}

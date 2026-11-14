@@ -43,8 +43,6 @@ function RegisterForm() {
 
   return (
     <form className="formulario" onSubmit={enviarFormulario}>
-      <h2 className="formulario-titulo">Crea tu cuenta</h2>
-
       {/* Nombre y Apellidos en la misma línea */}
       <div className="formulario-fila">
         <div className="formulario-campo">
@@ -55,6 +53,7 @@ function RegisterForm() {
             className="formulario-input"
             id="nombre"
             type="text"
+            autoComplete="given-name"
             required
             value={nombre}
             onChange={(evento) => setNombre(evento.target.value)}
@@ -69,6 +68,7 @@ function RegisterForm() {
             className="formulario-input"
             id="apellidos"
             type="text"
+            autoComplete="family-name"
             required
             value={apellidos}
             onChange={(evento) => setApellidos(evento.target.value)}
@@ -83,6 +83,7 @@ function RegisterForm() {
         className="formulario-input"
         id="email"
         type="email"
+        autoComplete="email"
         required
         value={email}
         onChange={(evento) => setEmail(evento.target.value)}
@@ -95,6 +96,7 @@ function RegisterForm() {
         className="formulario-input"
         id="contrasena"
         type="password"
+        autoComplete="new-password"
         required
         value={password}
         onChange={(evento) => setPassword(evento.target.value)}
@@ -107,13 +109,23 @@ function RegisterForm() {
         className="formulario-input"
         id="repetir-contrasena"
         type="password"
+        autoComplete="new-password"
         required
         value={repetirPassword}
         onChange={(evento) => setRepetirPassword(evento.target.value)}
       />
 
-      {exito && <p className="formulario-exito">Usuario registrado correctamente</p>}
-      {error && <p className="formulario-error">{error}</p>}
+      {/* role="status" y role="alert" hacen que los lectores de pantalla lean el mensaje */}
+      {exito && (
+        <p className="formulario-exito" role="status">
+          Cuenta creada. Te llevamos al inicio de sesión...
+        </p>
+      )}
+      {error && (
+        <p className="formulario-error" role="alert">
+          {error}
+        </p>
+      )}
 
       {/* Desactivado mientras se envía (o tras registrarse) para evitar envíos repetidos */}
       <button className="boton boton-principal" type="submit" disabled={enviando}>
