@@ -1,21 +1,37 @@
 import { useState, type FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router'
-import { anadirVehiculo } from '../api'
+import { anadirVehiculo, modificarVehiculo, type Vehiculo } from '../api'
 import './Formulario.css'
 
-// Tarjeta con el formulario para añadir un vehículo al garaje.
+// Propiedades del formulario
+type Props = {
+  // Si se pasa un vehículo, el formulario sirve para editarlo:
+  // empieza relleno con sus datos y al enviar guarda los cambios.
+  // Si no se pasa, sirve para añadir uno nuevo.
+  vehiculo?: Vehiculo
+}
+
+// Formulario para añadir un vehículo al garaje o modificar uno existente.
 // Envía los datos al servidor y, si todo va bien, vuelve a «Mi garaje».
-function VehiculoForm() {
-  const [matricula, setMatricula] = useState('')
-  const [numeroBastidor, setNumeroBastidor] = useState('')
-  const [marca, setMarca] = useState('')
-  const [modelo, setModelo] = useState('')
-  const [version, setVersion] = useState('')
-  const [tipoVehiculo, setTipoVehiculo] = useState('')
-  const [tipoCombustible, setTipoCombustible] = useState('')
-  const [fechaMatriculacion, setFechaMatriculacion] = useState('')
+function VehiculoForm({ vehiculo }: Props) {
+  const editando = vehiculo !== undefined
+
+  // Cada campo empieza con el dato del vehículo (al editar) o vacío (al añadir)
+  const [matricula, setMatricula] = useState(vehiculo?.matricula ?? '')
+  const [numeroBastidor, setNumeroBastidor] = useState(vehiculo?.numeroBastidor ?? '')
+  const [marca, setMarca] = useState(vehiculo?.marca ?? '')
+  const [modelo, setModelo] = useState(vehiculo?.modelo ?? '')
+  const [version, setVersion] = useState(vehiculo?.version ?? '')
+  const [tipoVehiculo, setTipoVehiculo] = useState(vehiculo?.tipoVehiculo ?? '')
+  const [tipoCombustible, setTipoCombustible] = useState(vehiculo?.tipoCombustible ?? '')
+  // El campo de fecha necesita el formato AAAA-MM-DD (los 10 primeros caracteres)
+  const [fechaMatriculacion, setFechaMatriculacion] = useState(
+    vehiculo?.fechaMatriculacion.slice(0, 10) ?? '',
+  )
   // Se guarda como texto mientras se escribe y se convierte a número al enviar
-  const [kilometraje, setKilometraje] = useState('')
+  const [kilometraje, setKilometraje] = useState(
+    vehiculo ? String(vehiculo.kilometrajeActual) : '',
+  )
   const [enviando, setEnviando] = useState(false)
   const [exito, setExito] = useState(false)
   const [error, setError] = useState(false)
@@ -26,18 +42,24 @@ function VehiculoForm() {
     setEnviando(true)
     setError(false)
 
+    const datos = {
+      matricula,
+      numeroBastidor,
+      marca,
+      modelo,
+      version,
+      tipoVehiculo,
+      tipoCombustible,
+      fechaMatriculacion,
+      kilometrajeActual: Number(kilometraje),
+    }
+
     try {
-      await anadirVehiculo({
-        matricula,
-        numeroBastidor,
-        marca,
-        modelo,
-        version,
-        tipoVehiculo,
-        tipoCombustible,
-        fechaMatriculacion,
-        kilometrajeActual: Number(kilometraje),
-      })
+      if (editando) {
+        await modificarVehiculo(vehiculo.idCoche, datos)
+      } else {
+        await anadirVehiculo(datos)
+      }
       setExito(true)
       // Tras 2 segundos mostrando el mensaje, volvemos al garaje
       setTimeout(() => navigate('/garaje'), 2000)
@@ -201,18 +223,20 @@ function VehiculoForm() {
       {/* role="status" y role="alert" hacen que los lectores de pantalla lean el mensaje */}
       {exito && (
         <p className="formulario-exito" role="status">
-          Vehículo añadido. Volviendo a Mi garaje...
+          {editando ? 'Cambios guardados' : 'Vehículo añadido'}. Volviendo a Mi garaje...
         </p>
       )}
       {error && (
         <p className="formulario-error" role="alert">
-          No se ha podido añadir el vehículo. Revisa los datos e inténtalo de nuevo.
+          {editando
+            ? 'No se han podido guardar los cambios. Revisa los datos e inténtalo de nuevo.'
+            : 'No se ha podido añadir el vehículo. Revisa los datos e inténtalo de nuevo.'}
         </p>
       )}
 
-      {/* Desactivado mientras se envía (o tras añadirlo) para evitar envíos repetidos */}
+      {/* Desactivado mientras se envía (o tras guardar) para evitar envíos repetidos */}
       <button className="boton boton-principal" type="submit" disabled={enviando}>
-        {enviando ? 'Guardando...' : 'Añadir vehículo'}
+        {enviando ? 'Guardando...' : editando ? 'Guardar cambios' : 'Añadir vehículo'}
       </button>
 
       <p className="formulario-texto">

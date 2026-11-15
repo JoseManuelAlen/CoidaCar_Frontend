@@ -3,36 +3,8 @@ import { Navigate, useNavigate } from 'react-router'
 import { eliminarVehiculo, obtenerVehiculos, type Vehiculo } from '../api'
 import { haySesion } from '../sesion'
 import DialogoConfirmar from '../components/DialogoConfirmar'
+import FichaVehiculo from '../components/FichaVehiculo'
 import './GaragePage.css'
-
-// Nombres para mostrar de los valores que guarda el servidor
-const NOMBRES_TIPO: Record<string, string> = {
-  TURISMO: 'Coche',
-  MOTOCICLETA: 'Moto',
-  FURGONETA: 'Furgoneta',
-}
-
-const NOMBRES_COMBUSTIBLE: Record<string, string> = {
-  GASOLINA: 'Gasolina',
-  DIESEL: 'Diésel',
-  HIBRIDO: 'Híbrido',
-  ELECTRICO: 'Eléctrico',
-  GLP: 'Gas (GLP)',
-  GNC: 'Gas natural (GNC)',
-  OTRO: 'Otro',
-}
-
-// Formato de los kilómetros con punto de miles siempre (8.400 y no 8400)
-const formatoKm = new Intl.NumberFormat('es-ES', { useGrouping: 'always' })
-
-// Convierte "2019-03-01" en "1 mar 2019"
-function formatearFecha(texto: string) {
-  const fecha = new Date(`${texto}T00:00:00`)
-  if (Number.isNaN(fecha.getTime())) {
-    return texto
-  }
-  return fecha.toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' })
-}
 
 // Número de filas vacías que se dibujan en la hoja de revisiones
 const FILAS_HOJA = 5
@@ -46,7 +18,7 @@ function GaragePage() {
   const [error, setError] = useState(false)
 
   // Identificador del vehículo cuya pestaña está abierta
-  const [idActivo, setIdActivo] = useState<number | null>(null)
+  const [idActivo, setIdActivo] = useState<string | null>(null)
 
   // Vehículo que el usuario quiere eliminar (null si el diálogo está cerrado)
   const [aEliminar, setAEliminar] = useState<Vehiculo | null>(null)
@@ -57,7 +29,7 @@ function GaragePage() {
   const [aviso, setAviso] = useState('')
 
   // Referencias a los botones de las pestañas, para mover el foco con el teclado
-  const pestanas = useRef<Map<number, HTMLButtonElement>>(new Map())
+  const pestanas = useRef<Map<string, HTMLButtonElement>>(new Map())
   // Fila de pestañas y si quedan pestañas por ver a la derecha (para difuminar el borde)
   const filaPestanas = useRef<HTMLDivElement>(null)
   const [hayMasPestanas, setHayMasPestanas] = useState(false)
@@ -128,7 +100,7 @@ function GaragePage() {
   }
 
   // Abre una pestaña y le pone el foco
-  function abrirPestana(id: number) {
+  function abrirPestana(id: string) {
     setIdActivo(id)
     pestanas.current.get(id)?.focus()
   }
@@ -329,40 +301,15 @@ function GaragePage() {
               <h3 className="garaje-ficha-nombre">
                 {activo.marca} {activo.modelo}
               </h3>
-              {activo.version && <p className="garaje-ficha-version">{activo.version}</p>}
-
-              <p className="garaje-placa" aria-label={`Matrícula ${activo.matricula}`}>
-                {activo.matricula}
-              </p>
-
-              <dl className="garaje-datos">
-                <div>
-                  <dt>Tipo</dt>
-                  <dd>{NOMBRES_TIPO[activo.tipoVehiculo] ?? 'Vehículo'}</dd>
-                </div>
-                <div>
-                  <dt>Combustible</dt>
-                  <dd>{NOMBRES_COMBUSTIBLE[activo.tipoCombustible] ?? 'Sin indicar'}</dd>
-                </div>
-                <div>
-                  <dt>Matriculación</dt>
-                  <dd>{formatearFecha(activo.fechaMatriculacion)}</dd>
-                </div>
-                <div>
-                  <dt>Kilómetros</dt>
-                  <dd className="garaje-datos-km">{formatoKm.format(activo.kilometrajeActual)} km</dd>
-                </div>
-              </dl>
+              <FichaVehiculo vehiculo={activo} />
 
               <div className="garaje-ficha-acciones">
-                {/* Editar todavía no existe: se ve, se puede enfocar y avisa al pulsarlo */}
                 <button
                   className="garaje-accion"
                   type="button"
-                  aria-disabled="true"
-                  onClick={() => setAviso('Podrás editar los datos del vehículo muy pronto.')}
+                  onClick={() => navigate(`/garaje/editar-vehiculo/${activo.idCoche}`)}
                 >
-                  Editar datos <span className="garaje-pronto">Próximamente</span>
+                  Editar datos
                 </button>
                 <button
                   className="garaje-accion garaje-accion-eliminar"
