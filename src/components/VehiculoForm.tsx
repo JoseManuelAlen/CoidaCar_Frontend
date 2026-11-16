@@ -62,6 +62,7 @@ function VehiculoForm({ vehiculo }: Props) {
       }
       setExito(true)
       // Tras 2 segundos mostrando el mensaje, volvemos al garaje
+      // («Mi garaje» se abre siempre sin ningún vehículo elegido)
       setTimeout(() => navigate('/garaje'), 2000)
     } catch (excepcion) {
       console.error(excepcion)

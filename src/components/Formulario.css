@@ -50,6 +50,46 @@ select.formulario-input {
   border-color: var(--color-tinta);
 }
 
+/* Campo de contraseña con el botón del ojo dentro, a la derecha */
+.formulario-contrasena {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Hueco a la derecha para que el texto no quede debajo del ojo */
+.formulario-contrasena .formulario-input {
+  padding-right: 52px;
+}
+
+/* Botón del ojo: 44px para que sea fácil de pulsar con el dedo */
+.formulario-ojo {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  border-radius: 4px;
+  background: none;
+  color: var(--color-tinta-suave);
+  cursor: pointer;
+  transition: color 0.15s ease-out;
+}
+
+.formulario-ojo:hover {
+  color: var(--color-tinta);
+}
+
+.formulario-ojo:focus-visible {
+  outline: 2px solid var(--color-sello);
+  outline-offset: -2px;
+}
+
 /* Fila con dos campos uno al lado del otro (ej. Nombre y Apellidos) */
 .formulario-fila {
   display: flex;

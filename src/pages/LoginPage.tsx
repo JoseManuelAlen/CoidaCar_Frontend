@@ -5,7 +5,7 @@ import LoginForm from '../components/LoginForm'
 function LoginPage() {
   return (
     <PaginaLibro
-      titulo="Tu libro de revisiones"
+      titulo="Tu libro de mantenimientos"
       subtitulo="Gestiona el mantenimiento de tus vehículos."
     >
       <LoginForm />

@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { registrarUsuario } from '../api'
+import CampoContrasena from './CampoContrasena'
 import './Formulario.css'
 
 // Tarjeta con el formulario de registro.
@@ -92,27 +93,22 @@ function RegisterForm() {
       <label className="formulario-etiqueta" htmlFor="contrasena">
         Contraseña
       </label>
-      <input
-        className="formulario-input"
+      {/* Cada campo tiene su propio ojo, así se puede comparar una con otra */}
+      <CampoContrasena
         id="contrasena"
-        type="password"
+        valor={password}
+        alCambiar={setPassword}
         autoComplete="new-password"
-        required
-        value={password}
-        onChange={(evento) => setPassword(evento.target.value)}
       />
 
       <label className="formulario-etiqueta" htmlFor="repetir-contrasena">
         Repetir contraseña
       </label>
-      <input
-        className="formulario-input"
+      <CampoContrasena
         id="repetir-contrasena"
-        type="password"
+        valor={repetirPassword}
+        alCambiar={setRepetirPassword}
         autoComplete="new-password"
-        required
-        value={repetirPassword}
-        onChange={(evento) => setRepetirPassword(evento.target.value)}
       />
 
       {/* role="status" y role="alert" hacen que los lectores de pantalla lean el mensaje */}

@@ -1,4 +1,5 @@
 import type { Vehiculo } from '../api'
+import { formatearMatricula } from '../matricula'
 // Los estilos de la ficha (garaje-ficha-*, garaje-placa, garaje-datos) están en la hoja del garaje
 import '../pages/GaragePage.css'
 
@@ -44,7 +45,7 @@ function FichaVehiculo({ vehiculo }: Props) {
       {vehiculo.version && <p className="garaje-ficha-version">{vehiculo.version}</p>}
 
       <p className="garaje-placa" aria-label={`Matrícula ${vehiculo.matricula}`}>
-        {vehiculo.matricula}
+        {formatearMatricula(vehiculo.matricula)}
       </p>
 
       <dl className="garaje-datos">

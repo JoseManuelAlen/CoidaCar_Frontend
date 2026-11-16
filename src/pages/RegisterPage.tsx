@@ -5,8 +5,8 @@ import RegisterForm from '../components/RegisterForm'
 function RegisterPage() {
   return (
     <PaginaLibro
-      titulo="Abre tu libro"
-      subtitulo="Crea tu cuenta y guarda tus vehículos en un solo lugar."
+      titulo="Crea tu cuenta"
+      subtitulo="Guarda tus vehículos en un solo lugar."
     >
       <RegisterForm />
     </PaginaLibro>

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Navigate, useNavigate, useParams } from 'react-router'
 import { obtenerVehiculos, type Vehiculo } from '../api'
 import { haySesion } from '../sesion'
+import { formatearMatricula } from '../matricula'
 import FichaVehiculo from '../components/FichaVehiculo'
 import VehiculoForm from '../components/VehiculoForm'
 // Usa el mismo libro (pestañas y hoja) que «Mi garaje»
@@ -121,7 +122,7 @@ function EditarVehiculoPage() {
               <span className="garaje-pestana-nombre">
                 {vehiculo.marca} {vehiculo.modelo}
               </span>
-              <span className="garaje-pestana-matricula">{vehiculo.matricula}</span>
+              <span className="garaje-pestana-matricula">{formatearMatricula(vehiculo.matricula)}</span>
             </span>
           </div>
 

@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { iniciarSesionServidor } from '../api'
 import { guardarSesion } from '../sesion'
+import CampoContrasena from './CampoContrasena'
 import './Formulario.css'
 
 // Tarjeta con el formulario de acceso.
@@ -64,14 +65,12 @@ function LoginForm() {
       <label className="formulario-etiqueta" htmlFor="contrasena">
         Contraseña
       </label>
-      <input
-        className="formulario-input"
+      {/* Campo de contraseña con el botón del ojo a la derecha */}
+      <CampoContrasena
         id="contrasena"
-        type="password"
+        valor={password}
+        alCambiar={setPassword}
         autoComplete="current-password"
-        required
-        value={password}
-        onChange={(evento) => setPassword(evento.target.value)}
       />
 
       {error && (

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { Navigate, useNavigate } from 'react-router'
 import { eliminarVehiculo, obtenerVehiculos, type Vehiculo } from '../api'
 import { haySesion } from '../sesion'
+import { formatearMatricula } from '../matricula'
 import DialogoConfirmar from '../components/DialogoConfirmar'
 import FichaVehiculo from '../components/FichaVehiculo'
 import './GaragePage.css'
@@ -17,7 +18,8 @@ function GaragePage() {
   const [cargando, setCargando] = useState(true)
   const [error, setError] = useState(false)
 
-  // Identificador del vehículo cuya pestaña está abierta
+  // Identificador del vehículo cuya pestaña está abierta.
+  // Empieza en null: al entrar no se ve ningún vehículo hasta que se pulse su pestaña.
   const [idActivo, setIdActivo] = useState<string | null>(null)
 
   // Vehículo que el usuario quiere eliminar (null si el diálogo está cerrado)
@@ -45,14 +47,11 @@ function GaragePage() {
   // Título "Tus vehículos", al que vuelve el foco si se borra el último
   const tituloLista = useRef<HTMLHeadingElement>(null)
 
-  // Pide los vehículos al servidor y guarda el resultado (o el error) cuando llega
+  // Pide los vehículos al servidor y guarda el resultado (o el error) cuando llega.
+  // No se abre ninguna pestaña: el usuario elige cuál ver.
   function pedirVehiculos() {
     obtenerVehiculos()
-      .then((lista) => {
-        setVehiculos(lista)
-        // Abrimos la primera pestaña
-        setIdActivo(lista.length > 0 ? lista[0].idCoche : null)
-      })
+      .then((lista) => setVehiculos(lista))
       .catch((excepcion) => {
         console.error(excepcion)
         setError(true)
@@ -60,7 +59,7 @@ function GaragePage() {
       .finally(() => setCargando(false))
   }
 
-  // Al abrir la página, pedimos los vehículos (una sola vez).
+  // Al abrir la página, pedimos los vehículos.
   // "cargando" ya empieza en true, así que no hace falta cambiarlo aquí.
   useEffect(() => {
     if (haySesion()) {
@@ -112,8 +111,14 @@ function GaragePage() {
     }
     const posicion = vehiculos.findIndex((v) => v.idCoche === idActivo)
     const paso = evento.key === 'ArrowRight' ? 1 : -1
-    // El % hace que al pasar del último se vuelva al primero (y al revés)
-    const siguiente = (posicion + paso + vehiculos.length) % vehiculos.length
+    let siguiente
+    if (posicion === -1) {
+      // Ninguna abierta todavía: la derecha abre la primera y la izquierda la última
+      siguiente = paso === 1 ? 0 : vehiculos.length - 1
+    } else {
+      // El % hace que al pasar del último se vuelva al primero (y al revés)
+      siguiente = (posicion + paso + vehiculos.length) % vehiculos.length
+    }
     abrirPestana(vehiculos[siguiente].idCoche)
     evento.preventDefault()
   }
@@ -135,13 +140,13 @@ function GaragePage() {
       setAviso(`${aEliminar.marca} ${aEliminar.modelo} se ha eliminado de tu garaje.`)
       setAEliminar(null)
 
-      // Abrimos otra pestaña y llevamos el foco a ella (o al título si no queda ninguna),
-      // para que quien usa el teclado no salte al principio de la página
+      // No queda ninguna pestaña abierta. Llevamos el foco a la primera pestaña
+      // (o al título si no queda ninguna) para que quien usa el teclado no salte
+      // al principio de la página
+      setIdActivo(null)
       if (restantes.length > 0) {
-        setIdActivo(restantes[0].idCoche)
         setTimeout(() => pestanas.current.get(restantes[0].idCoche)?.focus(), 0)
       } else {
-        setIdActivo(null)
         setTimeout(() => tituloLista.current?.focus(), 0)
       }
     } catch (excepcion) {
@@ -171,8 +176,8 @@ function GaragePage() {
           <h1 className="garaje-titulo">Mi garaje</h1>
           <p className="garaje-subtitulo">
             {listaCargada && !garajeVacio
-              ? `${textoContador} en tu libro de revisiones.`
-              : 'Tus vehículos, cada uno con su hoja de revisiones.'}
+              ? `${textoContador} en tu libro de mantenimiento.`
+              : 'Tus vehículos, cada uno con su hoja de mantenimiento.'}
           </p>
         </div>
 
@@ -243,8 +248,8 @@ function GaragePage() {
         </div>
       )}
 
-      {/* Libro con vehículos: pestañas arriba y la hoja del vehículo elegido debajo */}
-      {listaCargada && activo && (
+      {/* Libro con vehículos: pestañas arriba y, si se ha elegido uno, su hoja debajo */}
+      {listaCargada && !garajeVacio && (
         <div className="garaje-libro">
           <div
             ref={(fila) => {
@@ -258,8 +263,11 @@ function GaragePage() {
             onKeyDown={teclaEnPestanas}
             onScroll={comprobarMasPestanas}
           >
-            {vehiculos.map((vehiculo) => {
-              const elegido = vehiculo.idCoche === activo.idCoche
+            {vehiculos.map((vehiculo, posicion) => {
+              const elegido = vehiculo.idCoche === activo?.idCoche
+              // Solo una pestaña entra en el recorrido con Tab (las demás, con flechas):
+              // la abierta o, si no hay ninguna abierta, la primera
+              const conTab = activo ? elegido : posicion === 0
               return (
                 <button
                   key={vehiculo.idCoche}
@@ -274,21 +282,22 @@ function GaragePage() {
                   id={`pestana-${vehiculo.idCoche}`}
                   aria-selected={elegido}
                   aria-controls="hoja-vehiculo"
-                  // Solo la pestaña abierta entra en el recorrido con Tab; las demás, con flechas
-                  tabIndex={elegido ? 0 : -1}
+                  tabIndex={conTab ? 0 : -1}
                   onClick={() => setIdActivo(vehiculo.idCoche)}
                 >
                   <span className="garaje-pestana-nombre">
                     {vehiculo.marca} {vehiculo.modelo}
                   </span>
-                  <span className="garaje-pestana-matricula">{vehiculo.matricula}</span>
+                  <span className="garaje-pestana-matricula">{formatearMatricula(vehiculo.matricula)}</span>
                 </button>
               )
             })}
           </div>
 
-          {/* La hoja del vehículo abierto. La "key" hace que el sello se vuelva a estampar
+          {/* La hoja del vehículo abierto (solo si se ha pulsado una pestaña).
+              La "key" hace que el sello se vuelva a estampar
               (se repita la animación) cada vez que se cambia de pestaña. */}
+          {activo && (
           <section
             className="garaje-hoja"
             id="hoja-vehiculo"
@@ -365,6 +374,7 @@ function GaragePage() {
               </p>
             </div>
           </section>
+          )}
         </div>
       )}
 
@@ -380,7 +390,7 @@ function GaragePage() {
         onCancelar={() => setAEliminar(null)}
       >
         <p>
-          El vehículo con matrícula <strong>{aEliminar?.matricula}</strong> desaparecerá de tu
+          El vehículo con matrícula <strong>{aEliminar && formatearMatricula(aEliminar.matricula)}</strong> desaparecerá de tu
           garaje. Esta acción no se puede deshacer.
         </p>
       </DialogoConfirmar>
