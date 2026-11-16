@@ -50,6 +50,50 @@ select.formulario-input {
   border-color: var(--color-tinta);
 }
 
+/* Cuadro de texto de varias líneas (ej. descripción): crece hacia abajo si hace falta */
+.formulario-textarea {
+  height: auto;
+  min-height: 96px;
+  padding: 12px 14px;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+/* Asterisco de los campos obligatorios, en burdeos de tapa (componente Obligatorio) */
+.formulario-obligatorio {
+  color: var(--color-tapa);
+  font-weight: 700;
+}
+
+/* Nota al principio del formulario: «Los campos con * son obligatorios.» */
+.formulario-nota {
+  margin-bottom: 16px;
+  font-size: 15px;
+  color: var(--color-tinta-suave);
+}
+
+/* Grupo de campos con título propio (ej. «Repetir»), separado por la pauta */
+.formulario-grupo {
+  margin: 4px 0 0;
+  padding: 20px 0 0;
+  border: none;
+  border-top: 1px solid var(--color-pauta);
+}
+
+.formulario-grupo-titulo {
+  padding: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--color-tinta);
+}
+
+/* Texto de ayuda bajo un título o un campo */
+.formulario-ayuda {
+  margin: 4px 0 14px;
+  font-size: 15px;
+  color: var(--color-tinta-suave);
+}
+
 /* Campo de contraseña con el botón del ojo dentro, a la derecha */
 .formulario-contrasena {
   position: relative;

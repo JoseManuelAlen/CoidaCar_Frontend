@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { anadirVehiculo, modificarVehiculo, type Vehiculo } from '../api'
+import Obligatorio from './Obligatorio'
 import './Formulario.css'
 
 // Propiedades del formulario
@@ -71,8 +72,13 @@ function VehiculoForm({ vehiculo }: Props) {
 
   return (
     <form className="formulario" onSubmit={enviarFormulario}>
+      {/* Explica qué significa el asterisco de los campos obligatorios */}
+      <p className="formulario-nota">
+        Los campos con <span className="formulario-obligatorio">*</span> son obligatorios.
+      </p>
+
       <label className="formulario-etiqueta" htmlFor="matricula">
-        Matrícula
+        Matrícula<Obligatorio />
       </label>
       <input
         className="formulario-input"
@@ -87,7 +93,7 @@ function VehiculoForm({ vehiculo }: Props) {
       <div className="formulario-fila">
         <div className="formulario-campo">
           <label className="formulario-etiqueta" htmlFor="marca">
-            Marca
+            Marca<Obligatorio />
           </label>
           <input
             className="formulario-input"
@@ -101,7 +107,7 @@ function VehiculoForm({ vehiculo }: Props) {
 
         <div className="formulario-campo">
           <label className="formulario-etiqueta" htmlFor="modelo">
-            Modelo
+            Modelo<Obligatorio />
           </label>
           <input
             className="formulario-input"
@@ -129,7 +135,7 @@ function VehiculoForm({ vehiculo }: Props) {
       <div className="formulario-fila">
         <div className="formulario-campo">
           <label className="formulario-etiqueta" htmlFor="tipo-vehiculo">
-            Tipo de vehículo
+            Tipo de vehículo<Obligatorio />
           </label>
           <select
             className="formulario-input"
@@ -147,7 +153,7 @@ function VehiculoForm({ vehiculo }: Props) {
 
         <div className="formulario-campo">
           <label className="formulario-etiqueta" htmlFor="tipo-combustible">
-            Tipo de combustible
+            Tipo de combustible<Obligatorio />
           </label>
           <select
             className="formulario-input"
@@ -172,7 +178,7 @@ function VehiculoForm({ vehiculo }: Props) {
       <div className="formulario-fila">
         <div className="formulario-campo">
           <label className="formulario-etiqueta" htmlFor="fecha-matriculacion">
-            Fecha de matriculación
+            Fecha de matriculación<Obligatorio />
           </label>
           <input
             className="formulario-input"
@@ -186,7 +192,7 @@ function VehiculoForm({ vehiculo }: Props) {
 
         <div className="formulario-campo">
           <label className="formulario-etiqueta" htmlFor="kilometraje">
-            Kilometraje actual (km)
+            Kilometraje actual (km)<Obligatorio />
           </label>
           <input
             className="formulario-input"

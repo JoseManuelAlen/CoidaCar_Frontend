@@ -272,7 +272,7 @@ Compromisos de marca que limitan el sistema: el único elemento fijo es el nombr
 **Key Characteristics:**
 - Tapa burdeos para la cabecera, la portada y la acción principal; hoja blanca para el contenido.
 - Reglas de tinta de 1 px en lugar de sombras; pauta gris piedra para separar filas.
-- Tinta violeta de sello solo para estados: «Próximamente», el foco del teclado y la selección de texto.
+- Tinta violeta de sello solo para estados: «En blanco», «Próximamente», el foco del teclado y la selección de texto.
 - Una sola familia (Libre Franklin 400 a 800), títulos en 800 con tracking negativo y etiquetas en mayúsculas espaciadas.
 - Esquinas casi rectas (4 px; 2 px en la etiqueta «Próximamente»).
 - Movimiento corto y con propósito: el sello se estampa, la pauta se traza mientras se carga.
@@ -288,7 +288,7 @@ Una paleta de libro impreso: un burdeos de tapa, blanco y gris piedra de papel, 
 - **Burdeos noche** (tapa-noche): fondo del diálogo modal, siempre al 45 % de opacidad. El fondo oscurecido es burdeos muy oscuro, nunca negro.
 
 ### Secondary
-- **Violeta de sello** (sello): el sello «Próximamente» de la hoja de revisiones, la etiqueta «Próximamente» junto a acciones sin construir y el contorno de foco (2 px, separado 2 px).
+- **Violeta de sello** (sello): el sello «En blanco» de la hoja de mantenimientos vacía, la etiqueta «Próximamente» junto a acciones sin construir y el contorno de foco (2 px, separado 2 px).
 - **Violeta lavado** (sello-claro): fondo del texto seleccionado.
 
 ### Neutral
@@ -301,11 +301,11 @@ Una paleta de libro impreso: un burdeos de tapa, blanco y gris piedra de papel, 
 - **Máscara** (mascara): solo como canal alfa en el `mask-image` que difumina la fila de pestañas en móvil. Nunca es un color visible.
 
 ### Estados
-- **Rojo de error** (error), **rojo de error oscuro** (error-oscuro) y **rojo lavado** (error-claro): mensajes de error, borde del estado de error, acción «Eliminar vehículo» y botón de peligro con su hover.
+- **Rojo de error** (error), **rojo de error oscuro** (error-oscuro) y **rojo lavado** (error-claro): mensajes de error, borde del estado de error, acciones «Eliminar vehículo» y «Eliminar» (mantenimiento) y botón de peligro con su hover.
 - **Verde de éxito** (exito) y **verde lavado** (exito-claro): mensaje de éxito (cuenta creada).
 
 ### Named Rules
-**The Sello Rule.** El violeta de sello solo marca estados: «Próximamente», el foco y la selección. Nunca decora, nunca es un botón ni un enlace.
+**The Sello Rule.** El violeta de sello solo marca estados: «En blanco», «Próximamente», el foco y la selección. Nunca decora, nunca es un botón ni un enlace.
 
 **The Tapa Rule.** El burdeos es la tapa y la acción principal. Una pantalla tiene una sola acción burdeos rellena.
 
@@ -321,10 +321,10 @@ Una paleta de libro impreso: un burdeos de tapa, blanco y gris piedra de papel, 
 - **Portada** (800, 44px, -0.02em; 34px por debajo de 960px, 32px en móvil): el título de la tapa en inicio de sesión y registro.
 - **Headline** (800, 34px, -0.02em; 28px en móvil): el nombre del vehículo en su ficha. El título del libro vacío usa 30px y -0.01em.
 - **Sello** (800, 26px, 0.18em, mayúsculas; 20px en móvil): el texto dentro del sello.
-- **Title** (800, 24px): título del diálogo y matrícula en la placa (0.1em, números tabulares). 22px para el título de la tabla de revisiones; 20px para los kilómetros destacados y la marca de la cabecera (0.16em, mayúsculas; 17px en móvil); 18px en 700 para el título de un estado (cargando, error).
+- **Title** (800, 24px): título del diálogo y matrícula en la placa (0.1em, números tabulares). 22px para el título de la tabla de mantenimientos («Revisiones y mantenimientos»); 20px para los kilómetros destacados y la marca de la cabecera (0.16em, mayúsculas; 17px en móvil); 18px en 700 para el título de un estado (cargando, error).
 - **Body** (400, 16px, 1.5): texto corriente y campos. 18px para el subtítulo de página, 17px para textos de entrada (subtítulo de portada, texto del libro vacío) con un máximo de 30 a 44ch, 15px para notas, mensajes y acciones de texto.
 - **Nav** (600, 15px; 14px en móvil): enlaces de la cabecera.
-- **Label** (700, 13px, 0.06em, mayúsculas): etiquetas de campo, términos de la ficha, cabeceras de tabla, número de hoja. La matrícula en la pestaña usa 13px en 600 con 0.08em.
+- **Label** (700, 13px, 0.06em, mayúsculas): etiquetas de campo, términos de la ficha, cabeceras de tabla. La matrícula en la pestaña usa 13px en 600 con 0.08em.
 - **Label de sello** (800, 11px, 0.08em, mayúsculas): la etiqueta «Próximamente».
 
 ### Named Rules
@@ -334,11 +334,11 @@ Una paleta de libro impreso: un burdeos de tapa, blanco y gris piedra de papel, 
 
 ## Layout
 
-El contenido vive en un contenedor de 1200px centrado, con 24px de margen lateral (16px en móvil). La cabecera mide 72px de alto (60px en móvil). «Mi garaje» y «Añadir vehículo» comparten la misma estructura: cabecera de página con el título a la izquierda y la acción a la derecha, debajo la fila de pestañas y la hoja. La hoja se divide en ficha (340px) y contenido; por debajo de 960px se apila. Las páginas de acceso son un libro abierto centrado de 1040px como máximo, con portada y hoja en proporción 5:7 (1:1.6 por debajo de 960px); por debajo de 680px la portada se convierte en una franja encima de la hoja, sin contorno.
+El contenido vive en un contenedor de 1200px centrado, con 24px de margen lateral (16px en móvil). La cabecera mide 72px de alto (60px en móvil). «Mi garaje» y las páginas de añadir o editar un vehículo o un mantenimiento comparten la misma estructura: cabecera de página con el título a la izquierda y la acción a la derecha, debajo la fila de pestañas y la hoja. En las páginas de editar y de mantenimientos hay una sola pestaña fija (la del vehículo), con su ficha a la izquierda y el formulario a la derecha. La hoja se divide en ficha (340px) y contenido; por debajo de 960px se apila. Las páginas de acceso son un libro abierto centrado de 1040px como máximo, con portada y hoja en proporción 5:7 (1:1.6 por debajo de 960px); por debajo de 680px la portada se convierte en una franja encima de la hoja, sin contorno.
 
 Ritmo de espaciado observado: 4, 8, 14, 16, 24, 32 y 44px dentro de los componentes; 56px de relleno vertical en la página del libro y 48/72px arriba y abajo en el garaje. Puntos de corte: 960px (la hoja se apila), 768px (cabecera y garaje compactos), 680px (el libro de acceso se apila), 480px (filas de formulario en columna y botones del diálogo a todo el ancho).
 
-En móvil, la fila de pestañas se desplaza en horizontal y difumina su borde derecho cuando quedan pestañas por ver; la tabla de revisiones muestra solo Fecha y Trabajo realizado.
+En móvil, la fila de pestañas se desplaza en horizontal y difumina su borde derecho cuando quedan pestañas por ver; la tabla de mantenimientos tiene pocas columnas y no oculta ninguna.
 
 ## Elevation & Depth
 
@@ -364,10 +364,10 @@ Los grosores de línea tienen significado: 1px para estructura y pauta, 2px para
 Rectos y firmes, de 48px de alto.
 - **Shape:** esquinas casi rectas (4px), relleno horizontal de 22px, texto en 700 a 16px.
 - **Primary:** tapa con texto blanco; hover a tapa-oscura. Una sola por pantalla.
-- **Secondary:** hoja con borde de tinta de 1px; hover a hoja-gris. Para «Cancelar» y «Reintentar».
+- **Secondary:** hoja con borde de tinta de 1px; hover a hoja-gris. Para «Cancelar», «Reintentar» y «Añadir mantenimiento» (junto al título de la tabla; a todo el ancho por debajo de 480px).
 - **Danger:** rojo de error con texto blanco; hover a error-oscuro. Solo para confirmar un borrado, dentro del diálogo.
 - **Hover / Focus:** cambio de color en 0.15s ease-out; foco con contorno violeta de 2px separado 2px. Desactivado: opacidad 0.6 y cursor de espera.
-- **Acción de texto:** sin caja, 44px de alto mínimo, 15px en 700, subrayado de 1px que pasa a 2px en hover. La variante de eliminar va en rojo de error.
+- **Acción de texto:** sin caja, 44px de alto mínimo, 15px en 700, subrayado de 1px que pasa a 2px en hover. La variante de eliminar va en rojo de error. Dentro de la tabla de mantenimientos («Editar» y «Eliminar») baja a 32px de alto y 14px, alineada a la derecha; por debajo de 768px vuelve a 44px.
 
 ### Chips
 - **«Próximamente»:** borde violeta de sello de 1px, radio de 2px, 11px en 800 y mayúsculas espaciadas. Acompaña a una acción que aún no existe: la acción se queda en tinta suave, sin subrayado, con `aria-disabled` y sigue siendo enfocable; al pulsarla aparece un aviso flotante.
@@ -381,6 +381,10 @@ Rectos y firmes, de 48px de alto.
 - **Style:** 48px de alto, borde pauta-fuerte de 1px, radio 4px, fondo blanco, relleno de 14px. Etiqueta encima en estilo Label. Las listas desplegables llevan una flecha propia dibujada en SVG con la tinta.
 - **Hover:** el borde pasa a tinta suave.
 - **Focus:** el borde pasa a tinta y aparece el contorno violeta de sello de 2px pegado al campo.
+- **Texto largo:** el cuadro de varias líneas (descripción) mide 96px como mínimo, con relleno de 12px 14px, y solo se estira hacia abajo.
+- **Obligatorio:** un asterisco (*) en burdeos de tapa y 700 al final de la etiqueta de cada campo obligatorio. Cada formulario empieza con la nota «Los campos con * son obligatorios.» (15px, tinta suave, 16px por debajo). Los campos opcionales no llevan ninguna marca. Un campo que solo es obligatorio en algunos casos (los km de un mantenimiento, si se indica cada cuántos km repetirlo) muestra el asterisco solo entonces.
+- **Grupo:** varios campos con título propio (ej. «Repetir») se separan con una línea de pauta arriba; título en 700 a 16px y una línea de ayuda de 15px en tinta suave.
+- **Contraseña:** botón de ojo de 44px dentro del campo, a la derecha, en tinta suave (tinta en hover); tachado cuando la contraseña está visible.
 - **Error / Success:** mensaje en bloque con fondo lavado (error-claro o exito-claro), texto de color pleno en 600 a 15px y relleno de 10px 14px.
 
 ### Navigation
@@ -389,13 +393,16 @@ Rectos y firmes, de 48px de alto.
 - **Móvil:** 60px de alto, márgenes de 16px y sin «Añadir vehículo» (la acción ya está en la página).
 
 ### Pestañas de vehículo
-La seña del sistema. Cada vehículo es una pestaña de 56px de alto mínimo con el nombre (16px, 700, cortado con «…») y la matrícula debajo (Label de 13px). Cerradas: hoja-gris con borde pauta-fuerte; hover a pauta. Abierta: blanca, borde de tinta, unida a la hoja (sin borde inferior) y con la franja burdeos de 3px arriba. Se navegan con las flechas del teclado; solo la abierta entra en el recorrido con Tab. En «Añadir vehículo» una pestaña fija «Nuevo vehículo / Hoja en blanco» ocupa el mismo lugar.
+La seña del sistema. Cada vehículo es una pestaña de 56px de alto mínimo con el nombre (16px, 700, cortado con «…») y la matrícula debajo (Label de 13px). Cerradas: hoja-gris con borde pauta-fuerte; hover a pauta. Abierta: blanca, borde de tinta, unida a la hoja (sin borde inferior) y con la franja burdeos de 3px arriba. Al entrar en «Mi garaje» no hay ninguna abierta y debajo no se ve hoja: solo la fila de pestañas sobre su raya de tinta (salvo al volver de añadir, editar o cancelar un mantenimiento, que abre la de ese vehículo). Pulsar la pestaña abierta la cierra y vuelve a no verse hoja. Se navegan con las flechas del teclado; solo la abierta (o la primera, si no hay ninguna abierta) entra en el recorrido con Tab. En «Añadir vehículo» una pestaña fija «Nuevo vehículo / Hoja en blanco» ocupa el mismo lugar.
 
 ### Placa de matrícula
 Blanca, borde de tinta de 2px, radio 4px, 24px en 800 con 0.1em y números tabulares.
 
+### Tabla de mantenimientos
+La hoja del vehículo, a la derecha de la ficha. Encima, el título «Revisiones y mantenimientos» (22px, 800) a la izquierda y el botón secundario «Añadir mantenimiento» a la derecha. Solo muestra la fecha y lo que se hizo: columnas Fecha y Trabajo, y una última sin título visible con «Editar» y «Eliminar». Los km, el lugar, el precio y el próximo mantenimiento no se ven en la tabla; se consultan y cambian al editar. Cabecera en Label sobre una regla de tinta de 2px; filas de 52px como mínimo separadas por la pauta, texto a 15px con números tabulares y centrado en vertical. En Trabajo, el título en 700 y debajo la descripción en tinta suave (respeta los saltos de línea). Si hay menos de cinco mantenimientos, se completan filas vacías hasta cinco para que siga pareciendo una hoja pautada. Eliminar pide confirmación con el diálogo del libro y después muestra el aviso flotante. No lleva número de hoja al pie.
+
 ### Sello
-El movimiento propio del mundo. Sobre la tabla de revisiones vacía y pautada, un sello violeta de doble marco, girado -8°, con el estado en mayúsculas muy espaciadas. Entra en 0.4s con `cubic-bezier(0.16, 1, 0.3, 1)`, desde un 135 % de tamaño hasta asentarse, y se vuelve a estampar al cambiar de pestaña. No recibe eventos de puntero.
+El movimiento propio del mundo. Sobre la tabla de mantenimientos vacía y pautada, un sello violeta de doble marco, girado -8°, con el estado en mayúsculas muy espaciadas: «En blanco». Entra en 0.4s con `cubic-bezier(0.16, 1, 0.3, 1)`, desde un 135 % de tamaño hasta asentarse, y se vuelve a estampar al cambiar de pestaña. No recibe eventos de puntero.
 
 ### Diálogo de confirmación
 Elemento `<dialog>` nativo de hasta 460px: hoja blanca con borde de tinta, título de 24px subrayado por una regla de tinta de 2px, botones abajo a la derecha («Cancelar» primero y con el foco, luego el botón de peligro). Fondo burdeos noche al 45 %. Entra en 0.2s subiendo 8px. En móvil los botones se reparten el ancho.
@@ -411,7 +418,7 @@ La hoja traza su pauta: cuatro líneas de 44px de alto que se dibujan de izquier
 ### Do:
 - **Do** separar planos con reglas de tinta de 1px y filas con la pauta.
 - **Do** usar las variables de `src/index.css` (`--color-tapa`, `--color-tinta`, `--color-sello`...) en lugar de valores escritos a mano.
-- **Do** reservar el violeta de sello para estados: «Próximamente», foco y selección.
+- **Do** reservar el violeta de sello para estados: «En blanco», «Próximamente», foco y selección.
 - **Do** poner un solo título de página (h1) por pantalla.
 - **Do** mostrar las funciones aún no construidas como «Próximamente»: visibles, enfocables y con un aviso al pulsarlas.
 - **Do** confirmar las acciones destructivas con el diálogo del libro (`DialogoConfirmar`), con «Cancelar» enfocado por defecto.

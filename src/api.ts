@@ -124,6 +124,130 @@ export async function modificarVehiculo(id: string, vehiculo: NuevoVehiculo): Pr
   }
 }
 
+// ---------- Mantenimientos de un vehículo ----------
+
+// Dónde se hizo el mantenimiento (el servidor solo admite estos dos valores)
+export type LugarMantenimiento = 'CASA' | 'TALLER'
+
+// Datos que se envían al añadir un mantenimiento.
+// Los que llevan "| null" son opcionales: se envía null si no se rellenan.
+export type NuevoMantenimiento = {
+  titulo: string // texto corto: "Cambio de aceite" (máximo 100 caracteres)
+  descripcion: string | null // texto libre: marca, referencia, taller, notas...
+  fecha: string // formato AAAA-MM-DD; no puede ser una fecha futura
+  kilometraje: number | null // km del coche ese día; obligatorio si se indica intervaloKm
+  precio: number | null
+  lugar: LugarMantenimiento
+  intervaloKm: number | null // cada cuántos km toca repetirlo
+  intervaloMeses: number | null // cada cuántos meses toca repetirlo
+}
+
+// Mantenimiento tal como lo devuelve el servidor: los datos enviados, su identificador
+// y cuándo toca el siguiente (el servidor lo calcula a partir de los intervalos).
+export type Mantenimiento = NuevoMantenimiento & {
+  idMantenimiento: string
+  idCoche: string
+  kmProximo: number | null
+  fechaProxima: string | null
+}
+
+// Dirección de los mantenimientos de un vehículo: /coches/{idCoche}/mantenimientos
+function urlMantenimientos(idCoche: string) {
+  return `${URL_COCHES}/${idCoche}/mantenimientos`
+}
+
+// Pide los mantenimientos de un vehículo, del más reciente al más antiguo.
+// Si el servidor responde con un error, lanza una excepción.
+export async function obtenerMantenimientos(idCoche: string): Promise<Mantenimiento[]> {
+  const respuesta = await fetch(urlMantenimientos(idCoche), {
+    headers: { Authorization: `Bearer ${obtenerToken()}` },
+  })
+
+  if (!respuesta.ok) {
+    throw new Error(`Error del servidor: ${respuesta.status}`)
+  }
+
+  return respuesta.json()
+}
+
+// Añade un mantenimiento a un vehículo.
+// Si los km del mantenimiento son más que los del vehículo, el servidor
+// actualiza también los km del vehículo; aquí no hay que hacer nada más.
+// Si el servidor responde con un error, lanza una excepción.
+export async function anadirMantenimiento(
+  idCoche: string,
+  mantenimiento: NuevoMantenimiento,
+): Promise<void> {
+  const respuesta = await fetch(urlMantenimientos(idCoche), {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${obtenerToken()}`,
+    },
+    body: JSON.stringify(mantenimiento),
+  })
+
+  if (!respuesta.ok) {
+    throw new Error(`Error del servidor: ${respuesta.status}`)
+  }
+}
+
+// Pide un solo mantenimiento (para rellenar el formulario de editar).
+// Si el servidor responde con un error (por ejemplo 404 si no existe), lanza una excepción.
+export async function obtenerMantenimiento(
+  idCoche: string,
+  idMantenimiento: string,
+): Promise<Mantenimiento> {
+  const respuesta = await fetch(`${urlMantenimientos(idCoche)}/${idMantenimiento}`, {
+    headers: { Authorization: `Bearer ${obtenerToken()}` },
+  })
+
+  if (!respuesta.ok) {
+    throw new Error(`Error del servidor: ${respuesta.status}`)
+  }
+
+  return respuesta.json()
+}
+
+// Guarda los cambios de un mantenimiento. Se envían todos los datos, igual que al añadirlo
+// (el servidor reemplaza todos los campos). También puede subir los km del coche.
+// Si el servidor responde con un error, lanza una excepción.
+export async function modificarMantenimiento(
+  idCoche: string,
+  idMantenimiento: string,
+  mantenimiento: NuevoMantenimiento,
+): Promise<void> {
+  const respuesta = await fetch(`${urlMantenimientos(idCoche)}/${idMantenimiento}`, {
+    method: 'PUT',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${obtenerToken()}`,
+    },
+    body: JSON.stringify(mantenimiento),
+  })
+
+  if (!respuesta.ok) {
+    throw new Error(`Error del servidor: ${respuesta.status}`)
+  }
+}
+
+// Elimina un mantenimiento. El servidor responde 204 (sin contenido).
+// Ojo: los km del coche no bajan aunque el mantenimiento borrado fuera el que los subió.
+// Si el servidor responde con un error, lanza una excepción.
+export async function eliminarMantenimiento(
+  idCoche: string,
+  idMantenimiento: string,
+): Promise<void> {
+  const respuesta = await fetch(`${urlMantenimientos(idCoche)}/${idMantenimiento}`, {
+    method: 'DELETE',
+    headers: { Authorization: `Bearer ${obtenerToken()}` },
+  })
+
+  if (!respuesta.ok) {
+    throw new Error(`Error del servidor: ${respuesta.status}`)
+  }
+}
+
 // Elimina un vehículo del usuario a partir de su identificador.
 // Si el servidor responde con un error, lanza una excepción.
 export async function eliminarVehiculo(id: string): Promise<void> {

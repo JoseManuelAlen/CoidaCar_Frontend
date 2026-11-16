@@ -1,5 +1,6 @@
 import type { Vehiculo } from '../api'
 import { formatearMatricula } from '../matricula'
+import { formatearFecha, formatearKm } from '../formato'
 // Los estilos de la ficha (garaje-ficha-*, garaje-placa, garaje-datos) están en la hoja del garaje
 import '../pages/GaragePage.css'
 
@@ -18,18 +19,6 @@ const NOMBRES_COMBUSTIBLE: Record<string, string> = {
   GLP: 'Gas (GLP)',
   GNC: 'Gas natural (GNC)',
   OTRO: 'Otro',
-}
-
-// Formato de los kilómetros con punto de miles siempre (8.400 y no 8400)
-const formatoKm = new Intl.NumberFormat('es-ES', { useGrouping: 'always' })
-
-// Convierte "2019-03-01" en "1 mar 2019"
-function formatearFecha(texto: string) {
-  const fecha = new Date(`${texto}T00:00:00`)
-  if (Number.isNaN(fecha.getTime())) {
-    return texto
-  }
-  return fecha.toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' })
 }
 
 // Propiedades de la ficha
@@ -63,7 +52,7 @@ function FichaVehiculo({ vehiculo }: Props) {
         </div>
         <div>
           <dt>Kilómetros</dt>
-          <dd className="garaje-datos-km">{formatoKm.format(vehiculo.kilometrajeActual)} km</dd>
+          <dd className="garaje-datos-km">{formatearKm(vehiculo.kilometrajeActual)}</dd>
         </div>
       </dl>
     </>

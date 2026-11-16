@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router'
 import { iniciarSesionServidor } from '../api'
 import { guardarSesion } from '../sesion'
 import CampoContrasena from './CampoContrasena'
+import Obligatorio from './Obligatorio'
 import './Formulario.css'
 
 // Tarjeta con el formulario de acceso.
@@ -49,8 +50,13 @@ function LoginForm() {
 
   return (
     <form className="formulario" onSubmit={enviarFormulario}>
+      {/* Explica qué significa el asterisco de los campos obligatorios */}
+      <p className="formulario-nota">
+        Los campos con <span className="formulario-obligatorio">*</span> son obligatorios.
+      </p>
+
       <label className="formulario-etiqueta" htmlFor="email">
-        Email
+        Email<Obligatorio />
       </label>
       <input
         className="formulario-input"
@@ -63,7 +69,7 @@ function LoginForm() {
       />
 
       <label className="formulario-etiqueta" htmlFor="contrasena">
-        Contraseña
+        Contraseña<Obligatorio />
       </label>
       {/* Campo de contraseña con el botón del ojo a la derecha */}
       <CampoContrasena

@@ -1,0 +1,216 @@
+import { useEffect, useRef, useState } from 'react'
+import { useNavigate } from 'react-router'
+import { eliminarMantenimiento, obtenerMantenimientos, type Mantenimiento } from '../api'
+import { formatearFecha } from '../formato'
+import DialogoConfirmar from './DialogoConfirmar'
+// Los estilos (garaje-revisiones, garaje-tabla...) están en la hoja del garaje
+import '../pages/GaragePage.css'
+
+// La tabla siempre dibuja al menos estas filas, aunque estén vacías, para que parezca una hoja pautada
+const FILAS_HOJA = 5
+
+// Propiedades de la tabla
+type Props = {
+  idCoche: string
+  // Para mostrar el aviso flotante de «Mi garaje» (ej. tras eliminar)
+  onAviso: (texto: string) => void
+}
+
+// Hoja de mantenimientos de un vehículo: pide la lista al servidor y la muestra en una tabla.
+// «Mi garaje» la vuelve a crear (con "key") al cambiar de pestaña, así que
+// cada vez empieza cargando y pide los mantenimientos del vehículo nuevo.
+function TablaMantenimientos({ idCoche, onAviso }: Props) {
+  const navigate = useNavigate()
+  const [mantenimientos, setMantenimientos] = useState<Mantenimiento[]>([])
+  const [cargando, setCargando] = useState(true)
+  const [error, setError] = useState(false)
+  // Número de intento: al pulsar «Reintentar» sube en 1 y eso vuelve a pedir la lista
+  const [intento, setIntento] = useState(0)
+
+  // Pide los mantenimientos al aparecer la tabla y en cada reintento.
+  // "cargando" ya empieza en true, así que no hace falta cambiarlo aquí.
+  useEffect(() => {
+    obtenerMantenimientos(idCoche)
+      .then((lista) => setMantenimientos(lista))
+      .catch((excepcion) => {
+        console.error(excepcion)
+        setError(true)
+      })
+      .finally(() => setCargando(false))
+  }, [idCoche, intento])
+
+  // Botón "Reintentar": vuelve a mostrar "cargando" y pide la lista otra vez
+  function reintentar() {
+    setCargando(true)
+    setError(false)
+    setIntento(intento + 1)
+  }
+
+  // Mantenimiento que el usuario quiere eliminar (null si el diálogo está cerrado)
+  const [aEliminar, setAEliminar] = useState<Mantenimiento | null>(null)
+  const [eliminando, setEliminando] = useState(false)
+  const [errorEliminar, setErrorEliminar] = useState('')
+
+  // Título de la tabla, al que vuelve el foco tras eliminar
+  // (la fila borrada desaparece y quien usa el teclado no debe saltar al principio)
+  const tituloTabla = useRef<HTMLHeadingElement>(null)
+
+  // Borra en el servidor el mantenimiento elegido y lo quita de la tabla
+  async function confirmarEliminar() {
+    if (!aEliminar) {
+      return
+    }
+
+    setEliminando(true)
+    setErrorEliminar('')
+
+    try {
+      await eliminarMantenimiento(idCoche, aEliminar.idMantenimiento)
+      setMantenimientos(
+        mantenimientos.filter((otro) => otro.idMantenimiento !== aEliminar.idMantenimiento),
+      )
+      onAviso(`«${aEliminar.titulo}» se ha eliminado de la hoja.`)
+      setAEliminar(null)
+      setTimeout(() => tituloTabla.current?.focus(), 0)
+    } catch (excepcion) {
+      console.error(excepcion)
+      setErrorEliminar('No se ha podido eliminar. Comprueba tu conexión e inténtalo de nuevo.')
+    } finally {
+      setEliminando(false)
+    }
+  }
+
+  const listaVacia = !cargando && !error && mantenimientos.length === 0
+  // Filas en blanco que faltan para completar la hoja
+  const filasVacias = Math.max(0, FILAS_HOJA - mantenimientos.length)
+
+  return (
+    <div className="garaje-revisiones">
+      {/* Título de la tabla y, a su derecha, el botón para añadir */}
+      <div className="garaje-revisiones-cabecera">
+        <h4
+          className="garaje-tabla-titulo"
+          id={`titulo-mantenimientos-${idCoche}`}
+          ref={tituloTabla}
+          tabIndex={-1}
+        >
+          Revisiones y mantenimientos
+        </h4>
+        <button
+          className="boton boton-secundario"
+          type="button"
+          onClick={() => navigate(`/garaje/${idCoche}/nuevo-mantenimiento`)}
+        >
+          Añadir mantenimiento
+        </button>
+      </div>
+
+      {cargando && (
+        <p className="garaje-revisiones-nota" role="status">
+          Cargando mantenimientos...
+        </p>
+      )}
+
+      {error && (
+        <div className="garaje-revisiones-error" role="alert">
+          <p>No se han podido cargar los mantenimientos.</p>
+          <button className="boton boton-secundario" type="button" onClick={reintentar}>
+            Reintentar
+          </button>
+        </div>
+      )}
+
+      <table className="garaje-tabla" aria-labelledby={`titulo-mantenimientos-${idCoche}`}>
+        <thead>
+          <tr>
+            {/* Solo la fecha y lo que se hizo; el resto de datos se ve al editar */}
+            <th scope="col">Fecha</th>
+            <th scope="col">Trabajo</th>
+            {/* Columna de Editar / Eliminar: sin título visible, pero con nombre para el lector */}
+            <th scope="col">
+              <span className="garaje-oculto">Acciones</span>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {mantenimientos.map((mantenimiento) => (
+            <tr key={mantenimiento.idMantenimiento}>
+              <td className="garaje-tabla-fecha">{formatearFecha(mantenimiento.fecha)}</td>
+              <td>
+                <span className="garaje-tabla-trabajo">{mantenimiento.titulo}</span>
+                {mantenimiento.descripcion && (
+                  <span className="garaje-tabla-descripcion">{mantenimiento.descripcion}</span>
+                )}
+              </td>
+              <td className="garaje-tabla-acciones">
+                {/* El texto oculto dice al lector de pantalla qué mantenimiento se edita o borra */}
+                <button
+                  className="garaje-accion"
+                  type="button"
+                  onClick={() =>
+                    navigate(
+                      `/garaje/${idCoche}/editar-mantenimiento/${mantenimiento.idMantenimiento}`,
+                    )
+                  }
+                >
+                  Editar<span className="garaje-oculto"> {mantenimiento.titulo}</span>
+                </button>
+                <button
+                  className="garaje-accion garaje-accion-eliminar"
+                  type="button"
+                  onClick={() => {
+                    setErrorEliminar('')
+                    setAEliminar(mantenimiento)
+                  }}
+                >
+                  Eliminar<span className="garaje-oculto"> {mantenimiento.titulo}</span>
+                </button>
+              </td>
+            </tr>
+          ))}
+
+          {/* Filas en blanco: solo dibujan la pauta, así que se ocultan al lector de pantalla */}
+          {Array.from({ length: filasVacias }, (_, numero) => (
+            <tr key={`vacia-${numero}`} aria-hidden="true">
+              <td />
+              <td />
+              <td />
+            </tr>
+          ))}
+        </tbody>
+      </table>
+
+      {/* Hoja sin mantenimientos: el sello «En blanco» y una pista para empezar */}
+      {listaVacia && (
+        <>
+          <div className="garaje-sello" aria-hidden="true">
+            <span>En blanco</span>
+          </div>
+          <p className="garaje-revisiones-nota">
+            Todavía no hay mantenimientos. Añade el primero con «Añadir mantenimiento».
+          </p>
+        </>
+      )}
+
+      {/* Diálogo para confirmar que se quiere eliminar un mantenimiento */}
+      <DialogoConfirmar
+        abierto={aEliminar !== null}
+        titulo={aEliminar ? `¿Eliminar «${aEliminar.titulo}»?` : ''}
+        textoConfirmar="Eliminar"
+        textoConfirmando="Eliminando..."
+        confirmando={eliminando}
+        error={errorEliminar}
+        onConfirmar={confirmarEliminar}
+        onCancelar={() => setAEliminar(null)}
+      >
+        <p>
+          El mantenimiento del{' '}
+          <strong>{aEliminar && formatearFecha(aEliminar.fecha)}</strong> desaparecerá de la hoja.
+          Esta acción no se puede deshacer. Los kilómetros del vehículo no cambian.
+        </p>
+      </DialogoConfirmar>
+    </div>
+  )
+}
+
+export default TablaMantenimientos

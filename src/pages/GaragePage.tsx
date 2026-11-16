@@ -1,14 +1,12 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
-import { Navigate, useNavigate } from 'react-router'
+import { Navigate, useLocation, useNavigate } from 'react-router'
 import { eliminarVehiculo, obtenerVehiculos, type Vehiculo } from '../api'
 import { haySesion } from '../sesion'
 import { formatearMatricula } from '../matricula'
 import DialogoConfirmar from '../components/DialogoConfirmar'
 import FichaVehiculo from '../components/FichaVehiculo'
+import TablaMantenimientos from '../components/TablaMantenimientos'
 import './GaragePage.css'
-
-// Número de filas vacías que se dibujan en la hoja de revisiones
-const FILAS_HOJA = 5
 
 // Página "Mi garaje": el libro de revisiones del usuario.
 // Cada vehículo es una pestaña; la pestaña elegida muestra su hoja.
@@ -47,25 +45,34 @@ function GaragePage() {
   // Título "Tus vehículos", al que vuelve el foco si se borra el último
   const tituloLista = useRef<HTMLHeadingElement>(null)
 
-  // Pide los vehículos al servidor y guarda el resultado (o el error) cuando llega.
-  // No se abre ninguna pestaña: el usuario elige cuál ver.
-  function pedirVehiculos() {
+  // Al volver de añadir un mantenimiento, esa página nos dice qué vehículo abrir
+  // (ver MantenimientoForm). En los demás casos no se abre ninguno.
+  const location = useLocation()
+  const idAbrir: string | undefined = location.state?.idAbrir
+
+  // Número de intento: al pulsar «Reintentar» sube en 1 y eso vuelve a pedir los vehículos
+  const [intento, setIntento] = useState(0)
+
+  // Al abrir la página (y en cada reintento) pedimos los vehículos al servidor.
+  // "cargando" ya empieza en true, así que no hace falta cambiarlo aquí.
+  // Solo se abre una pestaña si nos lo han pedido con "idAbrir"; si no, el usuario elige.
+  useEffect(() => {
+    if (!haySesion()) {
+      return
+    }
     obtenerVehiculos()
-      .then((lista) => setVehiculos(lista))
+      .then((lista) => {
+        setVehiculos(lista)
+        if (lista.some((v) => v.idCoche === idAbrir)) {
+          setIdActivo(idAbrir ?? null)
+        }
+      })
       .catch((excepcion) => {
         console.error(excepcion)
         setError(true)
       })
       .finally(() => setCargando(false))
-  }
-
-  // Al abrir la página, pedimos los vehículos.
-  // "cargando" ya empieza en true, así que no hace falta cambiarlo aquí.
-  useEffect(() => {
-    if (haySesion()) {
-      pedirVehiculos()
-    }
-  }, [])
+  }, [idAbrir, intento])
 
   // El aviso desaparece solo a los 5 segundos
   useEffect(() => {
@@ -95,7 +102,7 @@ function GaragePage() {
   function reintentar() {
     setCargando(true)
     setError(false)
-    pedirVehiculos()
+    setIntento(intento + 1)
   }
 
   // Abre una pestaña y le pone el foco
@@ -283,7 +290,9 @@ function GaragePage() {
                   aria-selected={elegido}
                   aria-controls="hoja-vehiculo"
                   tabIndex={conTab ? 0 : -1}
-                  onClick={() => setIdActivo(vehiculo.idCoche)}
+                  // Si la pestaña ya está abierta, se cierra (no queda ninguna abierta);
+                  // si no, se abre la de este vehículo
+                  onClick={() => setIdActivo(elegido ? null : vehiculo.idCoche)}
                 >
                   <span className="garaje-pestana-nombre">
                     {vehiculo.marca} {vehiculo.modelo}
@@ -333,46 +342,11 @@ function GaragePage() {
               </div>
             </div>
 
-            {/* Hoja de revisiones, a la derecha: vacía y sellada «Próximamente» */}
-            <div className="garaje-revisiones">
-              <table className="garaje-tabla">
-                <caption className="garaje-tabla-titulo">Revisiones y mantenimientos</caption>
-                <thead>
-                  <tr>
-                    <th scope="col">Fecha</th>
-                    <th scope="col" className="garaje-tabla-num">
-                      Kilómetros
-                    </th>
-                    <th scope="col">Trabajo realizado</th>
-                    <th scope="col">Taller</th>
-                  </tr>
-                </thead>
-                {/* Filas en blanco: solo dibujan la pauta, así que se ocultan al lector de pantalla */}
-                <tbody aria-hidden="true">
-                  {Array.from({ length: FILAS_HOJA }, (_, numero) => (
-                    <tr key={numero}>
-                      <td />
-                      <td />
-                      <td />
-                      <td />
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-
-              {/* El sello: el estado de la hoja */}
-              <div className="garaje-sello" aria-hidden="true">
-                <span>Próximamente</span>
-              </div>
-              <p className="garaje-revisiones-nota">
-                Pronto podrás apuntar aquí cada revisión, con su fecha, sus kilómetros y el taller.
-              </p>
-              {/* Número de hoja, como el folio al pie de un libro */}
-              <p className="garaje-folio">
-                Hoja {vehiculos.findIndex((v) => v.idCoche === activo.idCoche) + 1} de{' '}
-                {vehiculos.length}
-              </p>
-            </div>
+            {/* Hoja de mantenimientos, a la derecha */}
+            <TablaMantenimientos
+              idCoche={activo.idCoche}
+              onAviso={setAviso}
+            />
           </section>
           )}
         </div>

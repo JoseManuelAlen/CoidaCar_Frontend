@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { registrarUsuario } from '../api'
 import CampoContrasena from './CampoContrasena'
+import Obligatorio from './Obligatorio'
 import './Formulario.css'
 
 // Tarjeta con el formulario de registro.
@@ -44,11 +45,16 @@ function RegisterForm() {
 
   return (
     <form className="formulario" onSubmit={enviarFormulario}>
+      {/* Explica qué significa el asterisco de los campos obligatorios */}
+      <p className="formulario-nota">
+        Los campos con <span className="formulario-obligatorio">*</span> son obligatorios.
+      </p>
+
       {/* Nombre y Apellidos en la misma línea */}
       <div className="formulario-fila">
         <div className="formulario-campo">
           <label className="formulario-etiqueta" htmlFor="nombre">
-            Nombre
+            Nombre<Obligatorio />
           </label>
           <input
             className="formulario-input"
@@ -63,7 +69,7 @@ function RegisterForm() {
 
         <div className="formulario-campo">
           <label className="formulario-etiqueta" htmlFor="apellidos">
-            Apellidos
+            Apellidos<Obligatorio />
           </label>
           <input
             className="formulario-input"
@@ -78,7 +84,7 @@ function RegisterForm() {
       </div>
 
       <label className="formulario-etiqueta" htmlFor="email">
-        Email
+        Email<Obligatorio />
       </label>
       <input
         className="formulario-input"
@@ -91,7 +97,7 @@ function RegisterForm() {
       />
 
       <label className="formulario-etiqueta" htmlFor="contrasena">
-        Contraseña
+        Contraseña<Obligatorio />
       </label>
       {/* Cada campo tiene su propio ojo, así se puede comparar una con otra */}
       <CampoContrasena
@@ -102,7 +108,7 @@ function RegisterForm() {
       />
 
       <label className="formulario-etiqueta" htmlFor="repetir-contrasena">
-        Repetir contraseña
+        Repetir contraseña<Obligatorio />
       </label>
       <CampoContrasena
         id="repetir-contrasena"

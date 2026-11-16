@@ -24,7 +24,7 @@ Frente a una libreta o una hoja de cálculo, CoidaCar ofrece:
 ## Operating Context
 
 - Flujo actual: registro → inicio de sesión → «Mi garaje» (lista de vehículos) → añadir vehículo.
-- Datos de cada vehículo: matrícula, número de bastidor, marca, modelo, versión, tipo de vehículo, tipo de combustible, fecha de matriculación y kilometraje actual.
+- Datos de cada vehículo: matrícula, marca, modelo, versión, tipo de vehículo, tipo de combustible, fecha de matriculación y kilometraje actual.
 - La aplicación se usa en pantallas de todos los tamaños, desde el móvil hasta un monitor externo.
 
 ## Capabilities and Constraints

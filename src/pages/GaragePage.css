@@ -357,16 +357,39 @@
   padding: 32px;
 }
 
-.garaje-tabla {
-  width: 100%;
-  border-collapse: collapse;
+/* Título de la tabla a la izquierda y botón «Añadir mantenimiento» a la derecha */
+.garaje-revisiones-cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin-bottom: 14px;
 }
 
 .garaje-tabla-titulo {
-  text-align: left;
   font-size: 22px;
   font-weight: 800;
-  padding-bottom: 14px;
+}
+
+/* Error al cargar los mantenimientos: texto en rojo y botón para reintentar */
+.garaje-revisiones-error {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 14px;
+  padding: 10px 14px;
+  background-color: var(--color-error-claro);
+  color: var(--color-error);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.garaje-tabla {
+  width: 100%;
+  border-collapse: collapse;
 }
 
 .garaje-tabla th {
@@ -380,13 +403,56 @@
   color: var(--color-tinta-suave);
 }
 
-.garaje-tabla .garaje-tabla-num {
+/* Cada fila es una línea de la hoja: 52 px como mínimo (crece si la descripción es larga) */
+.garaje-tabla td {
+  height: 52px;
+  padding: 12px 10px;
+  border-bottom: 1px solid var(--color-pauta);
+  /* Los datos se centran en vertical con «Editar» y «Eliminar», que ocupan dos líneas */
+  vertical-align: middle;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* La fecha no se parte en dos líneas */
+.garaje-tabla-fecha {
+  white-space: nowrap;
+}
+
+/* Trabajo: el título en negrita y, debajo, la descripción en gris */
+.garaje-tabla-trabajo {
+  display: block;
+  font-weight: 700;
+}
+
+.garaje-tabla-descripcion {
+  display: block;
+  margin-top: 2px;
+  color: var(--color-tinta-suave);
+  /* Respeta los saltos de línea que escribió el usuario */
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+/* Última columna: «Editar» y «Eliminar», uno debajo del otro y alineados a la derecha.
+   En la tabla son algo más bajos (32 px) para que las filas no crezcan demasiado. */
+.garaje-tabla td.garaje-tabla-acciones {
+  padding-top: 4px;
+  padding-bottom: 4px;
   text-align: right;
 }
 
-.garaje-tabla td {
-  height: 52px;
-  border-bottom: 1px solid var(--color-pauta);
+.garaje-tabla-acciones .garaje-accion {
+  width: 100%;
+  min-height: 32px;
+  justify-content: flex-end;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+/* El título de la tabla recibe el foco tras eliminar, pero sin dibujar el contorno */
+.garaje-tabla-titulo:focus {
+  outline: none;
 }
 
 /* El sello violeta: doble marco, letras espaciadas y un poco girado */
@@ -430,17 +496,6 @@
   margin-top: 16px;
   font-size: 15px;
   color: var(--color-tinta-suave);
-}
-
-/* Número de hoja, abajo a la derecha */
-.garaje-folio {
-  margin-top: 24px;
-  text-align: right;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  color: var(--color-tinta-suave);
-  font-variant-numeric: tabular-nums;
 }
 
 /* ---------- Aviso flotante ---------- */
@@ -524,16 +579,20 @@
     max-width: 60vw;
   }
 
-  /* En móvil la tabla deja solo Fecha y Trabajo, que son las que caben */
-  .garaje-tabla th:nth-child(2),
-  .garaje-tabla td:nth-child(2),
-  .garaje-tabla th:nth-child(4),
-  .garaje-tabla td:nth-child(4) {
-    display: none;
-  }
-
   .garaje-sello span {
     font-size: 20px;
     padding: 6px 16px;
+  }
+
+  /* En pantallas táctiles, «Editar» y «Eliminar» vuelven a los 44 px para pulsarlos bien */
+  .garaje-tabla-acciones .garaje-accion {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 480px) {
+  /* El botón «Añadir mantenimiento» ocupa todo el ancho, debajo del título */
+  .garaje-revisiones-cabecera .boton {
+    width: 100%;
   }
 }

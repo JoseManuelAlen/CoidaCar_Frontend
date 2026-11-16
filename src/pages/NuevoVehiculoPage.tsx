@@ -25,7 +25,6 @@ function NuevoVehiculoPage() {
       <div className="garaje-pestanas">
         <span className="garaje-pestana garaje-pestana-activa">
           <span className="garaje-pestana-nombre">Nuevo vehículo</span>
-          <span className="garaje-pestana-matricula">Hoja en blanco</span>
         </span>
       </div>
 

@@ -6,10 +6,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 CoidaCar es una aplicación web para registrar el mantenimiento de vehículos. Su metáfora visual es un **libro de revisiones**: la cabecera es la tapa burdeos y cada vehículo tiene su pestaña y su hoja. Se está construyendo poco a poco.
 
-Funciona contra el servidor: inicio de sesión, registro, «Mi garaje» (lista de vehículos), añadir, editar y eliminar vehículos. La hoja de revisiones de cada vehículo todavía está vacía, con un sello «Próximamente».
+Funciona contra el servidor: inicio de sesión, registro, «Mi garaje» (lista de vehículos), añadir, editar y eliminar vehículos, y ver, añadir, editar y eliminar los mantenimientos de cada vehículo en su hoja.
 
 - Este repositorio es el **frontend**: React + TypeScript con Vite.
-- El **backend** es Java con Spring Boot y está desplegado en `https://coidacar-frmo.onrender.com`. Su código está en la carpeta hermana `../CoidaCar_Backend`, pero esa copia local **no está actualizada**: no la uses para saber qué rutas existen. Si una ruta, un método o un formato de datos no está documentado aquí, pregunta.
+- El **backend** es Java con Spring Boot y está desplegado en `https://coidacar-frmo.onrender.com`. Su código está en la carpeta hermana `../CoidaCar_Backend`. Esa copia local se actualizó el 16 nov 2026 y se puede leer para conocer rutas y formatos (los mantenimientos están en `mantenimientos/`), pero puede volver a quedarse atrás respecto a lo desplegado: si algo no cuadra con el servidor o una ruta no aparece, pregunta antes de suponer.
 
 ## Forma de trabajar
 
@@ -40,9 +40,11 @@ La navegación usa **React Router** (paquete `react-router`). Las rutas están e
 | --- | --- | --- |
 | `/` | `LoginPage` | Inicio de sesión |
 | `/registro` | `RegisterPage` | Crear cuenta |
-| `/garaje` | `GaragePage` | «Mi garaje»: una pestaña por vehículo. Al entrar no hay ninguna abierta; al pulsar una, su hoja muestra su ficha, los botones «Editar datos» y «Eliminar vehículo» y la tabla de revisiones (aún vacía) |
+| `/garaje` | `GaragePage` | «Mi garaje»: una pestaña por vehículo. Al entrar no hay ninguna abierta (salvo al volver de las páginas de mantenimiento, que piden abrir la de su vehículo); al pulsar una se abre (y al pulsarla otra vez se cierra); su hoja muestra su ficha, los botones «Editar datos» y «Eliminar vehículo» y la tabla de mantenimientos |
 | `/garaje/nuevo-vehiculo` | `NuevoVehiculoPage` | Añadir un vehículo |
 | `/garaje/editar-vehiculo/:id` | `EditarVehiculoPage` | Corregir un vehículo: datos actuales a la izquierda, formulario relleno a la derecha |
+| `/garaje/:id/nuevo-mantenimiento` | `NuevoMantenimientoPage` | Añadir un mantenimiento: ficha del vehículo a la izquierda, formulario a la derecha |
+| `/garaje/:id/editar-mantenimiento/:idMantenimiento` | `EditarMantenimientoPage` | Corregir un mantenimiento: ficha del vehículo a la izquierda, formulario relleno a la derecha |
 
 Para enlazar páginas se usa `<Link to="...">`, no `<a href>`. Si el enlace debe verse como botón (`boton`), usa un `<button>` con `navigate(...)`: los estilos de `.boton` no centran el texto de un enlace.
 
@@ -56,11 +58,24 @@ Para enlazar páginas se usa `<Link to="...">`, no `<a href>`. Si el enlace debe
 | `anadirVehiculo` | `POST /coches` | Tipo `NuevoVehiculo` |
 | `modificarVehiculo` | `PUT /coches/{id}` | Todos los datos del vehículo. `PATCH` no existe (da 405) |
 | `eliminarVehiculo` | `DELETE /coches/{id}` | |
+| `obtenerMantenimientos` | `GET /coches/{idCoche}/mantenimientos` | Del más reciente al más antiguo |
+| `anadirMantenimiento` | `POST /coches/{idCoche}/mantenimientos` | Tipo `NuevoMantenimiento`. Si sus km superan los del coche, el servidor actualiza los km del coche |
+| `obtenerMantenimiento` | `GET /coches/{idCoche}/mantenimientos/{idMantenimiento}` | Uno solo, para rellenar el formulario de editar |
+| `modificarMantenimiento` | `PUT /coches/{idCoche}/mantenimientos/{idMantenimiento}` | Mismo cuerpo que al añadir; reemplaza todos los campos. También puede subir los km del coche |
+| `eliminarMantenimiento` | `DELETE /coches/{idCoche}/mantenimientos/{idMantenimiento}` | Responde 204. Los km del coche no bajan |
+
+- Un mantenimiento lleva `titulo`, `fecha` (no futura) y `lugar` (`CASA` o `TALLER`) obligatorios; `descripcion`, `kilometraje`, `precio`, `intervaloKm` e `intervaloMeses` son opcionales (se envía `null`). `kilometraje` es obligatorio si hay `intervaloKm`. El servidor devuelve además `idMantenimiento` (UUID), `idCoche`, `kmProximo` y `fechaProxima`, que calcula con los intervalos.
+- Solo el propietario del coche puede añadir, editar o borrar mantenimientos (si no, 403).
 
 - El identificador de un vehículo (`idCoche`) es un **texto (UUID)**, no un número.
 - `tipoVehiculo` y `tipoCombustible` se envían en mayúsculas (`TURISMO`, `DIESEL`...). Sus nombres para mostrar están en `FichaVehiculo.tsx` y en los `<option>` de `VehiculoForm.tsx`.
 - Las rutas de `/coches` están protegidas: envían el token en la cabecera `Authorization: Bearer ...`.
 - El servidor gratuito de Render puede tardar unos segundos en despertar; por eso las páginas muestran un estado de «cargando» con ese aviso.
+
+### Formato
+
+- `src/formato.ts` da formato español a fechas («1 mar 2019»), kilómetros («8.400 km») y precios («120,50 €»).
+- `src/matricula.ts` muestra las matrículas con guiones entre letras y números: `1234 - BCD` o `MA - 1234 - AB` (1 o 2 letras). En el formato provincial, un cero junto a las letras de la provincia se muestra como O. Solo cambia lo que se ve; se guarda lo que escribió el usuario.
 
 ### Sesión
 
@@ -73,13 +88,16 @@ Para enlazar páginas se usa `<Link to="...">`, no `<a href>`. Si el enlace debe
 
 - `PaginaLibro`: plantilla de login y registro. Libro abierto con la portada burdeos (título y subtítulo) a la izquierda y la hoja blanca con el formulario (`children`) a la derecha.
 - `LoginForm`, `RegisterForm`: formularios de esas páginas.
+- `Obligatorio`: el asterisco (*) en burdeos que va al final de la etiqueta de cada campo obligatorio (`Email<Obligatorio />`). Se oculta al lector de pantalla porque el campo ya lleva `required`. Cada formulario empieza con la nota «Los campos con * son obligatorios.»; los campos opcionales no llevan ninguna marca.
 - `CampoContrasena`: campo de contraseña con un botón de ojo para mostrar u ocultar lo escrito. La `<label>` la pone el formulario.
 - `VehiculoForm`: formulario de vehículo. Sin propiedades sirve para añadir; con la propiedad `vehiculo` empieza relleno y guarda los cambios. Al terminar vuelve a «Mi garaje».
-- `FichaVehiculo`: versión, placa de matrícula y datos principales de un vehículo. La usan «Mi garaje» y la página de editar.
+- `FichaVehiculo`: versión, placa de matrícula y datos principales de un vehículo. La usan «Mi garaje», la página de editar vehículo y las de mantenimiento.
+- `TablaMantenimientos`: hoja de mantenimientos de un vehículo en «Mi garaje». Solo muestra la fecha y el trabajo (título y descripción). Pide la lista al servidor, rellena las filas vacías hasta 5 y, si no hay ninguno, muestra el sello «En blanco». Tiene el botón «Añadir mantenimiento» y, en la última columna de cada fila, «Editar» (va a su página) y «Eliminar» (con `DialogoConfirmar`; avisa a `GaragePage` con `onAviso`). `GaragePage` la vuelve a crear al cambiar de pestaña (`key`), así que siempre empieza cargando.
+- `MantenimientoForm`: formulario de mantenimiento. Sin `mantenimiento` sirve para añadir; con él empieza relleno y guarda los cambios. Al terminar (o con «Volver a Mi garaje») vuelve a «Mi garaje» con `state: { idAbrir }` para que `GaragePage` abra la pestaña de ese vehículo.
 - `DialogoConfirmar`: ventana de confirmación (con `<dialog>`) para acciones peligrosas, como eliminar.
 - `Header`: cabecera superior.
 
-Las páginas del garaje (`GaragePage`, `NuevoVehiculoPage`, `EditarVehiculoPage`) no usan plantilla: comparten la estructura de `GaragePage.css` (`garaje-cabecera`, `garaje-pestanas`, `garaje-hoja` con `garaje-ficha` a la izquierda y `garaje-hoja-formulario` o `garaje-revisiones` a la derecha, y los estados `garaje-estado-cargando` / `garaje-estado-error`). Una página nueva del garaje debe seguir esa misma estructura.
+Las páginas del garaje (`GaragePage`, `NuevoVehiculoPage`, `EditarVehiculoPage`, `NuevoMantenimientoPage`, `EditarMantenimientoPage`) no usan plantilla: comparten la estructura de `GaragePage.css` (`garaje-cabecera`, `garaje-pestanas`, `garaje-hoja` con `garaje-ficha` a la izquierda y `garaje-hoja-formulario` o `garaje-revisiones` a la derecha, y los estados `garaje-estado-cargando` / `garaje-estado-error`). Una página nueva del garaje debe seguir esa misma estructura.
 
 ## Estilos
 
@@ -87,7 +105,7 @@ Las páginas del garaje (`GaragePage`, `NuevoVehiculoPage`, `EditarVehiculoPage`
 - Los colores y la fuente son variables CSS definidas en `src/index.css` (`--color-tapa`, `--color-tinta`, `--color-hoja`, `--color-sello`, `--color-error`, `--fuente`...). Úsalas en lugar de escribir los valores directamente. La explicación de cada color está en `DESIGN.md`.
 - Una sola tipografía, **Libre Franklin** (Google Fonts, cargada en `index.html`), para títulos y texto.
 - Botones globales en `src/index.css`: `boton` más `boton-principal`, `boton-secundario` o `boton-peligro`.
-- `src/components/Formulario.css`: estilos compartidos por todos los formularios (`formulario-*`). Para poner dos campos en la misma línea se usa `formulario-fila` con un `formulario-campo` por cada campo. Mensajes con `formulario-exito` y `formulario-error`.
+- `src/components/Formulario.css`: estilos compartidos por todos los formularios (`formulario-*`). Para poner dos campos en la misma línea se usa `formulario-fila` con un `formulario-campo` por cada campo. Mensajes con `formulario-exito` y `formulario-error`. También: `formulario-textarea` (texto de varias líneas), `formulario-nota` (la frase «Los campos con * son obligatorios.» al principio de cada formulario), `formulario-obligatorio` (el asterisco), `formulario-grupo` con `formulario-grupo-titulo` y `formulario-ayuda` (campos agrupados bajo un título) y `formulario-contrasena` / `formulario-ojo` (los usa `CampoContrasena`).
 - Las clases CSS siguen el patrón `componente-elemento` en español (`formulario-input`, `garaje-ficha`).
 - Diseño adaptable con `@media (max-width: ...)` en cada archivo CSS (cortes en 960, 768, 680 y 480 px). Se respeta `prefers-reduced-motion`.
 
