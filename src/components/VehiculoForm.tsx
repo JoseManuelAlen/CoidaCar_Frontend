@@ -18,7 +18,6 @@ function VehiculoForm({ vehiculo }: Props) {
 
   // Cada campo empieza con el dato del vehículo (al editar) o vacío (al añadir)
   const [matricula, setMatricula] = useState(vehiculo?.matricula ?? '')
-  const [numeroBastidor, setNumeroBastidor] = useState(vehiculo?.numeroBastidor ?? '')
   const [marca, setMarca] = useState(vehiculo?.marca ?? '')
   const [modelo, setModelo] = useState(vehiculo?.modelo ?? '')
   const [version, setVersion] = useState(vehiculo?.version ?? '')
@@ -44,7 +43,6 @@ function VehiculoForm({ vehiculo }: Props) {
 
     const datos = {
       matricula,
-      numeroBastidor,
       marca,
       modelo,
       version,
@@ -73,36 +71,17 @@ function VehiculoForm({ vehiculo }: Props) {
 
   return (
     <form className="formulario" onSubmit={enviarFormulario}>
-      {/* Matrícula y Número de bastidor en la misma línea */}
-      <div className="formulario-fila">
-        <div className="formulario-campo">
-          <label className="formulario-etiqueta" htmlFor="matricula">
-            Matrícula
-          </label>
-          <input
-            className="formulario-input"
-            id="matricula"
-            type="text"
-            required
-            value={matricula}
-            onChange={(evento) => setMatricula(evento.target.value)}
-          />
-        </div>
-
-        <div className="formulario-campo">
-          <label className="formulario-etiqueta" htmlFor="numero-bastidor">
-            Número de bastidor
-          </label>
-          <input
-            className="formulario-input"
-            id="numero-bastidor"
-            type="text"
-            required
-            value={numeroBastidor}
-            onChange={(evento) => setNumeroBastidor(evento.target.value)}
-          />
-        </div>
-      </div>
+      <label className="formulario-etiqueta" htmlFor="matricula">
+        Matrícula
+      </label>
+      <input
+        className="formulario-input"
+        id="matricula"
+        type="text"
+        required
+        value={matricula}
+        onChange={(evento) => setMatricula(evento.target.value)}
+      />
 
       {/* Marca y Modelo en la misma línea */}
       <div className="formulario-fila">

@@ -57,7 +57,6 @@ export async function iniciarSesionServidor(credenciales: Credenciales): Promise
 // Datos que se envían al añadir un vehículo.
 export type NuevoVehiculo = {
   matricula: string
-  numeroBastidor: string
   marca: string
   modelo: string
   version: string
