@@ -133,10 +133,6 @@ function EditarVehiculoPage() {
                 {vehiculo.marca} {vehiculo.modelo}
               </h2>
               <FichaVehiculo vehiculo={vehiculo} />
-              <p className="garaje-alta-texto">
-                Estos son los datos guardados ahora. Cambia en el formulario lo que necesites y
-                guarda.
-              </p>
             </div>
 
             {/* A la derecha, el formulario relleno con los mismos datos */}

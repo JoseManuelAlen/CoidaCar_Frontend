@@ -382,7 +382,7 @@ Rectos y firmes, de 48px de alto.
 - **Hover:** el borde pasa a tinta suave.
 - **Focus:** el borde pasa a tinta y aparece el contorno violeta de sello de 2px pegado al campo.
 - **Texto largo:** el cuadro de varias líneas (descripción) mide 96px como mínimo, con relleno de 12px 14px, y solo se estira hacia abajo.
-- **Obligatorio:** un asterisco (*) en burdeos de tapa y 700 al final de la etiqueta de cada campo obligatorio. Cada formulario empieza con la nota «Los campos con * son obligatorios.» (15px, tinta suave, 16px por debajo). Los campos opcionales no llevan ninguna marca. Un campo que solo es obligatorio en algunos casos (los km de un mantenimiento, si se indica cada cuántos km repetirlo) muestra el asterisco solo entonces.
+- **Obligatorio:** un asterisco (*) en burdeos de tapa y 700 al final de la etiqueta de cada campo obligatorio. Al final de cada formulario, justo antes de los mensajes y del botón, la nota «Los campos con * son obligatorios.» (15px, tinta suave, 16px por debajo). El inicio de sesión no lleva ni asteriscos ni nota: sus dos campos son obligatorios y es evidente. Los campos opcionales no llevan ninguna marca. Un campo que solo es obligatorio en algunos casos (los km de un mantenimiento, si se indica cada cuántos km repetirlo) muestra el asterisco solo entonces.
 - **Grupo:** varios campos con título propio (ej. «Repetir») se separan con una línea de pauta arriba; título en 700 a 16px y una línea de ayuda de 15px en tinta suave.
 - **Contraseña:** botón de ojo de 44px dentro del campo, a la derecha, en tinta suave (tinta en hover); tachado cuando la contraseña está visible.
 - **Error / Success:** mensaje en bloque con fondo lavado (error-claro o exito-claro), texto de color pleno en 600 a 15px y relleno de 10px 14px.

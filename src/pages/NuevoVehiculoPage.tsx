@@ -37,9 +37,6 @@ function NuevoVehiculoPage() {
           <p className="garaje-alta-texto">
             Rellena sus datos una vez y tendrá su propia hoja en tu garaje.
           </p>
-          <p className="garaje-alta-texto">
-            La versión es opcional; el resto de campos son obligatorios.
-          </p>
         </div>
 
         {/* A la derecha, el formulario */}

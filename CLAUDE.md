@@ -82,13 +82,13 @@ Para enlazar páginas se usa `<Link to="...">`, no `<a href>`. Si el enlace debe
 - `src/sesion.ts` guarda en `localStorage` el email y el token que devuelve el login (`guardarSesion`, `obtenerToken`, `haySesion`, `cerrarSesion`).
 - En local (`npm run dev`) también se puede entrar con `admin@admin.com` / `admin` sin pasar por el servidor (comprobado en `LoginForm.tsx` con `import.meta.env.DEV`). Ese acceso no tiene token, así que las llamadas a `/coches` fallarán.
 - Las páginas privadas comprueban `haySesion()` y, si no hay sesión, redirigen a `/` con `<Navigate>`.
-- El `Header` muestra «Mi garaje», «Añadir vehículo» y «Cerrar sesión» solo cuando hay sesión; usa `useLocation()` para volver a dibujarse al cambiar de página.
+- El `Header` muestra «Mi garaje», «Añadir vehículo» y «Cerrar sesión» solo cuando hay sesión y no se está en `/` ni en `/registro` (puede quedar una sesión antigua en `localStorage`); usa `useLocation()` para volver a dibujarse al cambiar de página.
 
 ### Componentes (`src/components/`)
 
 - `PaginaLibro`: plantilla de login y registro. Libro abierto con la portada burdeos (título y subtítulo) a la izquierda y la hoja blanca con el formulario (`children`) a la derecha.
 - `LoginForm`, `RegisterForm`: formularios de esas páginas.
-- `Obligatorio`: el asterisco (*) en burdeos que va al final de la etiqueta de cada campo obligatorio (`Email<Obligatorio />`). Se oculta al lector de pantalla porque el campo ya lleva `required`. Cada formulario empieza con la nota «Los campos con * son obligatorios.»; los campos opcionales no llevan ninguna marca.
+- `Obligatorio`: el asterisco (*) en burdeos que va al final de la etiqueta de cada campo obligatorio (`Email<Obligatorio />`). Se oculta al lector de pantalla porque el campo ya lleva `required`. Al final de cada formulario, antes de los mensajes y del botón, va la nota «Los campos con * son obligatorios.»; los campos opcionales no llevan ninguna marca. El login no lleva ni asteriscos ni nota.
 - `CampoContrasena`: campo de contraseña con un botón de ojo para mostrar u ocultar lo escrito. La `<label>` la pone el formulario.
 - `VehiculoForm`: formulario de vehículo. Sin propiedades sirve para añadir; con la propiedad `vehiculo` empieza relleno y guarda los cambios. Al terminar vuelve a «Mi garaje».
 - `FichaVehiculo`: versión, placa de matrícula y datos principales de un vehículo. La usan «Mi garaje», la página de editar vehículo y las de mantenimiento.

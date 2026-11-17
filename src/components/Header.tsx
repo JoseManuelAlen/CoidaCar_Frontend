@@ -9,9 +9,12 @@ function Header() {
 
   // useLocation hace que la cabecera se vuelva a dibujar cada vez que cambia la página,
   // así se actualiza al iniciar o cerrar sesión.
-  useLocation()
+  const { pathname } = useLocation()
 
-  const conSesion = haySesion()
+  // En el inicio de sesión y el registro nunca se muestran los enlaces privados,
+  // aunque quede una sesión antigua guardada en el navegador
+  const paginaPublica = pathname === '/' || pathname === '/registro'
+  const conSesion = haySesion() && !paginaPublica
 
   function salir() {
     cerrarSesion()

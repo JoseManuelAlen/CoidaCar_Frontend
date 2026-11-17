@@ -45,11 +45,6 @@ function RegisterForm() {
 
   return (
     <form className="formulario" onSubmit={enviarFormulario}>
-      {/* Explica qué significa el asterisco de los campos obligatorios */}
-      <p className="formulario-nota">
-        Los campos con <span className="formulario-obligatorio">*</span> son obligatorios.
-      </p>
-
       {/* Nombre y Apellidos en la misma línea */}
       <div className="formulario-fila">
         <div className="formulario-campo">
@@ -116,6 +111,11 @@ function RegisterForm() {
         alCambiar={setRepetirPassword}
         autoComplete="new-password"
       />
+
+      {/* Explica qué significa el asterisco de los campos obligatorios */}
+      <p className="formulario-nota">
+        Los campos con <span className="formulario-obligatorio">*</span> son obligatorios.
+      </p>
 
       {/* role="status" y role="alert" hacen que los lectores de pantalla lean el mensaje */}
       {exito && (

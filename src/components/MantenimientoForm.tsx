@@ -97,11 +97,6 @@ function MantenimientoForm({ idCoche, mantenimiento }: Props) {
 
   return (
     <form className="formulario" onSubmit={enviarFormulario}>
-      {/* Explica qué significa el asterisco de los campos obligatorios */}
-      <p className="formulario-nota">
-        Los campos con <span className="formulario-obligatorio">*</span> son obligatorios.
-      </p>
-
       <label className="formulario-etiqueta" htmlFor="titulo">
         Trabajo realizado<Obligatorio />
       </label>
@@ -242,6 +237,11 @@ function MantenimientoForm({ idCoche, mantenimiento }: Props) {
           </div>
         </div>
       </fieldset>
+
+      {/* Explica qué significa el asterisco de los campos obligatorios */}
+      <p className="formulario-nota">
+        Los campos con <span className="formulario-obligatorio">*</span> son obligatorios.
+      </p>
 
       {/* role="status" y role="alert" hacen que los lectores de pantalla lean el mensaje */}
       {exito && (
