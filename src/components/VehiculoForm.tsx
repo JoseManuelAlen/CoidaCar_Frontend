@@ -59,10 +59,17 @@ function VehiculoForm({ vehiculo }: Props) {
       } else {
         await anadirVehiculo(datos)
       }
-      setExito(true)
-      // Tras 2 segundos mostrando el mensaje, volvemos al garaje
-      // («Mi garaje» se abre siempre sin ningún vehículo elegido)
-      setTimeout(() => navigate('/garaje'), 2000)
+      if (editando) {
+        // Al editar volvemos enseguida al garaje y le decimos (con "state") que deje
+        // abierta la pestaña de este vehículo y qué aviso flotante mostrar
+        const aviso = `Se han guardado los cambios de ${marca.trim()} ${modelo.trim()}.`
+        navigate('/garaje', { state: { idAbrir: vehiculo.idCoche, aviso } })
+      } else {
+        setExito(true)
+        // Al añadir, tras 2 segundos mostrando el mensaje, volvemos al garaje
+        // (se abre sin ningún vehículo elegido)
+        setTimeout(() => navigate('/garaje'), 2000)
+      }
     } catch (excepcion) {
       console.error(excepcion)
       setError(true)
@@ -209,7 +216,7 @@ function VehiculoForm({ vehiculo }: Props) {
       {/* role="status" y role="alert" hacen que los lectores de pantalla lean el mensaje */}
       {exito && (
         <p className="formulario-exito" role="status">
-          {editando ? 'Cambios guardados' : 'Vehículo añadido'}. Volviendo a Mi garaje...
+          Vehículo añadido. Volviendo a Mi garaje...
         </p>
       )}
       {error && (
@@ -226,7 +233,12 @@ function VehiculoForm({ vehiculo }: Props) {
       </button>
 
       <p className="formulario-texto">
-        <Link className="formulario-enlace" to="/garaje">
+        {/* Al editar, volver sin guardar también deja abierta la hoja de este vehículo */}
+        <Link
+          className="formulario-enlace"
+          to="/garaje"
+          state={editando ? { idAbrir: vehiculo.idCoche } : undefined}
+        >
           Volver a Mi garaje
         </Link>
       </p>

@@ -291,7 +291,8 @@
   padding-top: 28px;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  /* Separación entre «Editar datos» y «Eliminar vehículo», que ocupan todo el ancho */
+  gap: 10px;
 }
 
 /* Acción de texto: botón sin caja, con 44 px de alto para pulsarlo bien */

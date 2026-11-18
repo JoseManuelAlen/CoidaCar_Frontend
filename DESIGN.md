@@ -301,7 +301,7 @@ Una paleta de libro impreso: un burdeos de tapa, blanco y gris piedra de papel, 
 - **Máscara** (mascara): solo como canal alfa en el `mask-image` que difumina la fila de pestañas en móvil. Nunca es un color visible.
 
 ### Estados
-- **Rojo de error** (error), **rojo de error oscuro** (error-oscuro) y **rojo lavado** (error-claro): mensajes de error, borde del estado de error, acciones «Eliminar vehículo» y «Eliminar» (mantenimiento) y botón de peligro con su hover.
+- **Rojo de error** (error), **rojo de error oscuro** (error-oscuro) y **rojo lavado** (error-claro): mensajes de error, borde del estado de error, botón «Eliminar vehículo», acción «Eliminar» (mantenimiento) y botón de peligro con su hover.
 - **Verde de éxito** (exito) y **verde lavado** (exito-claro): mensaje de éxito (cuenta creada).
 
 ### Named Rules
@@ -364,10 +364,11 @@ Los grosores de línea tienen significado: 1px para estructura y pauta, 2px para
 Rectos y firmes, de 48px de alto.
 - **Shape:** esquinas casi rectas (4px), relleno horizontal de 22px, texto en 700 a 16px.
 - **Primary:** tapa con texto blanco; hover a tapa-oscura. Una sola por pantalla.
-- **Secondary:** hoja con borde de tinta de 1px; hover a hoja-gris. Para «Cancelar», «Reintentar» y «Añadir mantenimiento» (junto al título de la tabla; a todo el ancho por debajo de 480px).
-- **Danger:** rojo de error con texto blanco; hover a error-oscuro. Solo para confirmar un borrado, dentro del diálogo.
+- **Secondary:** hoja con borde de tinta de 1px; hover a hoja-gris. Para «Cancelar», «Reintentar», «Editar datos» (bajo la ficha del vehículo) y «Añadir mantenimiento» (junto al título de la tabla; a todo el ancho por debajo de 480px).
+- **Danger:** rojo de error con texto blanco; hover a error-oscuro. Para borrar: «Eliminar vehículo» bajo la ficha y el botón de confirmar del diálogo.
 - **Hover / Focus:** cambio de color en 0.15s ease-out; foco con contorno violeta de 2px separado 2px. Desactivado: opacidad 0.6 y cursor de espera.
-- **Acción de texto:** sin caja, 44px de alto mínimo, 15px en 700, subrayado de 1px que pasa a 2px en hover. La variante de eliminar va en rojo de error. Dentro de la tabla de mantenimientos («Editar» y «Eliminar») baja a 32px de alto y 14px, alineada a la derecha; por debajo de 768px vuelve a 44px.
+- **Botones de la ficha:** «Editar datos» (secundario) y «Eliminar vehículo» (peligro), uno encima de otro a todo el ancho de la ficha, separados 10px.
+- **Acción de texto:** sin caja, 44px de alto mínimo, 15px en 700, subrayado de 1px que pasa a 2px en hover. La variante de eliminar va en rojo de error. Se usa en la tabla de mantenimientos («Editar» y «Eliminar»), donde baja a 32px de alto y 14px, alineada a la derecha; por debajo de 768px vuelve a 44px.
 
 ### Chips
 - **«Próximamente»:** borde violeta de sello de 1px, radio de 2px, 11px en 800 y mayúsculas espaciadas. Acompaña a una acción que aún no existe: la acción se queda en tinta suave, sin subrayado, con `aria-disabled` y sigue siendo enfocable; al pulsarla aparece un aviso flotante.
@@ -393,7 +394,7 @@ Rectos y firmes, de 48px de alto.
 - **Móvil:** 60px de alto, márgenes de 16px y sin «Añadir vehículo» (la acción ya está en la página).
 
 ### Pestañas de vehículo
-La seña del sistema. Cada vehículo es una pestaña de 56px de alto mínimo con el nombre (16px, 700, cortado con «…») y la matrícula debajo (Label de 13px). Cerradas: hoja-gris con borde pauta-fuerte; hover a pauta. Abierta: blanca, borde de tinta, unida a la hoja (sin borde inferior) y con la franja burdeos de 3px arriba. Al entrar en «Mi garaje» no hay ninguna abierta y debajo no se ve hoja: solo la fila de pestañas sobre su raya de tinta (salvo al volver de añadir, editar o cancelar un mantenimiento, que abre la de ese vehículo). Pulsar la pestaña abierta la cierra y vuelve a no verse hoja. Se navegan con las flechas del teclado; solo la abierta (o la primera, si no hay ninguna abierta) entra en el recorrido con Tab. En «Añadir vehículo» una pestaña fija «Nuevo vehículo / Hoja en blanco» ocupa el mismo lugar.
+La seña del sistema. Cada vehículo es una pestaña de 56px de alto mínimo con el nombre (16px, 700, cortado con «…») y la matrícula debajo (Label de 13px). Cerradas: hoja-gris con borde pauta-fuerte; hover a pauta. Abierta: blanca, borde de tinta, unida a la hoja (sin borde inferior) y con la franja burdeos de 3px arriba. Al entrar en «Mi garaje» no hay ninguna abierta y debajo no se ve hoja: solo la fila de pestañas sobre su raya de tinta (salvo al volver de editar un vehículo o de añadir, editar o cancelar un mantenimiento, que abre la de ese vehículo). Pulsar la pestaña abierta la cierra y vuelve a no verse hoja. Se navegan con las flechas del teclado; solo la abierta (o la primera, si no hay ninguna abierta) entra en el recorrido con Tab. En «Añadir vehículo» una pestaña fija «Nuevo vehículo / Hoja en blanco» ocupa el mismo lugar.
 
 ### Placa de matrícula
 Blanca, borde de tinta de 2px, radio 4px, 24px en 800 con 0.1em y números tabulares.
@@ -408,7 +409,7 @@ El movimiento propio del mundo. Sobre la tabla de mantenimientos vacía y pautad
 Elemento `<dialog>` nativo de hasta 460px: hoja blanca con borde de tinta, título de 24px subrayado por una regla de tinta de 2px, botones abajo a la derecha («Cancelar» primero y con el foco, luego el botón de peligro). Fondo burdeos noche al 45 %. Entra en 0.2s subiendo 8px. En móvil los botones se reparten el ancho.
 
 ### Aviso flotante
-Abajo en el centro, a 24px del borde: fondo de tinta, texto blanco en 600, radio 4px, borde interior blanco al 25 %. Entra en 0.25s subiendo 12px.
+Abajo en el centro, a 24px del borde: fondo de tinta, texto blanco en 600, radio 4px, borde interior blanco al 25 %. Entra en 0.25s subiendo 12px y se va solo a los 5 segundos. Confirma lo que se acaba de hacer en «Mi garaje»: eliminar un vehículo o un mantenimiento, editar un vehículo y añadir o editar un mantenimiento (estos tres vuelven enseguida al garaje con la pestaña del vehículo abierta, sin mensaje verde en el formulario).
 
 ### Carga
 La hoja traza su pauta: cuatro líneas de 44px de alto que se dibujan de izquierda a derecha una tras otra (2.4s, en bucle, 0.2s de desfase), bajo el texto «Abriendo tu libro...».

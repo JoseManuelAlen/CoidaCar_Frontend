@@ -122,7 +122,7 @@ h3 {
   background-color: var(--color-hoja-gris);
 }
 
-/* Botón de peligro: solo para confirmar que se borra algo */
+/* Botón de peligro: para borrar algo («Eliminar vehículo» y confirmar en el diálogo) */
 .boton-peligro {
   background-color: var(--color-error);
   color: var(--color-hoja);

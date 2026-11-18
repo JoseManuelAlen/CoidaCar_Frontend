@@ -45,10 +45,11 @@ function GaragePage() {
   // Título "Tus vehículos", al que vuelve el foco si se borra el último
   const tituloLista = useRef<HTMLHeadingElement>(null)
 
-  // Al volver de añadir un mantenimiento, esa página nos dice qué vehículo abrir
-  // (ver MantenimientoForm). En los demás casos no se abre ninguno.
+  // Al volver de añadir o editar un mantenimiento, esa página nos dice qué vehículo abrir
+  // y qué aviso mostrar (ver MantenimientoForm). En los demás casos no se abre ninguno.
   const location = useLocation()
   const idAbrir: string | undefined = location.state?.idAbrir
+  const avisoAlVolver: string | undefined = location.state?.aviso
 
   // Número de intento: al pulsar «Reintentar» sube en 1 y eso vuelve a pedir los vehículos
   const [intento, setIntento] = useState(0)
@@ -66,13 +67,16 @@ function GaragePage() {
         if (lista.some((v) => v.idCoche === idAbrir)) {
           setIdActivo(idAbrir ?? null)
         }
+        if (avisoAlVolver) {
+          setAviso(avisoAlVolver)
+        }
       })
       .catch((excepcion) => {
         console.error(excepcion)
         setError(true)
       })
       .finally(() => setCargando(false))
-  }, [idAbrir, intento])
+  }, [idAbrir, avisoAlVolver, intento])
 
   // El aviso desaparece solo a los 5 segundos
   useEffect(() => {
@@ -321,16 +325,17 @@ function GaragePage() {
               </h3>
               <FichaVehiculo vehiculo={activo} />
 
+              {/* Botones con caja: «Editar datos» secundario y «Eliminar vehículo» en rojo */}
               <div className="garaje-ficha-acciones">
                 <button
-                  className="garaje-accion"
+                  className="boton boton-secundario"
                   type="button"
                   onClick={() => navigate(`/garaje/editar-vehiculo/${activo.idCoche}`)}
                 >
                   Editar datos
                 </button>
                 <button
-                  className="garaje-accion garaje-accion-eliminar"
+                  className="boton boton-peligro"
                   type="button"
                   onClick={() => {
                     setErrorEliminar('')

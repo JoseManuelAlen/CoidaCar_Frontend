@@ -56,7 +56,6 @@ function MantenimientoForm({ idCoche, mantenimiento }: Props) {
     numeroATexto(mantenimiento?.intervaloMeses),
   )
   const [enviando, setEnviando] = useState(false)
-  const [exito, setExito] = useState(false)
   const [error, setError] = useState(false)
   const navigate = useNavigate()
 
@@ -84,10 +83,12 @@ function MantenimientoForm({ idCoche, mantenimiento }: Props) {
       } else {
         await anadirMantenimiento(idCoche, datos)
       }
-      setExito(true)
-      // Tras 2 segundos mostrando el mensaje, volvemos al garaje
-      // y le decimos (con "state") que abra la pestaña de este vehículo
-      setTimeout(() => navigate('/garaje', { state: { idAbrir: idCoche } }), 2000)
+      // Volvemos enseguida al garaje y le decimos (con "state") que abra la pestaña
+      // de este vehículo y qué aviso flotante mostrar
+      const aviso = editando
+        ? `Se han guardado los cambios de «${titulo.trim()}».`
+        : `«${titulo.trim()}» se ha añadido a la hoja.`
+      navigate('/garaje', { state: { idAbrir: idCoche, aviso } })
     } catch (excepcion) {
       console.error(excepcion)
       setError(true)
@@ -243,12 +244,8 @@ function MantenimientoForm({ idCoche, mantenimiento }: Props) {
         Los campos con <span className="formulario-obligatorio">*</span> son obligatorios.
       </p>
 
-      {/* role="status" y role="alert" hacen que los lectores de pantalla lean el mensaje */}
-      {exito && (
-        <p className="formulario-exito" role="status">
-          {editando ? 'Cambios guardados' : 'Mantenimiento añadido'}. Volviendo a Mi garaje...
-        </p>
-      )}
+      {/* role="alert" hace que los lectores de pantalla lean el mensaje.
+          Si todo va bien no hay mensaje aquí: «Mi garaje» muestra el aviso flotante. */}
       {error && (
         <p className="formulario-error" role="alert">
           {editando
@@ -257,7 +254,7 @@ function MantenimientoForm({ idCoche, mantenimiento }: Props) {
         </p>
       )}
 
-      {/* Desactivado mientras se envía (o tras guardar) para evitar envíos repetidos */}
+      {/* Desactivado mientras se envía para evitar envíos repetidos */}
       <button className="boton boton-principal" type="submit" disabled={enviando}>
         {enviando ? 'Guardando...' : editando ? 'Guardar cambios' : 'Añadir mantenimiento'}
       </button>

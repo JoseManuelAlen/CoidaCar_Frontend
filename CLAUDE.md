@@ -40,7 +40,7 @@ La navegación usa **React Router** (paquete `react-router`). Las rutas están e
 | --- | --- | --- |
 | `/` | `LoginPage` | Inicio de sesión |
 | `/registro` | `RegisterPage` | Crear cuenta |
-| `/garaje` | `GaragePage` | «Mi garaje»: una pestaña por vehículo. Al entrar no hay ninguna abierta (salvo al volver de las páginas de mantenimiento, que piden abrir la de su vehículo); al pulsar una se abre (y al pulsarla otra vez se cierra); su hoja muestra su ficha, los botones «Editar datos» y «Eliminar vehículo» y la tabla de mantenimientos |
+| `/garaje` | `GaragePage` | «Mi garaje»: una pestaña por vehículo. Al entrar no hay ninguna abierta (salvo al volver de editar un vehículo o de las páginas de mantenimiento, que piden abrir la de su vehículo); al pulsar una se abre (y al pulsarla otra vez se cierra); su hoja muestra su ficha, los botones «Editar datos» y «Eliminar vehículo» y la tabla de mantenimientos |
 | `/garaje/nuevo-vehiculo` | `NuevoVehiculoPage` | Añadir un vehículo |
 | `/garaje/editar-vehiculo/:id` | `EditarVehiculoPage` | Corregir un vehículo: datos actuales a la izquierda, formulario relleno a la derecha |
 | `/garaje/:id/nuevo-mantenimiento` | `NuevoMantenimientoPage` | Añadir un mantenimiento: ficha del vehículo a la izquierda, formulario a la derecha |
@@ -90,10 +90,10 @@ Para enlazar páginas se usa `<Link to="...">`, no `<a href>`. Si el enlace debe
 - `LoginForm`, `RegisterForm`: formularios de esas páginas.
 - `Obligatorio`: el asterisco (*) en burdeos que va al final de la etiqueta de cada campo obligatorio (`Email<Obligatorio />`). Se oculta al lector de pantalla porque el campo ya lleva `required`. Al final de cada formulario, antes de los mensajes y del botón, va la nota «Los campos con * son obligatorios.»; los campos opcionales no llevan ninguna marca. El login no lleva ni asteriscos ni nota.
 - `CampoContrasena`: campo de contraseña con un botón de ojo para mostrar u ocultar lo escrito. La `<label>` la pone el formulario.
-- `VehiculoForm`: formulario de vehículo. Sin propiedades sirve para añadir; con la propiedad `vehiculo` empieza relleno y guarda los cambios. Al terminar vuelve a «Mi garaje».
+- `VehiculoForm`: formulario de vehículo. Sin propiedades sirve para añadir; con la propiedad `vehiculo` empieza relleno y guarda los cambios. Al añadir, muestra el mensaje de éxito y a los 2 segundos vuelve a «Mi garaje» sin pestaña abierta. Al editar, vuelve enseguida con `state: { idAbrir, aviso }`, igual que `MantenimientoForm`; su «Volver a Mi garaje» también pasa `idAbrir`.
 - `FichaVehiculo`: versión, placa de matrícula y datos principales de un vehículo. La usan «Mi garaje», la página de editar vehículo y las de mantenimiento.
 - `TablaMantenimientos`: hoja de mantenimientos de un vehículo en «Mi garaje». Solo muestra la fecha y el trabajo (título y descripción). Pide la lista al servidor, rellena las filas vacías hasta 5 y, si no hay ninguno, muestra el sello «En blanco». Tiene el botón «Añadir mantenimiento» y, en la última columna de cada fila, «Editar» (va a su página) y «Eliminar» (con `DialogoConfirmar`; avisa a `GaragePage` con `onAviso`). `GaragePage` la vuelve a crear al cambiar de pestaña (`key`), así que siempre empieza cargando.
-- `MantenimientoForm`: formulario de mantenimiento. Sin `mantenimiento` sirve para añadir; con él empieza relleno y guarda los cambios. Al terminar (o con «Volver a Mi garaje») vuelve a «Mi garaje» con `state: { idAbrir }` para que `GaragePage` abra la pestaña de ese vehículo.
+- `MantenimientoForm`: formulario de mantenimiento. Sin `mantenimiento` sirve para añadir; con él empieza relleno y guarda los cambios. Al guardar vuelve enseguida a «Mi garaje» (sin mensaje de éxito en el formulario) con `state: { idAbrir, aviso }`: `GaragePage` abre la pestaña de ese vehículo y muestra el aviso flotante. «Volver a Mi garaje» solo pasa `idAbrir`.
 - `DialogoConfirmar`: ventana de confirmación (con `<dialog>`) para acciones peligrosas, como eliminar.
 - `Header`: cabecera superior.
 
