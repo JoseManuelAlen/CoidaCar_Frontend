@@ -236,7 +236,7 @@ function GaragePage() {
               Puede que no haya conexión o que el servidor no responda. Tus datos siguen guardados.
             </p>
           </div>
-          <button className="boton boton-secundario" type="button" onClick={reintentar}>
+          <button className="boton boton-principal" type="button" onClick={reintentar}>
             Reintentar
           </button>
         </div>
@@ -325,17 +325,17 @@ function GaragePage() {
               </h3>
               <FichaVehiculo vehiculo={activo} />
 
-              {/* Botones con caja: «Editar datos» secundario y «Eliminar vehículo» en rojo */}
+              {/* Botones burdeos, como todos los de la web */}
               <div className="garaje-ficha-acciones">
                 <button
-                  className="boton boton-secundario"
+                  className="boton boton-principal"
                   type="button"
                   onClick={() => navigate(`/garaje/editar-vehiculo/${activo.idCoche}`)}
                 >
                   Editar datos
                 </button>
                 <button
-                  className="boton boton-peligro"
+                  className="boton boton-principal"
                   type="button"
                   onClick={() => {
                     setErrorEliminar('')

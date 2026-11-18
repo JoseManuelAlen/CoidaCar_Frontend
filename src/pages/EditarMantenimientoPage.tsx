@@ -92,7 +92,7 @@ function EditarMantenimientoPage() {
               haya eliminado.
             </p>
           </div>
-          <button className="boton boton-secundario" type="button" onClick={reintentar}>
+          <button className="boton boton-principal" type="button" onClick={reintentar}>
             Reintentar
           </button>
         </div>
@@ -107,7 +107,7 @@ function EditarMantenimientoPage() {
           </div>
           {/* Botón (no enlace) para que tenga el mismo aspecto que «Reintentar» */}
           <button
-            className="boton boton-secundario"
+            className="boton boton-principal"
             type="button"
             onClick={() => navigate('/garaje')}
           >

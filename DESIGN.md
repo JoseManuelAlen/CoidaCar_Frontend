@@ -182,16 +182,6 @@ components:
   button-secondary-hover:
     backgroundColor: "{colors.hoja-gris}"
     textColor: "{colors.tinta}"
-  button-danger:
-    backgroundColor: "{colors.error}"
-    textColor: "{colors.hoja}"
-    typography: "{typography.body}"
-    rounded: "{rounded.esquina}"
-    padding: "0 22px"
-    height: "48px"
-  button-danger-hover:
-    backgroundColor: "{colors.error-oscuro}"
-    textColor: "{colors.hoja}"
   input:
     backgroundColor: "{colors.hoja}"
     textColor: "{colors.tinta}"
@@ -282,8 +272,8 @@ Compromisos de marca que limitan el sistema: el único elemento fijo es el nombr
 Una paleta de libro impreso: un burdeos de tapa, blanco y gris piedra de papel, tinta casi negra y un violeta de sello que solo aparece para decir en qué estado está algo.
 
 ### Primary
-- **Burdeos de tapa** (tapa): cabecera, portada de las páginas de acceso, botón principal, franja superior de la pestaña abierta, enlaces de texto en formularios, cursor de escritura y controles nativos (`caret-color`, `accent-color`).
-- **Burdeos de tapa en sombra** (tapa-oscura): solo el hover del botón principal.
+- **Burdeos de tapa** (tapa): cabecera, portada de las páginas de acceso, todos los botones (salvo «Cancelar» del diálogo), franja superior de la pestaña abierta, enlaces de texto en formularios, cursor de escritura y controles nativos (`caret-color`, `accent-color`).
+- **Burdeos de tapa en sombra** (tapa-oscura): solo el hover de los botones.
 - **Rosa pálido de rótulo** (tapa-texto): texto secundario sobre la tapa (enlaces del menú en reposo, subtítulo de la portada).
 - **Burdeos noche** (tapa-noche): fondo del diálogo modal, siempre al 45 % de opacidad. El fondo oscurecido es burdeos muy oscuro, nunca negro.
 
@@ -301,7 +291,7 @@ Una paleta de libro impreso: un burdeos de tapa, blanco y gris piedra de papel, 
 - **Máscara** (mascara): solo como canal alfa en el `mask-image` que difumina la fila de pestañas en móvil. Nunca es un color visible.
 
 ### Estados
-- **Rojo de error** (error), **rojo de error oscuro** (error-oscuro) y **rojo lavado** (error-claro): mensajes de error, borde del estado de error, botón «Eliminar vehículo», icono de papelera (mantenimiento) y botón de peligro con su hover.
+- **Rojo de error** (error), **rojo de error oscuro** (error-oscuro) y **rojo lavado** (error-claro): mensajes de error, borde del estado de error. No se usa en botones: también los de eliminar son burdeos.
 - **Verde de éxito** (exito) y **verde lavado** (exito-claro): mensaje de éxito (cuenta creada).
 
 ### Named Rules
@@ -363,12 +353,12 @@ Los grosores de línea tienen significado: 1px para estructura y pauta, 2px para
 ### Buttons
 Rectos y firmes, de 48px de alto.
 - **Shape:** esquinas casi rectas (4px), relleno horizontal de 22px, texto en 700 a 16px.
-- **Primary:** tapa con texto blanco; hover a tapa-oscura. Una sola por pantalla.
-- **Secondary:** hoja con borde de tinta de 1px; hover a hoja-gris. Para «Cancelar», «Reintentar», «Editar datos» (bajo la ficha del vehículo) y «Añadir mantenimiento» (junto al título de la tabla; a todo el ancho por debajo de 480px).
-- **Danger:** rojo de error con texto blanco; hover a error-oscuro. Para borrar: «Eliminar vehículo» bajo la ficha y el botón de confirmar del diálogo.
+- **Primary:** tapa con texto blanco; hover a tapa-oscura. Es el botón de toda la web: iniciar sesión, guardar, «Añadir mantenimiento», «Reintentar», «Editar datos», «Eliminar vehículo», «Editar» y «Eliminar» de la tabla y el de confirmar del diálogo.
+- **Secondary:** hoja con borde de tinta de 1px; hover a hoja-gris. Solo para «Cancelar» del diálogo, para que no se confunda con la acción que confirma.
 - **Hover / Focus:** cambio de color en 0.15s ease-out; foco con contorno violeta de 2px separado 2px. Desactivado: opacidad 0.6 y cursor de espera.
-- **Botones de la ficha:** «Editar datos» (secundario) y «Eliminar vehículo» (peligro), uno encima de otro a todo el ancho de la ficha, separados 10px.
-- **Botones de icono:** en la última columna de la tabla de mantenimientos, un lápiz («Editar») y una papelera («Eliminar») de trazo de 2px y 20px, uno al lado del otro. Sin caja, cuadrados de 36px (44px por debajo de 768px), radio 4px. El lápiz en tinta-suave que pasa a tinta en hover; la papelera en rojo de error. En hover, fondo hoja-gris. Llevan el texto oculto para el lector de pantalla («Editar Cambio de aceite») y `title` para el ratón.
+- **Botones de la ficha:** «Editar datos» y «Eliminar vehículo», uno encima de otro a todo el ancho de la ficha, separados 10px.
+- **Elegir un mantenimiento:** las filas de la tabla no llevan botones. Se pulsa una fila (o Intro / Espacio con el teclado) para elegirla: fondo hoja-gris y franja burdeos de 3px a la izquierda; pulsarla otra vez la deja sin elegir. Debajo de la tabla, centrados y separados 12px, dos botones cuadrados de 48px con los colores invertidos (fondo blanco, borde de 2px e icono de 22px en burdeos; en hover se llenan de burdeos con el icono blanco): lápiz para «Editar» y papelera para «Eliminar» (con `aria-label` y `title`). Actúan sobre la elegida y están desactivados (opacidad 0.6, cursor de no permitido) mientras no haya ninguna. Si la hoja está vacía no se muestran.
+- **«Añadir mantenimiento»:** junto al título de la tabla; a todo el ancho por debajo de 480px.
 
 ### Chips
 - **«Próximamente»:** borde violeta de sello de 1px, radio de 2px, 11px en 800 y mayúsculas espaciadas. Acompaña a una acción que aún no existe: la acción se queda en tinta suave, sin subrayado, con `aria-disabled` y sigue siendo enfocable; al pulsarla aparece un aviso flotante.
@@ -406,7 +396,7 @@ La hoja del vehículo, a la derecha de la ficha. Encima, el título «Revisiones
 El movimiento propio del mundo. Sobre la tabla de mantenimientos vacía y pautada, un sello violeta de doble marco, girado -8°, con el estado en mayúsculas muy espaciadas: «En blanco». Entra en 0.4s con `cubic-bezier(0.16, 1, 0.3, 1)`, desde un 135 % de tamaño hasta asentarse, y se vuelve a estampar al cambiar de pestaña. No recibe eventos de puntero.
 
 ### Diálogo de confirmación
-Elemento `<dialog>` nativo de hasta 460px: hoja blanca con borde de tinta, título de 24px subrayado por una regla de tinta de 2px, botones abajo a la derecha («Cancelar» primero y con el foco, luego el botón de peligro). Fondo burdeos noche al 45 %. Entra en 0.2s subiendo 8px. En móvil los botones se reparten el ancho.
+Elemento `<dialog>` nativo de hasta 460px: hoja blanca con borde de tinta, título de 24px subrayado por una regla de tinta de 2px, botones abajo a la derecha («Cancelar» primero y con el foco, luego el botón burdeos que confirma). Fondo burdeos noche al 45 %. Entra en 0.2s subiendo 8px. En móvil los botones se reparten el ancho.
 
 ### Aviso flotante
 Abajo en el centro, a 24px del borde: fondo de tinta, texto blanco en 600, radio 4px, borde interior blanco al 25 %. Entra en 0.25s subiendo 12px y se va solo a los 5 segundos. Confirma lo que se acaba de hacer en «Mi garaje»: eliminar un vehículo o un mantenimiento, editar un vehículo y añadir o editar un mantenimiento (estos tres vuelven enseguida al garaje con la pestaña del vehículo abierta, sin mensaje verde en el formulario).

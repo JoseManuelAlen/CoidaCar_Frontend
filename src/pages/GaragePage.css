@@ -295,34 +295,6 @@
   gap: 10px;
 }
 
-/* Botón de icono (lápiz o papelera) de la tabla de mantenimientos:
-   sin caja, cuadrado de 36 px; al pasar el ratón se oscurece y aparece un fondo gris */
-.garaje-icono {
-  width: 36px;
-  height: 36px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0;
-  border: none;
-  border-radius: 4px;
-  background: none;
-  color: var(--color-tinta-suave);
-  cursor: pointer;
-  transition: color 0.15s ease-out, background-color 0.15s ease-out;
-}
-
-.garaje-icono:hover {
-  color: var(--color-tinta);
-  background-color: var(--color-hoja-gris);
-}
-
-/* La papelera va en rojo de error */
-.garaje-icono-eliminar,
-.garaje-icono-eliminar:hover {
-  color: var(--color-error);
-}
-
 /* Textos de la página «Añadir vehículo», en la columna de la izquierda */
 .garaje-alta-texto {
   margin-top: 12px;
@@ -392,7 +364,7 @@
   height: 52px;
   padding: 12px 10px;
   border-bottom: 1px solid var(--color-pauta);
-  /* Los datos se centran en vertical con «Editar» y «Eliminar», que ocupan dos líneas */
+  /* Los datos se centran en vertical cuando la descripción ocupa varias líneas */
   vertical-align: middle;
   font-size: 15px;
   font-variant-numeric: tabular-nums;
@@ -418,20 +390,64 @@
   overflow-wrap: anywhere;
 }
 
-/* Última columna: iconos de editar y eliminar, alineados a la derecha */
-.garaje-tabla td.garaje-tabla-acciones {
-  padding-top: 4px;
-  padding-bottom: 4px;
-  text-align: right;
+/* Filas de mantenimiento: se pulsan para elegirlas */
+.garaje-tabla-fila {
+  cursor: pointer;
+  transition: background-color 0.15s ease-out;
 }
 
-/* Los dos iconos, uno al lado del otro y separados 4 px */
-.garaje-tabla-acciones {
-  white-space: nowrap;
+.garaje-tabla-fila:hover {
+  background-color: var(--color-hoja-gris);
 }
 
-.garaje-tabla-acciones .garaje-icono + .garaje-icono {
-  margin-left: 4px;
+/* Con el teclado, el contorno violeta se dibuja por dentro de la fila */
+.garaje-tabla-fila:focus-visible {
+  outline: 2px solid var(--color-sello);
+  outline-offset: -2px;
+}
+
+/* Fila elegida: fondo gris y franja burdeos de 3 px a la izquierda */
+.garaje-tabla-fila-elegida,
+.garaje-tabla-fila-elegida:hover {
+  background-color: var(--color-hoja-gris);
+}
+
+.garaje-tabla-fila-elegida td:first-child {
+  box-shadow: inset 3px 0 0 var(--color-tapa);
+}
+
+/* Debajo de la tabla: «Editar» y «Eliminar» para el mantenimiento elegido */
+.garaje-revisiones-acciones {
+  display: flex;
+  /* Centrados en la hoja de mantenimientos */
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+/* Desactivados mientras no haya ninguno elegido: cursor de «no permitido» */
+.garaje-revisiones-acciones .boton:disabled {
+  cursor: not-allowed;
+}
+
+/* Botón cuadrado con solo un icono en el centro.
+   Colores invertidos: fondo blanco, icono y borde burdeos */
+.garaje-boton-icono {
+  width: 48px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-hoja);
+  color: var(--color-tapa);
+  border: 2px solid var(--color-tapa);
+}
+
+/* Al pasar el ratón se llena de burdeos y el icono pasa a blanco */
+.garaje-boton-icono:hover:not(:disabled) {
+  background-color: var(--color-tapa);
+  color: var(--color-hoja);
 }
 
 /* El título de la tabla recibe el foco tras eliminar, pero sin dibujar el contorno */
@@ -566,12 +582,6 @@
   .garaje-sello span {
     font-size: 20px;
     padding: 6px 16px;
-  }
-
-  /* En pantallas táctiles, los iconos crecen a 44 px para pulsarlos bien */
-  .garaje-icono {
-    width: 44px;
-    height: 44px;
   }
 }
 

@@ -100,7 +100,7 @@ h3 {
   cursor: wait;
 }
 
-/* Botón principal: el color de la tapa del libro */
+/* Botón principal: el color de la tapa del libro. Es el de todos los botones de la web */
 .boton-principal {
   background-color: var(--color-tapa);
   color: var(--color-hoja);
@@ -111,7 +111,7 @@ h3 {
   background-color: var(--color-tapa-oscura);
 }
 
-/* Botón secundario: hoja blanca con borde de tinta, para «Cancelar» o «Reintentar» */
+/* Botón secundario: hoja blanca con borde de tinta. Solo para «Cancelar» en el diálogo */
 .boton-secundario {
   background-color: var(--color-hoja);
   color: var(--color-tinta);
@@ -120,17 +120,6 @@ h3 {
 
 .boton-secundario:hover:not(:disabled) {
   background-color: var(--color-hoja-gris);
-}
-
-/* Botón de peligro: para borrar algo («Eliminar vehículo» y confirmar en el diálogo) */
-.boton-peligro {
-  background-color: var(--color-error);
-  color: var(--color-hoja);
-  border: none;
-}
-
-.boton-peligro:hover:not(:disabled) {
-  background-color: var(--color-error-oscuro);
 }
 
 /* Si el usuario ha pedido menos animaciones en su sistema, las quitamos */

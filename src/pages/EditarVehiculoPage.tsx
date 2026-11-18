@@ -90,7 +90,7 @@ function EditarVehiculoPage() {
               Puede que no haya conexión o que el servidor no responda. Tus datos siguen guardados.
             </p>
           </div>
-          <button className="boton boton-secundario" type="button" onClick={reintentar}>
+          <button className="boton boton-principal" type="button" onClick={reintentar}>
             Reintentar
           </button>
         </div>
@@ -105,7 +105,7 @@ function EditarVehiculoPage() {
           </div>
           {/* Botón (no enlace) para que tenga el mismo aspecto que «Reintentar» */}
           <button
-            className="boton boton-secundario"
+            className="boton boton-principal"
             type="button"
             onClick={() => navigate('/garaje')}
           >

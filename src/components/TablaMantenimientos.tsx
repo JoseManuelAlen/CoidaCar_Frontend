@@ -46,6 +46,19 @@ function TablaMantenimientos({ idCoche, onAviso }: Props) {
     setIntento(intento + 1)
   }
 
+  // Mantenimiento elegido en la tabla (null si no hay ninguno).
+  // «Editar» y «Eliminar» actúan sobre él.
+  const [elegido, setElegido] = useState<Mantenimiento | null>(null)
+
+  // Pulsar una fila la elige; pulsar otra vez la elegida la deja sin elegir
+  function elegir(mantenimiento: Mantenimiento) {
+    if (mantenimiento.idMantenimiento === elegido?.idMantenimiento) {
+      setElegido(null)
+    } else {
+      setElegido(mantenimiento)
+    }
+  }
+
   // Mantenimiento que el usuario quiere eliminar (null si el diálogo está cerrado)
   const [aEliminar, setAEliminar] = useState<Mantenimiento | null>(null)
   const [eliminando, setEliminando] = useState(false)
@@ -71,6 +84,8 @@ function TablaMantenimientos({ idCoche, onAviso }: Props) {
       )
       onAviso(`«${aEliminar.titulo}» se ha eliminado de la hoja.`)
       setAEliminar(null)
+      // El que estaba elegido ya no existe
+      setElegido(null)
       setTimeout(() => tituloTabla.current?.focus(), 0)
     } catch (excepcion) {
       console.error(excepcion)
@@ -97,7 +112,7 @@ function TablaMantenimientos({ idCoche, onAviso }: Props) {
           Revisiones y mantenimientos
         </h4>
         <button
-          className="boton boton-secundario"
+          className="boton boton-principal"
           type="button"
           onClick={() => navigate(`/garaje/${idCoche}/nuevo-mantenimiento`)}
         >
@@ -114,7 +129,7 @@ function TablaMantenimientos({ idCoche, onAviso }: Props) {
       {error && (
         <div className="garaje-revisiones-error" role="alert">
           <p>No se han podido cargar los mantenimientos.</p>
-          <button className="boton boton-secundario" type="button" onClick={reintentar}>
+          <button className="boton boton-principal" type="button" onClick={reintentar}>
             Reintentar
           </button>
         </div>
@@ -126,95 +141,118 @@ function TablaMantenimientos({ idCoche, onAviso }: Props) {
             {/* Solo la fecha y lo que se hizo; el resto de datos se ve al editar */}
             <th scope="col">Fecha</th>
             <th scope="col">Trabajo</th>
-            {/* Columna de Editar / Eliminar: sin título visible, pero con nombre para el lector */}
-            <th scope="col">
-              <span className="garaje-oculto">Acciones</span>
-            </th>
           </tr>
         </thead>
         <tbody>
-          {mantenimientos.map((mantenimiento) => (
-            <tr key={mantenimiento.idMantenimiento}>
-              <td className="garaje-tabla-fecha">{formatearFecha(mantenimiento.fecha)}</td>
-              <td>
-                <span className="garaje-tabla-trabajo">{mantenimiento.titulo}</span>
-                {mantenimiento.descripcion && (
-                  <span className="garaje-tabla-descripcion">{mantenimiento.descripcion}</span>
-                )}
-              </td>
-              <td className="garaje-tabla-acciones">
-                {/* Botones de icono: el texto oculto dice al lector de pantalla qué hace
-                    y con qué mantenimiento; "title" lo muestra al pasar el ratón */}
-                <button
-                  className="garaje-icono"
-                  type="button"
-                  title="Editar"
-                  onClick={() =>
-                    navigate(
-                      `/garaje/${idCoche}/editar-mantenimiento/${mantenimiento.idMantenimiento}`,
-                    )
+          {mantenimientos.map((mantenimiento) => {
+            const estaElegido = mantenimiento.idMantenimiento === elegido?.idMantenimiento
+            return (
+              // Al pulsar la fila (o Intro / Espacio con el teclado) se elige este mantenimiento
+              <tr
+                key={mantenimiento.idMantenimiento}
+                className={
+                  estaElegido ? 'garaje-tabla-fila garaje-tabla-fila-elegida' : 'garaje-tabla-fila'
+                }
+                tabIndex={0}
+                onClick={() => elegir(mantenimiento)}
+                onKeyDown={(evento) => {
+                  if (evento.key === 'Enter' || evento.key === ' ') {
+                    evento.preventDefault()
+                    elegir(mantenimiento)
                   }
-                >
-                  {/* Lápiz */}
-                  <svg
-                    width="20"
-                    height="20"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M17 3a2.85 2.85 0 0 1 4 4L7.5 20.5 2 22l1.5-5.5Z" />
-                    <path d="m15 5 4 4" />
-                  </svg>
-                  <span className="garaje-oculto">Editar {mantenimiento.titulo}</span>
-                </button>
-                <button
-                  className="garaje-icono garaje-icono-eliminar"
-                  type="button"
-                  title="Eliminar"
-                  onClick={() => {
-                    setErrorEliminar('')
-                    setAEliminar(mantenimiento)
-                  }}
-                >
-                  {/* Papelera */}
-                  <svg
-                    width="20"
-                    height="20"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M3 6h18" />
-                    <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
-                    <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
-                    <path d="M10 11v6" />
-                    <path d="M14 11v6" />
-                  </svg>
-                  <span className="garaje-oculto">Eliminar {mantenimiento.titulo}</span>
-                </button>
-              </td>
-            </tr>
-          ))}
+                }}
+              >
+                <td className="garaje-tabla-fecha">{formatearFecha(mantenimiento.fecha)}</td>
+                <td>
+                  <span className="garaje-tabla-trabajo">
+                    {mantenimiento.titulo}
+                    {/* Para el lector de pantalla: indica cuál está elegido */}
+                    {estaElegido && <span className="garaje-oculto"> (elegido)</span>}
+                  </span>
+                  {mantenimiento.descripcion && (
+                    <span className="garaje-tabla-descripcion">{mantenimiento.descripcion}</span>
+                  )}
+                </td>
+              </tr>
+            )
+          })}
 
           {/* Filas en blanco: solo dibujan la pauta, así que se ocultan al lector de pantalla */}
           {Array.from({ length: filasVacias }, (_, numero) => (
             <tr key={`vacia-${numero}`} aria-hidden="true">
               <td />
               <td />
-              <td />
             </tr>
           ))}
         </tbody>
       </table>
+
+      {/* Debajo de la tabla: editar o eliminar el mantenimiento elegido.
+          Están desactivados hasta que se pulsa una fila. */}
+      {mantenimientos.length > 0 && (
+        <div className="garaje-revisiones-acciones">
+          {/* Botones de icono: "aria-label" da el nombre al lector de pantalla
+              y "title" lo muestra al pasar el ratón */}
+          <button
+            className="boton boton-principal garaje-boton-icono"
+            type="button"
+            aria-label="Editar"
+            title="Editar"
+            disabled={elegido === null}
+            onClick={() => {
+              if (elegido) {
+                navigate(`/garaje/${idCoche}/editar-mantenimiento/${elegido.idMantenimiento}`)
+              }
+            }}
+          >
+            {/* Icono de lápiz */}
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M17 3a2.85 2.85 0 0 1 4 4L7.5 20.5 2 22l1.5-5.5Z" />
+              <path d="m15 5 4 4" />
+            </svg>
+          </button>
+          <button
+            className="boton boton-principal garaje-boton-icono"
+            type="button"
+            aria-label="Eliminar"
+            title="Eliminar"
+            disabled={elegido === null}
+            onClick={() => {
+              setErrorEliminar('')
+              setAEliminar(elegido)
+            }}
+          >
+            {/* Icono de papelera */}
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M3 6h18" />
+              <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+              <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+              <path d="M10 11v6" />
+              <path d="M14 11v6" />
+            </svg>
+          </button>
+        </div>
+      )}
 
       {/* Hoja sin mantenimientos: el sello «En blanco» y una pista para empezar */}
       {listaVacia && (

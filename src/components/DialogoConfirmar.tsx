@@ -83,7 +83,7 @@ function DialogoConfirmar({
           Cancelar
         </button>
         <button
-          className="boton boton-peligro"
+          className="boton boton-principal"
           type="button"
           disabled={confirmando}
           onClick={onConfirmar}
