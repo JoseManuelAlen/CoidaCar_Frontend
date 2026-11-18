@@ -169,8 +169,17 @@ function TablaMantenimientos({ idCoche, onAviso }: Props) {
                     {/* Para el lector de pantalla: indica cuál está elegido */}
                     {estaElegido && <span className="garaje-oculto"> (elegido)</span>}
                   </span>
+                  {/* La descripción no se ve en la fila: solo en la ventana emergente.
+                      Este texto oculto es para que el lector de pantalla la lea igualmente. */}
                   {mantenimiento.descripcion && (
-                    <span className="garaje-tabla-descripcion">{mantenimiento.descripcion}</span>
+                    <span className="garaje-oculto">{mantenimiento.descripcion}</span>
+                  )}
+                  {/* Ventana emergente con la descripción: aparece al pasar el ratón por la fila.
+                      Se oculta al lector de pantalla porque ya lee el texto oculto de arriba. */}
+                  {mantenimiento.descripcion && (
+                    <span className="garaje-tabla-detalle" aria-hidden="true">
+                      {mantenimiento.descripcion}
+                    </span>
                   )}
                 </td>
               </tr>
@@ -280,7 +289,7 @@ function TablaMantenimientos({ idCoche, onAviso }: Props) {
         <p>
           El mantenimiento del{' '}
           <strong>{aEliminar && formatearFecha(aEliminar.fecha)}</strong> desaparecerá de la hoja.
-          Esta acción no se puede deshacer. Los kilómetros del vehículo no cambian.
+          Esta acción no se puede deshacer.
         </p>
       </DialogoConfirmar>
     </div>

@@ -375,20 +375,12 @@
   white-space: nowrap;
 }
 
-/* Trabajo: el título en negrita y, debajo, la descripción en gris */
+/* Trabajo: el título en negrita (la descripción solo sale en la ventana emergente) */
 .garaje-tabla-trabajo {
   display: block;
   font-weight: 700;
 }
 
-.garaje-tabla-descripcion {
-  display: block;
-  margin-top: 2px;
-  color: var(--color-tinta-suave);
-  /* Respeta los saltos de línea que escribió el usuario */
-  white-space: pre-line;
-  overflow-wrap: anywhere;
-}
 
 /* Filas de mantenimiento: se pulsan para elegirlas */
 .garaje-tabla-fila {
@@ -404,6 +396,45 @@
 .garaje-tabla-fila:focus-visible {
   outline: 2px solid var(--color-sello);
   outline-offset: -2px;
+}
+
+/* La celda del trabajo es la referencia para colocar la ventana emergente */
+.garaje-tabla-fila td:last-child {
+  position: relative;
+}
+
+/* Ventana emergente con la descripción: una nota blanca con borde de tinta,
+   justo debajo del trabajo. Oculta hasta pasar el ratón por la fila. */
+.garaje-tabla-detalle {
+  position: absolute;
+  top: calc(100% - 6px);
+  left: 10px;
+  z-index: 5;
+  width: max-content;
+  max-width: min(320px, 100%);
+  padding: 10px 14px;
+  border: 1px solid var(--color-tinta);
+  border-radius: 4px;
+  background-color: var(--color-hoja);
+  color: var(--color-tinta);
+  font-size: 15px;
+  font-weight: 400;
+  /* Respeta los saltos de línea que escribió el usuario */
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 0.15s ease-out, transform 0.15s ease-out, visibility 0.15s;
+  pointer-events: none;
+}
+
+/* Aparece al pasar el ratón por la fila (o al llegar a ella con el teclado) */
+.garaje-tabla-fila:hover .garaje-tabla-detalle,
+.garaje-tabla-fila:focus-visible .garaje-tabla-detalle {
+  visibility: visible;
+  opacity: 1;
+  transform: translateY(0);
 }
 
 /* Fila elegida: fondo gris y franja burdeos de 3 px a la izquierda */

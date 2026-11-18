@@ -358,6 +358,7 @@ Rectos y firmes, de 48px de alto.
 - **Hover / Focus:** cambio de color en 0.15s ease-out; foco con contorno violeta de 2px separado 2px. Desactivado: opacidad 0.6 y cursor de espera.
 - **Botones de la ficha:** «Editar datos» y «Eliminar vehículo», uno encima de otro a todo el ancho de la ficha, separados 10px.
 - **Elegir un mantenimiento:** las filas de la tabla no llevan botones. Se pulsa una fila (o Intro / Espacio con el teclado) para elegirla: fondo hoja-gris y franja burdeos de 3px a la izquierda; pulsarla otra vez la deja sin elegir. Debajo de la tabla, centrados y separados 12px, dos botones cuadrados de 48px con los colores invertidos (fondo blanco, borde de 2px e icono de 22px en burdeos; en hover se llenan de burdeos con el icono blanco): lápiz para «Editar» y papelera para «Eliminar» (con `aria-label` y `title`). Actúan sobre la elegida y están desactivados (opacidad 0.6, cursor de no permitido) mientras no haya ninguna. Si la hoja está vacía no se muestran.
+- **Ventana emergente de descripción:** al pasar el ratón por una fila (o llegar a ella con el teclado), si el mantenimiento tiene descripción aparece justo debajo del trabajo una nota blanca con borde de tinta de 1px, radio 4px, relleno 10px 14px, texto de 15px y hasta 320px de ancho. Entra en 0.15s bajando 4px. En la fila no se ve la descripción: solo la fecha y el título.
 - **«Añadir mantenimiento»:** junto al título de la tabla; a todo el ancho por debajo de 480px.
 
 ### Chips
