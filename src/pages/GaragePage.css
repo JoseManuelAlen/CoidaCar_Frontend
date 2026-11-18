@@ -295,48 +295,31 @@
   gap: 10px;
 }
 
-/* Acción de texto: botón sin caja, con 44 px de alto para pulsarlo bien */
-.garaje-accion {
-  min-height: 44px;
-  display: flex;
+/* Botón de icono (lápiz o papelera) de la tabla de mantenimientos:
+   sin caja, cuadrado de 36 px; al pasar el ratón se oscurece y aparece un fondo gris */
+.garaje-icono {
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
   align-items: center;
-  gap: 10px;
+  justify-content: center;
   padding: 0;
   border: none;
+  border-radius: 4px;
   background: none;
-  font-family: var(--fuente);
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--color-tinta);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 4px;
-  cursor: pointer;
-}
-
-.garaje-accion:hover {
-  text-decoration-thickness: 2px;
-}
-
-/* Acción que aún no existe: sin subrayado y con la etiqueta violeta de sello */
-.garaje-accion[aria-disabled='true'] {
   color: var(--color-tinta-suave);
-  text-decoration: none;
-  cursor: not-allowed;
+  cursor: pointer;
+  transition: color 0.15s ease-out, background-color 0.15s ease-out;
 }
 
-.garaje-pronto {
-  padding: 2px 8px;
-  border: 1px solid var(--color-sello);
-  border-radius: 2px;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--color-sello);
+.garaje-icono:hover {
+  color: var(--color-tinta);
+  background-color: var(--color-hoja-gris);
 }
 
-.garaje-accion-eliminar {
+/* La papelera va en rojo de error */
+.garaje-icono-eliminar,
+.garaje-icono-eliminar:hover {
   color: var(--color-error);
 }
 
@@ -435,20 +418,20 @@
   overflow-wrap: anywhere;
 }
 
-/* Última columna: «Editar» y «Eliminar», uno debajo del otro y alineados a la derecha.
-   En la tabla son algo más bajos (32 px) para que las filas no crezcan demasiado. */
+/* Última columna: iconos de editar y eliminar, alineados a la derecha */
 .garaje-tabla td.garaje-tabla-acciones {
   padding-top: 4px;
   padding-bottom: 4px;
   text-align: right;
 }
 
-.garaje-tabla-acciones .garaje-accion {
-  width: 100%;
-  min-height: 32px;
-  justify-content: flex-end;
-  font-size: 14px;
+/* Los dos iconos, uno al lado del otro y separados 4 px */
+.garaje-tabla-acciones {
   white-space: nowrap;
+}
+
+.garaje-tabla-acciones .garaje-icono + .garaje-icono {
+  margin-left: 4px;
 }
 
 /* El título de la tabla recibe el foco tras eliminar, pero sin dibujar el contorno */
@@ -585,9 +568,10 @@
     padding: 6px 16px;
   }
 
-  /* En pantallas táctiles, «Editar» y «Eliminar» vuelven a los 44 px para pulsarlos bien */
-  .garaje-tabla-acciones .garaje-accion {
-    min-height: 44px;
+  /* En pantallas táctiles, los iconos crecen a 44 px para pulsarlos bien */
+  .garaje-icono {
+    width: 44px;
+    height: 44px;
   }
 }
 

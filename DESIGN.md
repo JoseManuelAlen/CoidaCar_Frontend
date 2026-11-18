@@ -301,7 +301,7 @@ Una paleta de libro impreso: un burdeos de tapa, blanco y gris piedra de papel, 
 - **Máscara** (mascara): solo como canal alfa en el `mask-image` que difumina la fila de pestañas en móvil. Nunca es un color visible.
 
 ### Estados
-- **Rojo de error** (error), **rojo de error oscuro** (error-oscuro) y **rojo lavado** (error-claro): mensajes de error, borde del estado de error, botón «Eliminar vehículo», acción «Eliminar» (mantenimiento) y botón de peligro con su hover.
+- **Rojo de error** (error), **rojo de error oscuro** (error-oscuro) y **rojo lavado** (error-claro): mensajes de error, borde del estado de error, botón «Eliminar vehículo», icono de papelera (mantenimiento) y botón de peligro con su hover.
 - **Verde de éxito** (exito) y **verde lavado** (exito-claro): mensaje de éxito (cuenta creada).
 
 ### Named Rules
@@ -322,7 +322,7 @@ Una paleta de libro impreso: un burdeos de tapa, blanco y gris piedra de papel, 
 - **Headline** (800, 34px, -0.02em; 28px en móvil): el nombre del vehículo en su ficha. El título del libro vacío usa 30px y -0.01em.
 - **Sello** (800, 26px, 0.18em, mayúsculas; 20px en móvil): el texto dentro del sello.
 - **Title** (800, 24px): título del diálogo y matrícula en la placa (0.1em, números tabulares). 22px para el título de la tabla de mantenimientos («Revisiones y mantenimientos»); 20px para los kilómetros destacados y la marca de la cabecera (0.16em, mayúsculas; 17px en móvil); 18px en 700 para el título de un estado (cargando, error).
-- **Body** (400, 16px, 1.5): texto corriente y campos. 18px para el subtítulo de página, 17px para textos de entrada (subtítulo de portada, texto del libro vacío) con un máximo de 30 a 44ch, 15px para notas, mensajes y acciones de texto.
+- **Body** (400, 16px, 1.5): texto corriente y campos. 18px para el subtítulo de página, 17px para textos de entrada (subtítulo de portada, texto del libro vacío) con un máximo de 30 a 44ch, 15px para notas y mensajes.
 - **Nav** (600, 15px; 14px en móvil): enlaces de la cabecera.
 - **Label** (700, 13px, 0.06em, mayúsculas): etiquetas de campo, términos de la ficha, cabeceras de tabla. La matrícula en la pestaña usa 13px en 600 con 0.08em.
 - **Label de sello** (800, 11px, 0.08em, mayúsculas): la etiqueta «Próximamente».
@@ -368,7 +368,7 @@ Rectos y firmes, de 48px de alto.
 - **Danger:** rojo de error con texto blanco; hover a error-oscuro. Para borrar: «Eliminar vehículo» bajo la ficha y el botón de confirmar del diálogo.
 - **Hover / Focus:** cambio de color en 0.15s ease-out; foco con contorno violeta de 2px separado 2px. Desactivado: opacidad 0.6 y cursor de espera.
 - **Botones de la ficha:** «Editar datos» (secundario) y «Eliminar vehículo» (peligro), uno encima de otro a todo el ancho de la ficha, separados 10px.
-- **Acción de texto:** sin caja, 44px de alto mínimo, 15px en 700, subrayado de 1px que pasa a 2px en hover. La variante de eliminar va en rojo de error. Se usa en la tabla de mantenimientos («Editar» y «Eliminar»), donde baja a 32px de alto y 14px, alineada a la derecha; por debajo de 768px vuelve a 44px.
+- **Botones de icono:** en la última columna de la tabla de mantenimientos, un lápiz («Editar») y una papelera («Eliminar») de trazo de 2px y 20px, uno al lado del otro. Sin caja, cuadrados de 36px (44px por debajo de 768px), radio 4px. El lápiz en tinta-suave que pasa a tinta en hover; la papelera en rojo de error. En hover, fondo hoja-gris. Llevan el texto oculto para el lector de pantalla («Editar Cambio de aceite») y `title` para el ratón.
 
 ### Chips
 - **«Próximamente»:** borde violeta de sello de 1px, radio de 2px, 11px en 800 y mayúsculas espaciadas. Acompaña a una acción que aún no existe: la acción se queda en tinta suave, sin subrayado, con `aria-disabled` y sigue siendo enfocable; al pulsarla aparece un aviso flotante.

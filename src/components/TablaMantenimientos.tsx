@@ -143,27 +143,63 @@ function TablaMantenimientos({ idCoche, onAviso }: Props) {
                 )}
               </td>
               <td className="garaje-tabla-acciones">
-                {/* El texto oculto dice al lector de pantalla qué mantenimiento se edita o borra */}
+                {/* Botones de icono: el texto oculto dice al lector de pantalla qué hace
+                    y con qué mantenimiento; "title" lo muestra al pasar el ratón */}
                 <button
-                  className="garaje-accion"
+                  className="garaje-icono"
                   type="button"
+                  title="Editar"
                   onClick={() =>
                     navigate(
                       `/garaje/${idCoche}/editar-mantenimiento/${mantenimiento.idMantenimiento}`,
                     )
                   }
                 >
-                  Editar<span className="garaje-oculto"> {mantenimiento.titulo}</span>
+                  {/* Lápiz */}
+                  <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M17 3a2.85 2.85 0 0 1 4 4L7.5 20.5 2 22l1.5-5.5Z" />
+                    <path d="m15 5 4 4" />
+                  </svg>
+                  <span className="garaje-oculto">Editar {mantenimiento.titulo}</span>
                 </button>
                 <button
-                  className="garaje-accion garaje-accion-eliminar"
+                  className="garaje-icono garaje-icono-eliminar"
                   type="button"
+                  title="Eliminar"
                   onClick={() => {
                     setErrorEliminar('')
                     setAEliminar(mantenimiento)
                   }}
                 >
-                  Eliminar<span className="garaje-oculto"> {mantenimiento.titulo}</span>
+                  {/* Papelera */}
+                  <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M3 6h18" />
+                    <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                    <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+                    <path d="M10 11v6" />
+                    <path d="M14 11v6" />
+                  </svg>
+                  <span className="garaje-oculto">Eliminar {mantenimiento.titulo}</span>
                 </button>
               </td>
             </tr>
