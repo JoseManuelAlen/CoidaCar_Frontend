@@ -17,6 +17,9 @@ type Props = {
   // empieza relleno con sus datos y al enviar guarda los cambios.
   // Si no se pasa, sirve para añadir uno nuevo.
   mantenimiento?: Mantenimiento
+  // Se llama al guardar, justo antes de volver a «Mi garaje»
+  // (la página principal lo usa para volver a pedir los vehículos: pueden cambiar sus km)
+  onGuardado: () => void
 }
 
 // Fecha de hoy en formato AAAA-MM-DD (el que usa el campo de fecha)
@@ -40,7 +43,7 @@ function numeroATexto(numero: number | null | undefined) {
 
 // Formulario para añadir un mantenimiento a un vehículo o modificar uno existente.
 // Envía los datos al servidor y, si todo va bien, vuelve a «Mi garaje» con ese vehículo abierto.
-function MantenimientoForm({ idCoche, mantenimiento }: Props) {
+function MantenimientoForm({ idCoche, mantenimiento, onGuardado }: Props) {
   const editando = mantenimiento !== undefined
 
   // Cada campo empieza con el dato del mantenimiento (al editar) o vacío (al añadir)
@@ -88,6 +91,7 @@ function MantenimientoForm({ idCoche, mantenimiento }: Props) {
       const aviso = editando
         ? `Se han guardado los cambios de «${titulo.trim()}».`
         : `«${titulo.trim()}» se ha añadido a la hoja.`
+      onGuardado()
       navigate('/garaje', { state: { idAbrir: idCoche, aviso } })
     } catch (excepcion) {
       console.error(excepcion)

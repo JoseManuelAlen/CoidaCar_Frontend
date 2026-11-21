@@ -10,11 +10,14 @@ type Props = {
   // empieza relleno con sus datos y al enviar guarda los cambios.
   // Si no se pasa, sirve para añadir uno nuevo.
   vehiculo?: Vehiculo
+  // Se llama al guardar, justo antes de volver a «Mi garaje»
+  // (la página principal lo usa para volver a pedir los vehículos)
+  onGuardado: () => void
 }
 
 // Formulario para añadir un vehículo al garaje o modificar uno existente.
 // Envía los datos al servidor y, si todo va bien, vuelve a «Mi garaje».
-function VehiculoForm({ vehiculo }: Props) {
+function VehiculoForm({ vehiculo, onGuardado }: Props) {
   const editando = vehiculo !== undefined
 
   // Cada campo empieza con el dato del vehículo (al editar) o vacío (al añadir)
@@ -63,12 +66,16 @@ function VehiculoForm({ vehiculo }: Props) {
         // Al editar volvemos enseguida al garaje y le decimos (con "state") que deje
         // abierta la pestaña de este vehículo y qué aviso flotante mostrar
         const aviso = `Se han guardado los cambios de ${marca.trim()} ${modelo.trim()}.`
+        onGuardado()
         navigate('/garaje', { state: { idAbrir: vehiculo.idCoche, aviso } })
       } else {
         setExito(true)
         // Al añadir, tras 2 segundos mostrando el mensaje, volvemos al garaje
         // (se abre sin ningún vehículo elegido)
-        setTimeout(() => navigate('/garaje'), 2000)
+        setTimeout(() => {
+          onGuardado()
+          navigate('/garaje')
+        }, 2000)
       }
     } catch (excepcion) {
       console.error(excepcion)

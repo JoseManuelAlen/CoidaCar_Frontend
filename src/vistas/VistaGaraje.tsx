@@ -1,24 +1,27 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
-import { Navigate, useLocation, useNavigate } from 'react-router'
-import { eliminarVehiculo, obtenerVehiculos, type Vehiculo } from '../api'
-import { haySesion } from '../sesion'
+import { useLocation, useNavigate, useOutletContext } from 'react-router'
+import { eliminarVehiculo, type Vehiculo } from '../api'
 import { formatearMatricula } from '../matricula'
 import DialogoConfirmar from '../components/DialogoConfirmar'
 import FichaVehiculo from '../components/FichaVehiculo'
 import TablaMantenimientos from '../components/TablaMantenimientos'
-import './GaragePage.css'
+import type { ContextoPrincipal } from '../pages/PrincipalPage'
 
-// Página "Mi garaje": el libro de revisiones del usuario.
-// Cada vehículo es una pestaña; la pestaña elegida muestra su hoja.
-function GaragePage() {
+// Vista "Mi garaje": cada vehículo es una pestaña; la pestaña elegida muestra su hoja.
+// Los vehículos los pide la página principal y llegan con useOutletContext.
+function VistaGaraje() {
   const navigate = useNavigate()
-  const [vehiculos, setVehiculos] = useState<Vehiculo[]>([])
-  const [cargando, setCargando] = useState(true)
-  const [error, setError] = useState(false)
+  const { vehiculos, quitarVehiculo } = useOutletContext<ContextoPrincipal>()
 
-  // Identificador del vehículo cuya pestaña está abierta.
-  // Empieza en null: al entrar no se ve ningún vehículo hasta que se pulse su pestaña.
-  const [idActivo, setIdActivo] = useState<string | null>(null)
+  // Al volver de editar un vehículo o de un mantenimiento, esa vista nos dice (con "state")
+  // qué vehículo abrir y qué aviso mostrar (ver VehiculoForm y MantenimientoForm).
+  // En los demás casos no se abre ninguno.
+  const location = useLocation()
+  const idAbrir: string | undefined = location.state?.idAbrir
+  const avisoAlVolver: string | undefined = location.state?.aviso
+
+  // Identificador del vehículo cuya pestaña está abierta (null si no hay ninguna)
+  const [idActivo, setIdActivo] = useState<string | null>(idAbrir ?? null)
 
   // Vehículo que el usuario quiere eliminar (null si el diálogo está cerrado)
   const [aEliminar, setAEliminar] = useState<Vehiculo | null>(null)
@@ -26,7 +29,7 @@ function GaragePage() {
   const [errorEliminar, setErrorEliminar] = useState('')
 
   // Mensaje breve que aparece abajo tras una acción
-  const [aviso, setAviso] = useState('')
+  const [aviso, setAviso] = useState(avisoAlVolver ?? '')
 
   // Referencias a los botones de las pestañas, para mover el foco con el teclado
   const pestanas = useRef<Map<string, HTMLButtonElement>>(new Map())
@@ -44,39 +47,6 @@ function GaragePage() {
 
   // Título "Tus vehículos", al que vuelve el foco si se borra el último
   const tituloLista = useRef<HTMLHeadingElement>(null)
-
-  // Al volver de añadir o editar un mantenimiento, esa página nos dice qué vehículo abrir
-  // y qué aviso mostrar (ver MantenimientoForm). En los demás casos no se abre ninguno.
-  const location = useLocation()
-  const idAbrir: string | undefined = location.state?.idAbrir
-  const avisoAlVolver: string | undefined = location.state?.aviso
-
-  // Número de intento: al pulsar «Reintentar» sube en 1 y eso vuelve a pedir los vehículos
-  const [intento, setIntento] = useState(0)
-
-  // Al abrir la página (y en cada reintento) pedimos los vehículos al servidor.
-  // "cargando" ya empieza en true, así que no hace falta cambiarlo aquí.
-  // Solo se abre una pestaña si nos lo han pedido con "idAbrir"; si no, el usuario elige.
-  useEffect(() => {
-    if (!haySesion()) {
-      return
-    }
-    obtenerVehiculos()
-      .then((lista) => {
-        setVehiculos(lista)
-        if (lista.some((v) => v.idCoche === idAbrir)) {
-          setIdActivo(idAbrir ?? null)
-        }
-        if (avisoAlVolver) {
-          setAviso(avisoAlVolver)
-        }
-      })
-      .catch((excepcion) => {
-        console.error(excepcion)
-        setError(true)
-      })
-      .finally(() => setCargando(false))
-  }, [idAbrir, avisoAlVolver, intento])
 
   // El aviso desaparece solo a los 5 segundos
   useEffect(() => {
@@ -101,13 +71,6 @@ function GaragePage() {
     window.addEventListener('resize', comprobarMasPestanas)
     return () => window.removeEventListener('resize', comprobarMasPestanas)
   }, [])
-
-  // Botón "Reintentar": vuelve a mostrar "cargando" y pide los vehículos otra vez
-  function reintentar() {
-    setCargando(true)
-    setError(false)
-    setIntento(intento + 1)
-  }
 
   // Abre una pestaña y le pone el foco
   function abrirPestana(id: string) {
@@ -147,7 +110,7 @@ function GaragePage() {
       await eliminarVehiculo(aEliminar.idCoche)
 
       const restantes = vehiculos.filter((otro) => otro.idCoche !== aEliminar.idCoche)
-      setVehiculos(restantes)
+      quitarVehiculo(aEliminar.idCoche)
       setAviso(`${aEliminar.marca} ${aEliminar.modelo} se ha eliminado de tu garaje.`)
       setAEliminar(null)
 
@@ -168,27 +131,22 @@ function GaragePage() {
     }
   }
 
-  // Si no hay sesión iniciada, volvemos al login
-  if (!haySesion()) {
-    return <Navigate to="/" replace />
-  }
-
-  const listaCargada = !cargando && !error
-  const garajeVacio = listaCargada && vehiculos.length === 0
+  const garajeVacio = vehiculos.length === 0
+  // Si el vehículo pedido ya no existe, no queda ninguna pestaña abierta
   const activo = vehiculos.find((v) => v.idCoche === idActivo) ?? null
 
   // Texto del contador: "1 vehículo" o "N vehículos"
   const textoContador = vehiculos.length === 1 ? '1 vehículo' : `${vehiculos.length} vehículos`
 
   return (
-    <main className="garaje">
+    <>
       <div className="garaje-cabecera">
         <div>
           <h1 className="garaje-titulo">Mi garaje</h1>
           <p className="garaje-subtitulo">
-            {listaCargada && !garajeVacio
-              ? `${textoContador} en tu libro de mantenimiento.`
-              : 'Tus vehículos, cada uno con su hoja de mantenimiento.'}
+            {garajeVacio
+              ? 'Tus vehículos, cada uno con su hoja de mantenimiento.'
+              : `${textoContador} en tu libro de mantenimiento.`}
           </p>
         </div>
 
@@ -208,40 +166,6 @@ function GaragePage() {
         Tus vehículos
       </h2>
 
-      {/* Mientras llega la respuesta. El servidor gratuito puede tardar en despertar. */}
-      {cargando && (
-        <div className="garaje-estado garaje-estado-cargando" role="status">
-          <div>
-            <p className="garaje-estado-titulo">Abriendo tu libro...</p>
-            <p className="garaje-estado-texto">
-              La primera vez puede tardar unos segundos mientras el servidor arranca.
-            </p>
-          </div>
-          {/* Las líneas de la hoja se van trazando mientras se espera */}
-          <div className="garaje-cargando" aria-hidden="true">
-            <span />
-            <span />
-            <span />
-            <span />
-          </div>
-        </div>
-      )}
-
-      {/* Si la carga ha fallado: explicación y botón para volver a intentarlo */}
-      {!cargando && error && (
-        <div className="garaje-estado garaje-estado-error" role="alert">
-          <div>
-            <p className="garaje-estado-titulo">No hemos podido cargar tus vehículos</p>
-            <p className="garaje-estado-texto">
-              Puede que no haya conexión o que el servidor no responda. Tus datos siguen guardados.
-            </p>
-          </div>
-          <button className="boton boton-principal" type="button" onClick={reintentar}>
-            Reintentar
-          </button>
-        </div>
-      )}
-
       {/* Libro vacío: todavía no hay vehículos */}
       {garajeVacio && (
         <div className="garaje-vacio">
@@ -260,7 +184,7 @@ function GaragePage() {
       )}
 
       {/* Libro con vehículos: pestañas arriba y, si se ha elegido uno, su hoja debajo */}
-      {listaCargada && !garajeVacio && (
+      {!garajeVacio && (
         <div className="garaje-libro">
           <div
             ref={(fila) => {
@@ -378,8 +302,8 @@ function GaragePage() {
       <div className="garaje-aviso-zona" role="status">
         {aviso && <p className="garaje-aviso">{aviso}</p>}
       </div>
-    </main>
+    </>
   )
 }
 
-export default GaragePage
+export default VistaGaraje

@@ -4,7 +4,7 @@ import { eliminarMantenimiento, obtenerMantenimientos, type Mantenimiento } from
 import { formatearFecha } from '../formato'
 import DialogoConfirmar from './DialogoConfirmar'
 // Los estilos (garaje-revisiones, garaje-tabla...) están en la hoja del garaje
-import '../pages/GaragePage.css'
+import '../pages/PrincipalPage.css'
 
 // La tabla siempre dibuja al menos estas filas, aunque estén vacías, para que parezca una hoja pautada
 const FILAS_HOJA = 5
@@ -263,11 +263,11 @@ function TablaMantenimientos({ idCoche, onAviso }: Props) {
         </div>
       )}
 
-      {/* Hoja sin mantenimientos: el sello «En blanco» y una pista para empezar */}
+      {/* Hoja sin mantenimientos: el sello «Vacío» y una pista para empezar */}
       {listaVacia && (
         <>
           <div className="garaje-sello" aria-hidden="true">
-            <span>En blanco</span>
+            <span>Vacío</span>
           </div>
           <p className="garaje-revisiones-nota">
             Todavía no hay mantenimientos. Añade el primero con «Añadir mantenimiento».

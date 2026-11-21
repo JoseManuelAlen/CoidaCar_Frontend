@@ -2,7 +2,7 @@ import type { Vehiculo } from '../api'
 import { formatearMatricula } from '../matricula'
 import { formatearFecha, formatearKm } from '../formato'
 // Los estilos de la ficha (garaje-ficha-*, garaje-placa, garaje-datos) están en la hoja del garaje
-import '../pages/GaragePage.css'
+import '../pages/PrincipalPage.css'
 
 // Nombres para mostrar de los valores que guarda el servidor
 const NOMBRES_TIPO: Record<string, string> = {

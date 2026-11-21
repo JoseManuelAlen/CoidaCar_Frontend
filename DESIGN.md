@@ -8,6 +8,7 @@ colors:
   tapa-noche: "#360e15"
   tinta: "#1b1b1f"
   tinta-suave: "#4a4a52"
+  fondo: "#f8f4ea"
   hoja: "#ffffff"
   hoja-gris: "#f4f2ee"
   pauta: "#d9d6cf"
@@ -260,9 +261,9 @@ El sistema es plano y de papel: la profundidad se dibuja con reglas de tinta de 
 Compromisos de marca que limitan el sistema: el único elemento fijo es el nombre CoidaCar; toda la interfaz está en español; el resultado no debe parecer infantil. La rejilla de tarjetas de SaaS y la foto de coche como decorado quedan rechazadas: el mundo anterior («El garaje bien cuidado», crema y verde con foto) está retirado.
 
 **Key Characteristics:**
-- Tapa burdeos para la cabecera, la portada y la acción principal; hoja blanca para el contenido.
+- Tapa burdeos para la cabecera, la portada y la acción principal; hoja blanca para el contenido, sobre un fondo de página crema muy suave.
 - Reglas de tinta de 1 px en lugar de sombras; pauta gris piedra para separar filas.
-- Tinta violeta de sello solo para estados: «En blanco», «Próximamente», el foco del teclado y la selección de texto.
+- Tinta violeta de sello solo para estados: «Vacío», «Próximamente», el foco del teclado y la selección de texto.
 - Una sola familia (Libre Franklin 400 a 800), títulos en 800 con tracking negativo y etiquetas en mayúsculas espaciadas.
 - Esquinas casi rectas (4 px; 2 px en la etiqueta «Próximamente»).
 - Movimiento corto y con propósito: el sello se estampa, la pauta se traza mientras se carga.
@@ -278,13 +279,14 @@ Una paleta de libro impreso: un burdeos de tapa, blanco y gris piedra de papel, 
 - **Burdeos noche** (tapa-noche): fondo del diálogo modal, siempre al 45 % de opacidad. El fondo oscurecido es burdeos muy oscuro, nunca negro.
 
 ### Secondary
-- **Violeta de sello** (sello): el sello «En blanco» de la hoja de mantenimientos vacía, la etiqueta «Próximamente» junto a acciones sin construir y el contorno de foco (2 px, separado 2 px).
+- **Violeta de sello** (sello): el sello «Vacío» de la hoja de mantenimientos vacía, la etiqueta «Próximamente» junto a acciones sin construir y el contorno de foco (2 px, separado 2 px).
 - **Violeta lavado** (sello-claro): fondo del texto seleccionado.
 
 ### Neutral
 - **Tinta** (tinta): texto principal, bordes estructurales del libro (contorno, lomo, hoja, diálogo, placa), botón secundario, fondo del aviso flotante.
 - **Tinta suave** (tinta-suave): textos secundarios, etiquetas de campo, cabeceras de tabla, pestañas en reposo.
-- **Hoja** (hoja): fondo de la página y de las hojas, texto sobre la tapa. Se usa también como blanco translúcido sobre la tapa y sobre la tinta (filete de la portada al 30 %, separador del menú al 35 %, hover del menú al 45 %, borde interior del aviso al 25 %, fondo de las letras del sello al 85 %).
+- **Fondo** (fondo): crema muy suave (#f8f4ea), solo para el fondo de la página, la mesa sobre la que se apoya el libro. Nunca para hojas ni campos.
+- **Hoja** (hoja): fondo de las hojas (la del garaje, los estados, el libro vacío, la del acceso, la pestaña abierta, los campos y el diálogo), texto sobre la tapa. Se usa también como blanco translúcido sobre la tapa y sobre la tinta (filete de la portada al 30 %, separador del menú al 35 %, hover del menú al 45 %, borde interior del aviso al 25 %, fondo de las letras del sello al 85 %).
 - **Hoja gris** (hoja-gris): pestañas en reposo y hover del botón secundario.
 - **Pauta** (pauta): las líneas de la hoja (filas de la tabla, filas de datos, líneas de carga) y el hover de las pestañas.
 - **Pauta fuerte** (pauta-fuerte): borde de los campos de formulario y de las pestañas cerradas.
@@ -295,7 +297,7 @@ Una paleta de libro impreso: un burdeos de tapa, blanco y gris piedra de papel, 
 - **Verde de éxito** (exito) y **verde lavado** (exito-claro): mensaje de éxito (cuenta creada).
 
 ### Named Rules
-**The Sello Rule.** El violeta de sello solo marca estados: «En blanco», «Próximamente», el foco y la selección. Nunca decora, nunca es un botón ni un enlace.
+**The Sello Rule.** El violeta de sello solo marca estados: «Vacío», «Próximamente», el foco y la selección. Nunca decora, nunca es un botón ni un enlace.
 
 **The Tapa Rule.** El burdeos es la tapa y la acción principal. Una pantalla tiene una sola acción burdeos rellena.
 
@@ -365,7 +367,7 @@ Rectos y firmes, de 48px de alto.
 - **«Próximamente»:** borde violeta de sello de 1px, radio de 2px, 11px en 800 y mayúsculas espaciadas. Acompaña a una acción que aún no existe: la acción se queda en tinta suave, sin subrayado, con `aria-disabled` y sigue siendo enfocable; al pulsarla aparece un aviso flotante.
 
 ### Cards / Containers
-- **La hoja:** borde de tinta de 1px, radio 4px, sin sombra ni fondo propio; ficha de 340px separada por un lomo de tinta y relleno de 32px (22px 18px en móvil).
+- **La hoja:** borde de tinta de 1px, radio 4px, sin sombra, fondo blanco (hoja) sobre el crema de la página; ficha de 340px separada por un lomo de tinta y relleno de 32px (22px 18px en móvil).
 - **Estados (cargando, error, vacío):** misma hoja con borde de tinta (rojo de error para el estado de error). El libro vacío se centra con 64px 32px de relleno.
 - **Libro de acceso:** portada burdeos y hoja blanca unidas por un lomo de tinta, todo dentro de un contorno de tinta de 1px.
 
@@ -394,7 +396,7 @@ Blanca, borde de tinta de 2px, radio 4px, 24px en 800 con 0.1em y números tabul
 La hoja del vehículo, a la derecha de la ficha. Encima, el título «Revisiones y mantenimientos» (22px, 800) a la izquierda y el botón secundario «Añadir mantenimiento» a la derecha. Solo muestra la fecha y lo que se hizo: columnas Fecha y Trabajo, y una última sin título visible con «Editar» y «Eliminar». Los km, el lugar, el precio y el próximo mantenimiento no se ven en la tabla; se consultan y cambian al editar. Cabecera en Label sobre una regla de tinta de 2px; filas de 52px como mínimo separadas por la pauta, texto a 15px con números tabulares y centrado en vertical. En Trabajo, el título en 700 y debajo la descripción en tinta suave (respeta los saltos de línea). Si hay menos de cinco mantenimientos, se completan filas vacías hasta cinco para que siga pareciendo una hoja pautada. Eliminar pide confirmación con el diálogo del libro y después muestra el aviso flotante. No lleva número de hoja al pie.
 
 ### Sello
-El movimiento propio del mundo. Sobre la tabla de mantenimientos vacía y pautada, un sello violeta de doble marco, girado -8°, con el estado en mayúsculas muy espaciadas: «En blanco». Entra en 0.4s con `cubic-bezier(0.16, 1, 0.3, 1)`, desde un 135 % de tamaño hasta asentarse, y se vuelve a estampar al cambiar de pestaña. No recibe eventos de puntero.
+El movimiento propio del mundo. Sobre la tabla de mantenimientos vacía y pautada, un sello violeta de doble marco, girado -8°, con el estado en mayúsculas muy espaciadas: «Vacío». Entra en 0.4s con `cubic-bezier(0.16, 1, 0.3, 1)`, desde un 135 % de tamaño hasta asentarse, y se vuelve a estampar al cambiar de pestaña. No recibe eventos de puntero.
 
 ### Diálogo de confirmación
 Elemento `<dialog>` nativo de hasta 460px: hoja blanca con borde de tinta, título de 24px subrayado por una regla de tinta de 2px, botones abajo a la derecha («Cancelar» primero y con el foco, luego el botón burdeos que confirma). Fondo burdeos noche al 45 %. Entra en 0.2s subiendo 8px. En móvil los botones se reparten el ancho.
@@ -410,7 +412,7 @@ La hoja traza su pauta: cuatro líneas de 44px de alto que se dibujan de izquier
 ### Do:
 - **Do** separar planos con reglas de tinta de 1px y filas con la pauta.
 - **Do** usar las variables de `src/index.css` (`--color-tapa`, `--color-tinta`, `--color-sello`...) en lugar de valores escritos a mano.
-- **Do** reservar el violeta de sello para estados: «En blanco», «Próximamente», foco y selección.
+- **Do** reservar el violeta de sello para estados: «Vacío», «Próximamente», foco y selección.
 - **Do** poner un solo título de página (h1) por pantalla.
 - **Do** mostrar las funciones aún no construidas como «Próximamente»: visibles, enfocables y con un aviso al pulsarlas.
 - **Do** confirmar las acciones destructivas con el diálogo del libro (`DialogoConfirmar`), con «Cancelar» enfocado por defecto.

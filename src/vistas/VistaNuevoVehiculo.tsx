@@ -1,19 +1,14 @@
-import { Navigate } from 'react-router'
+import { useOutletContext } from 'react-router'
 import VehiculoForm from '../components/VehiculoForm'
-import { haySesion } from '../sesion'
-// Usa el mismo libro (pestañas y hoja) que «Mi garaje»
-import './GaragePage.css'
+import type { ContextoPrincipal } from '../pages/PrincipalPage'
 
-// Página para añadir un vehículo nuevo al garaje.
+// Vista para añadir un vehículo nuevo al garaje.
 // Se ve como una hoja nueva del libro: una pestaña «Nuevo vehículo» con el formulario.
-function NuevoVehiculoPage() {
-  // Si no hay sesión iniciada, volvemos al login
-  if (!haySesion()) {
-    return <Navigate to="/" replace />
-  }
+function VistaNuevoVehiculo() {
+  const { recargarVehiculos } = useOutletContext<ContextoPrincipal>()
 
   return (
-    <main className="garaje">
+    <>
       <div className="garaje-cabecera">
         <div>
           <h1 className="garaje-titulo">Mi garaje</h1>
@@ -39,13 +34,14 @@ function NuevoVehiculoPage() {
           </p>
         </div>
 
-        {/* A la derecha, el formulario */}
+        {/* A la derecha, el formulario. Al guardar, la página principal vuelve a pedir
+            los vehículos para que aparezca el nuevo */}
         <div className="garaje-hoja-formulario">
-          <VehiculoForm />
+          <VehiculoForm onGuardado={recargarVehiculos} />
         </div>
       </section>
-    </main>
+    </>
   )
 }
 
-export default NuevoVehiculoPage
+export default VistaNuevoVehiculo

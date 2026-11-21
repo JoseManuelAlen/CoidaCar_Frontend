@@ -34,17 +34,21 @@ Todavía no hay tests. La herramienta prevista es **Vitest**; consulta antes de 
 
 ### Rutas
 
-La navegación usa **React Router** (paquete `react-router`). Las rutas están en `App.tsx`:
+La navegación usa **React Router** (paquete `react-router`). Solo hay **dos páginas** (`src/pages/`); cada una carga dentro, con `<Outlet />`, el componente de la ruta hija que coincide con la dirección. Las rutas están en `App.tsx`:
 
-| Ruta | Página | Qué hace |
-| --- | --- | --- |
-| `/` | `LoginPage` | Inicio de sesión |
-| `/registro` | `RegisterPage` | Crear cuenta |
-| `/garaje` | `GaragePage` | «Mi garaje»: una pestaña por vehículo. Al entrar no hay ninguna abierta (salvo al volver de editar un vehículo o de las páginas de mantenimiento, que piden abrir la de su vehículo); al pulsar una se abre (y al pulsarla otra vez se cierra); su hoja muestra su ficha, los botones «Editar datos» y «Eliminar vehículo» y la tabla de mantenimientos |
-| `/garaje/nuevo-vehiculo` | `NuevoVehiculoPage` | Añadir un vehículo |
-| `/garaje/editar-vehiculo/:id` | `EditarVehiculoPage` | Corregir un vehículo: datos actuales a la izquierda, formulario relleno a la derecha |
-| `/garaje/:id/nuevo-mantenimiento` | `NuevoMantenimientoPage` | Añadir un mantenimiento: ficha del vehículo a la izquierda, formulario a la derecha |
-| `/garaje/:id/editar-mantenimiento/:idMantenimiento` | `EditarMantenimientoPage` | Corregir un mantenimiento: ficha del vehículo a la izquierda, formulario relleno a la derecha |
+| Ruta | Página | Componente que carga | Qué hace |
+| --- | --- | --- | --- |
+| `/` | `LoginPage` | `LoginForm` | Inicio de sesión |
+| `/registro` | `LoginPage` | `RegisterForm` | Crear cuenta |
+| `/garaje` | `PrincipalPage` | `VistaGaraje` | «Mi garaje»: una pestaña por vehículo. Al entrar no hay ninguna abierta (salvo al volver de editar un vehículo o de las vistas de mantenimiento, que piden abrir la de su vehículo); al pulsar una se abre (y al pulsarla otra vez se cierra); su hoja muestra su ficha, los botones «Editar datos» y «Eliminar vehículo» y la tabla de mantenimientos |
+| `/garaje/nuevo-vehiculo` | `PrincipalPage` | `VistaNuevoVehiculo` | Añadir un vehículo |
+| `/garaje/editar-vehiculo/:id` | `PrincipalPage` | `VistaEditarVehiculo` | Corregir un vehículo: datos actuales a la izquierda, formulario relleno a la derecha |
+| `/garaje/:id/nuevo-mantenimiento` | `PrincipalPage` | `VistaNuevoMantenimiento` | Añadir un mantenimiento: ficha del vehículo a la izquierda, formulario a la derecha |
+| `/garaje/:id/editar-mantenimiento/:idMantenimiento` | `PrincipalPage` | `VistaEditarMantenimiento` | Corregir un mantenimiento: ficha del vehículo a la izquierda, formulario relleno a la derecha |
+
+- `LoginPage` es el libro abierto (`PaginaLibro`); los textos de su portada dependen de la dirección (objeto `PORTADAS`). Para añadir otro formulario de acceso (por ejemplo, restablecer la contraseña) se añade su ruta hija en `App.tsx` y sus textos en `PORTADAS`.
+- `PrincipalPage` comprueba la sesión, pide los vehículos **una sola vez** y muestra el estado de «cargando» / error con la cabecera de «Mi garaje». Con los vehículos cargados, pasa a la vista el contexto `ContextoPrincipal` (`vehiculos`, `recargarVehiculos`, `quitarVehiculo`), que se lee con `useOutletContext<ContextoPrincipal>()`. Las vistas no piden los vehículos: los buscan en ese contexto por el `:id` de la dirección (si no está, `VehiculoNoEncontrado`). Solo `VistaEditarMantenimiento` pide además su mantenimiento al servidor.
+- Tras guardar, los formularios llaman a `onGuardado` (la vista les pasa `recargarVehiculos`) y vuelven a `/garaje`; así la lista se vuelve a pedir y se ven los cambios (por ejemplo, los km). Al eliminar un vehículo, `VistaGaraje` usa `quitarVehiculo` en vez de recargar.
 
 Para enlazar páginas se usa `<Link to="...">`, no `<a href>`. Si el enlace debe verse como botón (`boton`), usa un `<button>` con `navigate(...)`: los estilos de `.boton` no centran el texto de un enlace.
 
@@ -81,23 +85,25 @@ Para enlazar páginas se usa `<Link to="...">`, no `<a href>`. Si el enlace debe
 
 - `src/sesion.ts` guarda en `localStorage` el email y el token que devuelve el login (`guardarSesion`, `obtenerToken`, `haySesion`, `cerrarSesion`).
 - En local (`npm run dev`) también se puede entrar con `admin@admin.com` / `admin` sin pasar por el servidor (comprobado en `LoginForm.tsx` con `import.meta.env.DEV`). Ese acceso no tiene token, así que las llamadas a `/coches` fallarán.
-- Las páginas privadas comprueban `haySesion()` y, si no hay sesión, redirigen a `/` con `<Navigate>`.
+- `PrincipalPage` comprueba `haySesion()` y, si no hay sesión, redirige a `/` con `<Navigate>` (las vistas no necesitan comprobarlo).
 - El `Header` muestra «Mi garaje», «Añadir vehículo» y «Cerrar sesión» solo cuando hay sesión y no se está en `/` ni en `/registro` (puede quedar una sesión antigua en `localStorage`); usa `useLocation()` para volver a dibujarse al cambiar de página.
 
 ### Componentes (`src/components/`)
 
-- `PaginaLibro`: plantilla de login y registro. Libro abierto con la portada burdeos (título y subtítulo) a la izquierda y la hoja blanca con el formulario (`children`) a la derecha.
+- `PaginaLibro`: plantilla de `LoginPage`. Libro abierto con la portada burdeos (título y subtítulo) a la izquierda y la hoja blanca con el formulario (`children`) a la derecha.
 - `LoginForm`, `RegisterForm`: formularios de esas páginas.
 - `Obligatorio`: el asterisco (*) en burdeos que va al final de la etiqueta de cada campo obligatorio (`Email<Obligatorio />`). Se oculta al lector de pantalla porque el campo ya lleva `required`. Al final de cada formulario, antes de los mensajes y del botón, va la nota «Los campos con * son obligatorios.»; los campos opcionales no llevan ninguna marca. El login no lleva ni asteriscos ni nota.
 - `CampoContrasena`: campo de contraseña con un botón de ojo para mostrar u ocultar lo escrito. La `<label>` la pone el formulario.
-- `VehiculoForm`: formulario de vehículo. Sin propiedades sirve para añadir; con la propiedad `vehiculo` empieza relleno y guarda los cambios. Al añadir, muestra el mensaje de éxito y a los 2 segundos vuelve a «Mi garaje» sin pestaña abierta. Al editar, vuelve enseguida con `state: { idAbrir, aviso }`, igual que `MantenimientoForm`; su «Volver a Mi garaje» también pasa `idAbrir`.
-- `FichaVehiculo`: versión, placa de matrícula y datos principales de un vehículo. La usan «Mi garaje», la página de editar vehículo y las de mantenimiento.
-- `TablaMantenimientos`: hoja de mantenimientos de un vehículo en «Mi garaje». En cada fila solo se ven la fecha y el título del trabajo. La descripción, si existe, sale en una ventana emergente al pasar el ratón por la fila (`garaje-tabla-detalle`, solo CSS) y en un texto oculto para el lector de pantalla. Pide la lista al servidor, rellena las filas vacías hasta 5 y, si no hay ninguno, muestra el sello «En blanco». Tiene el botón «Añadir mantenimiento». Las filas no llevan botones: al pulsar una fila se elige (estado `elegido`) y los botones de icono lápiz «Editar» (va a su página) y papelera «Eliminar» (con `DialogoConfirmar`; avisa a `GaragePage` con `onAviso`) de debajo de la tabla actúan sobre ella; están desactivados mientras no haya ninguna elegida. `GaragePage` la vuelve a crear al cambiar de pestaña (`key`), así que siempre empieza cargando.
-- `MantenimientoForm`: formulario de mantenimiento. Sin `mantenimiento` sirve para añadir; con él empieza relleno y guarda los cambios. Al guardar vuelve enseguida a «Mi garaje» (sin mensaje de éxito en el formulario) con `state: { idAbrir, aviso }`: `GaragePage` abre la pestaña de ese vehículo y muestra el aviso flotante. «Volver a Mi garaje» solo pasa `idAbrir`.
+- `VehiculoForm`: formulario de vehículo. Sin `vehiculo` sirve para añadir; con la propiedad `vehiculo` empieza relleno y guarda los cambios. Al añadir, muestra el mensaje de éxito y a los 2 segundos vuelve a «Mi garaje» sin pestaña abierta. Al editar, vuelve enseguida con `state: { idAbrir, aviso }`, igual que `MantenimientoForm`; su «Volver a Mi garaje» también pasa `idAbrir`. Al guardar llama a `onGuardado` antes de volver.
+- `FichaVehiculo`: versión, placa de matrícula y datos principales de un vehículo. La usan «Mi garaje», la vista de editar vehículo y las de mantenimiento.
+- `TablaMantenimientos`: hoja de mantenimientos de un vehículo en «Mi garaje». En cada fila solo se ven la fecha y el título del trabajo. La descripción, si existe, sale en una ventana emergente al pasar el ratón por la fila (`garaje-tabla-detalle`, solo CSS) y en un texto oculto para el lector de pantalla. Pide la lista al servidor, rellena las filas vacías hasta 5 y, si no hay ninguno, muestra el sello «Vacío». Tiene el botón «Añadir mantenimiento». Las filas no llevan botones: al pulsar una fila se elige (estado `elegido`) y los botones de icono lápiz «Editar» (va a su página) y papelera «Eliminar» (con `DialogoConfirmar`; avisa a `VistaGaraje` con `onAviso`) de debajo de la tabla actúan sobre ella; están desactivados mientras no haya ninguna elegida. `VistaGaraje` la vuelve a crear al cambiar de pestaña (`key`), así que siempre empieza cargando.
+- `MantenimientoForm`: formulario de mantenimiento. Sin `mantenimiento` sirve para añadir; con él empieza relleno y guarda los cambios. Al guardar llama a `onGuardado` y vuelve enseguida a «Mi garaje» (sin mensaje de éxito en el formulario) con `state: { idAbrir, aviso }`: `VistaGaraje` abre la pestaña de ese vehículo y muestra el aviso flotante. «Volver a Mi garaje» solo pasa `idAbrir`.
 - `DialogoConfirmar`: ventana de confirmación (con `<dialog>`) para acciones peligrosas, como eliminar.
 - `Header`: cabecera superior.
 
-Las páginas del garaje (`GaragePage`, `NuevoVehiculoPage`, `EditarVehiculoPage`, `NuevoMantenimientoPage`, `EditarMantenimientoPage`) no usan plantilla: comparten la estructura de `GaragePage.css` (`garaje-cabecera`, `garaje-pestanas`, `garaje-hoja` con `garaje-ficha` a la izquierda y `garaje-hoja-formulario` o `garaje-revisiones` a la derecha, y los estados `garaje-estado-cargando` / `garaje-estado-error`). Una página nueva del garaje debe seguir esa misma estructura.
+### Vistas (`src/vistas/`)
+
+Los componentes que `PrincipalPage` carga para cada acción: `VistaGaraje`, `VistaNuevoVehiculo`, `VistaEditarVehiculo`, `VistaNuevoMantenimiento` y `VistaEditarMantenimiento`, más `VehiculoNoEncontrado` (el aviso cuando el `:id` de la dirección no es de ningún vehículo del usuario). Cada vista devuelve un fragmento (`<>...</>`) que va dentro del `<main className="garaje">` de `PrincipalPage`, con la estructura de `PrincipalPage.css`: `garaje-cabecera`, `garaje-pestanas`, `garaje-hoja` con `garaje-ficha` a la izquierda y `garaje-hoja-formulario` o `garaje-revisiones` a la derecha, y los estados `garaje-estado-cargando` / `garaje-estado-error`. Una vista nueva debe seguir esa misma estructura y añadirse como ruta hija de `/garaje` en `App.tsx`.
 
 ## Estilos
 

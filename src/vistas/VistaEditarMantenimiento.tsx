@@ -1,41 +1,38 @@
 import { useEffect, useState } from 'react'
-import { Navigate, useNavigate, useParams } from 'react-router'
-import { obtenerMantenimiento, obtenerVehiculos, type Mantenimiento, type Vehiculo } from '../api'
-import { haySesion } from '../sesion'
+import { useOutletContext, useParams } from 'react-router'
+import { obtenerMantenimiento, type Mantenimiento } from '../api'
 import { formatearMatricula } from '../matricula'
 import FichaVehiculo from '../components/FichaVehiculo'
 import MantenimientoForm from '../components/MantenimientoForm'
-// Usa el mismo libro (pestañas y hoja) que «Mi garaje»
-import './GaragePage.css'
+import type { ContextoPrincipal } from '../pages/PrincipalPage'
+import VehiculoNoEncontrado from './VehiculoNoEncontrado'
 
-// Página para corregir un mantenimiento.
+// Vista para corregir un mantenimiento.
 // Se ve como la hoja del vehículo: a la izquierda su ficha
 // y a la derecha el formulario, ya relleno con los datos del mantenimiento.
-function EditarMantenimientoPage() {
+function VistaEditarMantenimiento() {
   // Los identificadores vienen en la dirección:
   // /garaje/:id/editar-mantenimiento/:idMantenimiento
   const { id, idMantenimiento } = useParams()
-  const navigate = useNavigate()
+  const { vehiculos, recargarVehiculos } = useOutletContext<ContextoPrincipal>()
+  // El vehículo lo buscamos entre los que ya cargó la página principal
+  const vehiculo = vehiculos.find((v) => v.idCoche === id)
 
-  const [vehiculo, setVehiculo] = useState<Vehiculo | null>(null)
+  // El mantenimiento sí hay que pedirlo al servidor
   const [mantenimiento, setMantenimiento] = useState<Mantenimiento | null>(null)
   const [cargando, setCargando] = useState(true)
   const [error, setError] = useState(false)
-  // Número de intento: al pulsar «Reintentar» sube en 1 y eso vuelve a pedir los datos
+  // Número de intento: al pulsar «Reintentar» sube en 1 y eso vuelve a pedir el mantenimiento
   const [intento, setIntento] = useState(0)
 
-  // Al abrir la página (y en cada reintento) pedimos a la vez el vehículo y el mantenimiento.
+  // Al abrir la vista (y en cada reintento) pedimos el mantenimiento.
   // "cargando" ya empieza en true, así que no hace falta cambiarlo aquí.
   useEffect(() => {
-    if (!haySesion() || !id || !idMantenimiento) {
+    if (!id || !idMantenimiento) {
       return
     }
-    // Promise.all espera a que lleguen las dos respuestas; si una falla, va al catch
-    Promise.all([obtenerVehiculos(), obtenerMantenimiento(id, idMantenimiento)])
-      .then(([lista, encontrado]) => {
-        setVehiculo(lista.find((v) => v.idCoche === id) ?? null)
-        setMantenimiento(encontrado)
-      })
+    obtenerMantenimiento(id, idMantenimiento)
+      .then((encontrado) => setMantenimiento(encontrado))
       .catch((excepcion) => {
         console.error(excepcion)
         setError(true)
@@ -43,20 +40,15 @@ function EditarMantenimientoPage() {
       .finally(() => setCargando(false))
   }, [id, idMantenimiento, intento])
 
-  // Botón "Reintentar": vuelve a mostrar "cargando" y pide los datos otra vez
+  // Botón "Reintentar": vuelve a mostrar "cargando" y pide el mantenimiento otra vez
   function reintentar() {
     setCargando(true)
     setError(false)
     setIntento(intento + 1)
   }
 
-  // Si no hay sesión iniciada, volvemos al login
-  if (!haySesion()) {
-    return <Navigate to="/" replace />
-  }
-
   return (
-    <main className="garaje">
+    <>
       <div className="garaje-cabecera">
         <div>
           <h1 className="garaje-titulo">Mi garaje</h1>
@@ -64,8 +56,11 @@ function EditarMantenimientoPage() {
         </div>
       </div>
 
-      {/* Mientras llegan los datos. El servidor gratuito puede tardar en despertar. */}
-      {cargando && (
+      {/* El vehículo no está entre los del usuario: no hace falta esperar al mantenimiento */}
+      {!vehiculo && <VehiculoNoEncontrado />}
+
+      {/* Mientras llega el mantenimiento. El servidor gratuito puede tardar en despertar. */}
+      {vehiculo && cargando && (
         <div className="garaje-estado garaje-estado-cargando" role="status">
           <div>
             <p className="garaje-estado-titulo">Abriendo la hoja del vehículo...</p>
@@ -83,7 +78,7 @@ function EditarMantenimientoPage() {
       )}
 
       {/* Si la carga ha fallado (o el mantenimiento ya no existe): explicación y reintentar */}
-      {!cargando && error && (
+      {vehiculo && !cargando && error && (
         <div className="garaje-estado garaje-estado-error" role="alert">
           <div>
             <p className="garaje-estado-titulo">No hemos podido cargar el mantenimiento</p>
@@ -94,24 +89,6 @@ function EditarMantenimientoPage() {
           </div>
           <button className="boton boton-principal" type="button" onClick={reintentar}>
             Reintentar
-          </button>
-        </div>
-      )}
-
-      {/* El vehículo no está entre los del usuario (por ejemplo, una dirección mal escrita) */}
-      {!cargando && !error && !vehiculo && (
-        <div className="garaje-estado garaje-estado-error" role="alert">
-          <div>
-            <p className="garaje-estado-titulo">No encontramos este vehículo</p>
-            <p className="garaje-estado-texto">Puede que se haya eliminado de tu garaje.</p>
-          </div>
-          {/* Botón (no enlace) para que tenga el mismo aspecto que «Reintentar» */}
-          <button
-            className="boton boton-principal"
-            type="button"
-            onClick={() => navigate('/garaje')}
-          >
-            Volver a Mi garaje
           </button>
         </div>
       )}
@@ -143,15 +120,20 @@ function EditarMantenimientoPage() {
               </p>
             </div>
 
-            {/* A la derecha, el formulario relleno con los datos del mantenimiento */}
+            {/* A la derecha, el formulario relleno con los datos del mantenimiento.
+                Al guardar, la página principal vuelve a pedir los vehículos */}
             <div className="garaje-hoja-formulario">
-              <MantenimientoForm idCoche={vehiculo.idCoche} mantenimiento={mantenimiento} />
+              <MantenimientoForm
+                idCoche={vehiculo.idCoche}
+                mantenimiento={mantenimiento}
+                onGuardado={recargarVehiculos}
+              />
             </div>
           </section>
         </>
       )}
-    </main>
+    </>
   )
 }
 
-export default EditarMantenimientoPage
+export default VistaEditarMantenimiento

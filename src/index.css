@@ -1,6 +1,6 @@
 /* Estilos globales de la aplicación.
    Mundo visual: el libro de revisiones del vehículo.
-   Tapa burdeos, hoja blanca con pauta gris, tinta casi negra y tinta violeta de sello. */
+   Tapa burdeos, hoja blanca con pauta gris sobre un fondo crema, tinta casi negra y tinta violeta de sello. */
 
 /* Colores y fuentes que usamos en toda la app */
 :root {
@@ -14,7 +14,10 @@
   --color-tinta: #1b1b1f;
   --color-tinta-suave: #4a4a52;
 
-  /* Hoja: fondos */
+  /* Fondo de la página: crema muy suave, la mesa donde se apoya el libro */
+  --color-fondo: #f8f4ea;
+
+  /* Hoja: fondos de las hojas, campos y diálogos */
   --color-hoja: #ffffff;
   --color-hoja-gris: #f4f2ee;
 
@@ -43,7 +46,7 @@
 }
 
 body {
-  background-color: var(--color-hoja);
+  background-color: var(--color-fondo);
   color: var(--color-tinta);
   font-family: var(--fuente);
   font-size: 16px;

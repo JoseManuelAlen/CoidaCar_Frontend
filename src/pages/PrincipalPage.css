@@ -44,6 +44,8 @@
 /* ---------- Estados: cargando y error ---------- */
 
 .garaje-estado {
+  /* Hoja blanca sobre el fondo crema de la página */
+  background-color: var(--color-hoja);
   display: flex;
   align-items: center;
   gap: 18px;
@@ -114,6 +116,8 @@
 
 /* Una hoja en blanco con su pauta y el botón para empezar */
 .garaje-vacio {
+  /* Hoja blanca sobre el fondo crema de la página */
+  background-color: var(--color-hoja);
   padding: 64px 32px;
   border: 1px solid var(--color-tinta);
   border-radius: 4px;
@@ -211,6 +215,8 @@
 /* ---------- La hoja del vehículo ---------- */
 
 .garaje-hoja {
+  /* Hoja blanca sobre el fondo crema de la página */
+  background-color: var(--color-hoja);
   display: grid;
   grid-template-columns: 340px 1fr;
   border: 1px solid var(--color-tinta);
