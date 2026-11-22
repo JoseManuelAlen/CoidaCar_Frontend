@@ -84,7 +84,7 @@
   border-left: 1px solid rgba(255, 255, 255, 0.35);
 }
 
-/* En móvil: márgenes más cortos y sin «Añadir vehículo» (ya está en la página) */
+/* En móvil: márgenes más cortos */
 @media (max-width: 768px) {
   .cabecera-contenido {
     height: 60px;
@@ -98,10 +98,6 @@
   .cabecera-enlace {
     padding: 0 10px;
     font-size: 14px;
-  }
-
-  .cabecera-enlace-anadir {
-    display: none;
   }
 
   .cabecera-salir {

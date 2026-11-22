@@ -23,3 +23,12 @@ export function formatearFecha(texto: string) {
   }
   return fecha.toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' })
 }
+
+// Fecha de hoy en formato AAAA-MM-DD (el que usan los campos de fecha y el servidor).
+// Sirve para no dejar elegir fechas futuras y para comparar fechas como texto.
+export function hoy() {
+  const fecha = new Date()
+  const mes = String(fecha.getMonth() + 1).padStart(2, '0')
+  const dia = String(fecha.getDate()).padStart(2, '0')
+  return `${fecha.getFullYear()}-${mes}-${dia}`
+}

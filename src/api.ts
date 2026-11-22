@@ -62,8 +62,11 @@ export type NuevoVehiculo = {
   version: string
   tipoVehiculo: string
   tipoCombustible: string
-  fechaMatriculacion: string // formato AAAA-MM-DD, el que da el campo de fecha
+  fechaMatriculacion: string // formato AAAA-MM-DD, el que da el campo de fecha. Obligatoria y no futura
   kilometrajeActual: number
+  // Última ITV que pasó (AAAA-MM-DD). null = nunca la ha pasado.
+  // No puede ser futura ni anterior a la matriculación (si no, el servidor responde 400).
+  fechaItv: string | null
 }
 
 // Envía los datos del vehículo en formato JSON.
@@ -89,6 +92,9 @@ export async function anadirVehiculo(vehiculo: NuevoVehiculo): Promise<void> {
 // y, además, el identificador que le asigna la base de datos.
 export type Vehiculo = NuevoVehiculo & {
   idCoche: string
+  // Próxima ITV (AAAA-MM-DD), calculada por el servidor. Si ya pasó, la ITV está caducada.
+  // null = no hay reglas de ITV para ese tipo de vehículo.
+  fechaCaducidadItv: string | null
 }
 
 // Pide al servidor los vehículos del usuario que ha iniciado sesión.

@@ -71,6 +71,7 @@ Para enlazar páginas se usa `<Link to="...">`, no `<a href>`. Si el enlace debe
 - Un mantenimiento lleva `titulo`, `fecha` (no futura) y `lugar` (`CASA` o `TALLER`) obligatorios; `descripcion`, `kilometraje`, `precio`, `intervaloKm` e `intervaloMeses` son opcionales (se envía `null`). `kilometraje` es obligatorio si hay `intervaloKm`. El servidor devuelve además `idMantenimiento` (UUID), `idCoche`, `kmProximo` y `fechaProxima`, que calcula con los intervalos.
 - Solo el propietario del coche puede añadir, editar o borrar mantenimientos (si no, 403).
 
+- Un vehículo lleva `fechaMatriculacion` obligatoria (no futura) y `fechaItv`: la última ITV (no futura ni anterior a la matriculación) o `null` si nunca la ha pasado (check «Nunca ha pasado la ITV» de `VehiculoForm`; al editar, empieza marcado si viene `null`). Si no, 400. El servidor devuelve además `fechaCaducidadItv`: la próxima ITV, que calcula con las reglas de su tabla `regla_itv` según el tipo y la antigüedad; si ya pasó, la ITV está caducada; es `null` si no hay reglas para ese tipo.
 - El identificador de un vehículo (`idCoche`) es un **texto (UUID)**, no un número.
 - `tipoVehiculo` y `tipoCombustible` se envían en mayúsculas (`TURISMO`, `DIESEL`...). Sus nombres para mostrar están en `FichaVehiculo.tsx` y en los `<option>` de `VehiculoForm.tsx`.
 - Las rutas de `/coches` están protegidas: envían el token en la cabecera `Authorization: Bearer ...`.
@@ -78,7 +79,7 @@ Para enlazar páginas se usa `<Link to="...">`, no `<a href>`. Si el enlace debe
 
 ### Formato
 
-- `src/formato.ts` da formato español a fechas («1 mar 2019»), kilómetros («8.400 km») y precios («120,50 €»).
+- `src/formato.ts` da formato español a fechas («1 mar 2019»), kilómetros («8.400 km») y precios («120,50 €»). También tiene `hoy()` (la fecha de hoy en AAAA-MM-DD), para el `max` de los campos de fecha y para comparar fechas como texto.
 - `src/matricula.ts` muestra las matrículas con guiones entre letras y números: `1234 - BCD` o `MA - 1234 - AB` (1 o 2 letras). En el formato provincial, un cero junto a las letras de la provincia se muestra como O. Solo cambia lo que se ve; se guarda lo que escribió el usuario.
 
 ### Sesión
@@ -86,7 +87,7 @@ Para enlazar páginas se usa `<Link to="...">`, no `<a href>`. Si el enlace debe
 - `src/sesion.ts` guarda en `localStorage` el email y el token que devuelve el login (`guardarSesion`, `obtenerToken`, `haySesion`, `cerrarSesion`).
 - En local (`npm run dev`) también se puede entrar con `admin@admin.com` / `admin` sin pasar por el servidor (comprobado en `LoginForm.tsx` con `import.meta.env.DEV`). Ese acceso no tiene token, así que las llamadas a `/coches` fallarán.
 - `PrincipalPage` comprueba `haySesion()` y, si no hay sesión, redirige a `/` con `<Navigate>` (las vistas no necesitan comprobarlo).
-- El `Header` muestra «Mi garaje», «Añadir vehículo» y «Cerrar sesión» solo cuando hay sesión y no se está en `/` ni en `/registro` (puede quedar una sesión antigua en `localStorage`); usa `useLocation()` para volver a dibujarse al cambiar de página.
+- El `Header` muestra «Mi garaje» y «Cerrar sesión» solo cuando hay sesión y no se está en `/` ni en `/registro` (puede quedar una sesión antigua en `localStorage`); usa `useLocation()` para volver a dibujarse al cambiar de página.
 
 ### Componentes (`src/components/`)
 
@@ -95,7 +96,7 @@ Para enlazar páginas se usa `<Link to="...">`, no `<a href>`. Si el enlace debe
 - `Obligatorio`: el asterisco (*) en burdeos que va al final de la etiqueta de cada campo obligatorio (`Email<Obligatorio />`). Se oculta al lector de pantalla porque el campo ya lleva `required`. Al final de cada formulario, antes de los mensajes y del botón, va la nota «Los campos con * son obligatorios.»; los campos opcionales no llevan ninguna marca. El login no lleva ni asteriscos ni nota.
 - `CampoContrasena`: campo de contraseña con un botón de ojo para mostrar u ocultar lo escrito. La `<label>` la pone el formulario.
 - `VehiculoForm`: formulario de vehículo. Sin `vehiculo` sirve para añadir; con la propiedad `vehiculo` empieza relleno y guarda los cambios. Al añadir, muestra el mensaje de éxito y a los 2 segundos vuelve a «Mi garaje» sin pestaña abierta. Al editar, vuelve enseguida con `state: { idAbrir, aviso }`, igual que `MantenimientoForm`; su «Volver a Mi garaje» también pasa `idAbrir`. Al guardar llama a `onGuardado` antes de volver.
-- `FichaVehiculo`: versión, placa de matrícula y datos principales de un vehículo. La usan «Mi garaje», la vista de editar vehículo y las de mantenimiento.
+- `FichaVehiculo`: versión, placa de matrícula y datos principales de un vehículo, con «Última ITV» y «Próxima ITV» (en rojo con el aviso «ITV caducada» si ya pasó; sin línea si `fechaCaducidadItv` es `null`). La usan «Mi garaje», la vista de editar vehículo y las de mantenimiento.
 - `TablaMantenimientos`: hoja de mantenimientos de un vehículo en «Mi garaje». En cada fila solo se ven la fecha y el título del trabajo. La descripción, si existe, sale en una ventana emergente al pasar el ratón por la fila (`garaje-tabla-detalle`, solo CSS) y en un texto oculto para el lector de pantalla. Pide la lista al servidor, rellena las filas vacías hasta 5 y, si no hay ninguno, muestra el sello «Vacío». Tiene el botón «Añadir mantenimiento». Las filas no llevan botones: al pulsar una fila se elige (estado `elegido`) y los botones de icono lápiz «Editar» (va a su página) y papelera «Eliminar» (con `DialogoConfirmar`; avisa a `VistaGaraje` con `onAviso`) de debajo de la tabla actúan sobre ella; están desactivados mientras no haya ninguna elegida. `VistaGaraje` la vuelve a crear al cambiar de pestaña (`key`), así que siempre empieza cargando.
 - `MantenimientoForm`: formulario de mantenimiento. Sin `mantenimiento` sirve para añadir; con él empieza relleno y guarda los cambios. Al guardar llama a `onGuardado` y vuelve enseguida a «Mi garaje» (sin mensaje de éxito en el formulario) con `state: { idAbrir, aviso }`: `VistaGaraje` abre la pestaña de ese vehículo y muestra el aviso flotante. «Volver a Mi garaje» solo pasa `idAbrir`.
 - `DialogoConfirmar`: ventana de confirmación (con `<dialog>`) para acciones peligrosas, como eliminar.
@@ -111,7 +112,7 @@ Los componentes que `PrincipalPage` carga para cada acción: `VistaGaraje`, `Vis
 - Los colores y la fuente son variables CSS definidas en `src/index.css` (`--color-tapa`, `--color-tinta`, `--color-hoja`, `--color-sello`, `--color-error`, `--fuente`...). Úsalas en lugar de escribir los valores directamente. La explicación de cada color está en `DESIGN.md`.
 - Una sola tipografía, **Libre Franklin** (Google Fonts, cargada en `index.html`), para títulos y texto.
 - Botones globales en `src/index.css`: `boton` más `boton-principal` (burdeos, el de todos los botones de la web) o `boton-secundario` (blanco con borde, solo para «Cancelar» del diálogo).
-- `src/components/Formulario.css`: estilos compartidos por todos los formularios (`formulario-*`). Para poner dos campos en la misma línea se usa `formulario-fila` con un `formulario-campo` por cada campo. Mensajes con `formulario-exito` y `formulario-error`. También: `formulario-textarea` (texto de varias líneas), `formulario-nota` (la frase «Los campos con * son obligatorios.» al principio de cada formulario), `formulario-obligatorio` (el asterisco), `formulario-grupo` con `formulario-grupo-titulo` y `formulario-ayuda` (campos agrupados bajo un título) y `formulario-contrasena` / `formulario-ojo` (los usa `CampoContrasena`).
+- `src/components/Formulario.css`: estilos compartidos por todos los formularios (`formulario-*`). Para poner dos campos en la misma línea se usa `formulario-fila` con un `formulario-campo` por cada campo. Mensajes con `formulario-exito` y `formulario-error`. También: `formulario-textarea` (texto de varias líneas), `formulario-nota` (la frase «Los campos con * son obligatorios.» al principio de cada formulario), `formulario-obligatorio` (el asterisco), `formulario-grupo` con `formulario-grupo-titulo` y `formulario-ayuda` (campos agrupados bajo un título) `formulario-contrasena` / `formulario-ojo` (los usa `CampoContrasena`) y `formulario-check` dentro de un `formulario-campo-check` (casilla con su texto, alineada con el campo de al lado).
 - Las clases CSS siguen el patrón `componente-elemento` en español (`formulario-input`, `garaje-ficha`).
 - Diseño adaptable con `@media (max-width: ...)` en cada archivo CSS (cortes en 960, 768, 680 y 480 px). Se respeta `prefers-reduced-motion`.
 

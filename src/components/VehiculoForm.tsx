@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { anadirVehiculo, modificarVehiculo, type Vehiculo } from '../api'
+import { hoy } from '../formato'
 import Obligatorio from './Obligatorio'
 import './Formulario.css'
 
@@ -35,6 +36,10 @@ function VehiculoForm({ vehiculo, onGuardado }: Props) {
   const [kilometraje, setKilometraje] = useState(
     vehiculo ? String(vehiculo.kilometrajeActual) : '',
   )
+  // Última ITV. Al editar, si el vehículo no tiene (null), el check «Nunca ha pasado la ITV»
+  // empieza marcado. Al añadir, empieza desmarcado y con la fecha vacía.
+  const [fechaItv, setFechaItv] = useState(vehiculo?.fechaItv?.slice(0, 10) ?? '')
+  const [nuncaItv, setNuncaItv] = useState(editando && !vehiculo.fechaItv)
   const [enviando, setEnviando] = useState(false)
   const [exito, setExito] = useState(false)
   const [error, setError] = useState(false)
@@ -54,6 +59,8 @@ function VehiculoForm({ vehiculo, onGuardado }: Props) {
       tipoCombustible,
       fechaMatriculacion,
       kilometrajeActual: Number(kilometraje),
+      // Con el check marcado se envía null: nunca ha pasado la ITV
+      fechaItv: nuncaItv ? null : fechaItv,
     }
 
     try {
@@ -193,6 +200,8 @@ function VehiculoForm({ vehiculo, onGuardado }: Props) {
             className="formulario-input"
             id="fecha-matriculacion"
             type="date"
+            // No puede ser una fecha futura
+            max={hoy()}
             required
             value={fechaMatriculacion}
             onChange={(evento) => setFechaMatriculacion(evento.target.value)}
@@ -212,6 +221,42 @@ function VehiculoForm({ vehiculo, onGuardado }: Props) {
             value={kilometraje}
             onChange={(evento) => setKilometraje(evento.target.value)}
           />
+        </div>
+      </div>
+
+      {/* Última ITV y, al lado, el check para cuando nunca la ha pasado */}
+      <div className="formulario-fila">
+        <div className="formulario-campo">
+          <label className="formulario-etiqueta" htmlFor="fecha-itv">
+            Fecha de la última ITV
+            {/* Solo es obligatoria si el check está desmarcado */}
+            {!nuncaItv && <Obligatorio />}
+          </label>
+          <input
+            className="formulario-input"
+            id="fecha-itv"
+            type="date"
+            // No puede ser anterior a la matriculación ni una fecha futura
+            min={fechaMatriculacion || undefined}
+            max={hoy()}
+            required={!nuncaItv}
+            disabled={nuncaItv}
+            // Desactivada se ve vacía; la fecha escrita se recupera al desmarcar el check
+            value={nuncaItv ? '' : fechaItv}
+            onChange={(evento) => setFechaItv(evento.target.value)}
+          />
+        </div>
+
+        <div className="formulario-campo formulario-campo-check">
+          <label className="formulario-check" htmlFor="nunca-itv">
+            <input
+              id="nunca-itv"
+              type="checkbox"
+              checked={nuncaItv}
+              onChange={(evento) => setNuncaItv(evento.target.checked)}
+            />
+            Nunca ha pasado la ITV
+          </label>
         </div>
       </div>
 

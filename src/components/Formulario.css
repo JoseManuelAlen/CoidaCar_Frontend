@@ -147,6 +147,39 @@ select.formulario-input {
   flex-direction: column;
 }
 
+/* Campo que solo lleva un check: se alinea abajo, a la altura del campo de al lado */
+.formulario-campo-check {
+  justify-content: flex-end;
+}
+
+/* Check con su texto al lado; toda la etiqueta se puede pulsar.
+   Mide y se separa como un campo (48 px de alto y 20 px debajo) para quedar alineado */
+.formulario-check {
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+  font-size: 16px;
+  color: var(--color-tinta);
+  cursor: pointer;
+}
+
+.formulario-check input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+/* Campo desactivado (ej. la fecha de la ITV con el check marcado) */
+.formulario-input:disabled {
+  background-color: var(--color-hoja-gris);
+  color: var(--color-tinta-suave);
+  cursor: not-allowed;
+}
+
 .formulario-texto {
   text-align: center;
   font-size: 15px;

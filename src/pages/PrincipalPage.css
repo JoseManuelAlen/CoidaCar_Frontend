@@ -247,7 +247,8 @@
 
 /* Matrícula como una placa: blanca, borde de tinta y letras espaciadas */
 .garaje-placa {
-  align-self: flex-start;
+  /* Centrada en la ficha (que es una columna flex) */
+  align-self: center;
   margin-top: 20px;
   padding: 6px 16px;
   border: 2px solid var(--color-tinta);
@@ -284,6 +285,25 @@
   font-weight: 600;
   text-align: right;
   font-variant-numeric: tabular-nums;
+}
+
+/* Próxima ITV ya pasada: la fecha en rojo y, debajo, el aviso «ITV caducada» */
+.garaje-datos-caducada {
+  color: var(--color-error);
+}
+
+.garaje-datos-aviso {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-top: 4px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.garaje-datos-aviso svg {
+  flex-shrink: 0;
 }
 
 .garaje-datos-km {

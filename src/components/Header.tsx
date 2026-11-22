@@ -35,9 +35,6 @@ function Header() {
             <NavLink className="cabecera-enlace" to="/garaje" end>
               Mi garaje
             </NavLink>
-            <NavLink className="cabecera-enlace cabecera-enlace-anadir" to="/garaje/nuevo-vehiculo">
-              Añadir vehículo
-            </NavLink>
             <button className="cabecera-enlace cabecera-salir" type="button" onClick={salir}>
               Cerrar sesión
             </button>

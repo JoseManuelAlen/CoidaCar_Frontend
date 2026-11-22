@@ -6,6 +6,7 @@ import {
   type LugarMantenimiento,
   type Mantenimiento,
 } from '../api'
+import { hoy } from '../formato'
 import Obligatorio from './Obligatorio'
 import './Formulario.css'
 
@@ -20,14 +21,6 @@ type Props = {
   // Se llama al guardar, justo antes de volver a «Mi garaje»
   // (la página principal lo usa para volver a pedir los vehículos: pueden cambiar sus km)
   onGuardado: () => void
-}
-
-// Fecha de hoy en formato AAAA-MM-DD (el que usa el campo de fecha)
-function hoy() {
-  const fecha = new Date()
-  const mes = String(fecha.getMonth() + 1).padStart(2, '0')
-  const dia = String(fecha.getDate()).padStart(2, '0')
-  return `${fecha.getFullYear()}-${mes}-${dia}`
 }
 
 // Los campos numéricos opcionales se guardan como texto mientras se escriben.

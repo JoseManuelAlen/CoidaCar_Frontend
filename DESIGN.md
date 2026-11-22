@@ -293,7 +293,7 @@ Una paleta de libro impreso: un burdeos de tapa, blanco y gris piedra de papel, 
 - **Máscara** (mascara): solo como canal alfa en el `mask-image` que difumina la fila de pestañas en móvil. Nunca es un color visible.
 
 ### Estados
-- **Rojo de error** (error), **rojo de error oscuro** (error-oscuro) y **rojo lavado** (error-claro): mensajes de error, borde del estado de error. No se usa en botones: también los de eliminar son burdeos.
+- **Rojo de error** (error), **rojo de error oscuro** (error-oscuro) y **rojo lavado** (error-claro): mensajes de error, borde del estado de error y aviso «ITV caducada» de la ficha. No se usa en botones: también los de eliminar son burdeos.
 - **Verde de éxito** (exito) y **verde lavado** (exito-claro): mensaje de éxito (cuenta creada).
 
 ### Named Rules
@@ -378,22 +378,27 @@ Rectos y firmes, de 48px de alto.
 - **Texto largo:** el cuadro de varias líneas (descripción) mide 96px como mínimo, con relleno de 12px 14px, y solo se estira hacia abajo.
 - **Obligatorio:** un asterisco (*) en burdeos de tapa y 700 al final de la etiqueta de cada campo obligatorio. Al final de cada formulario, justo antes de los mensajes y del botón, la nota «Los campos con * son obligatorios.» (15px, tinta suave, 16px por debajo). El inicio de sesión no lleva ni asteriscos ni nota: sus dos campos son obligatorios y es evidente. Los campos opcionales no llevan ninguna marca. Un campo que solo es obligatorio en algunos casos (los km de un mantenimiento, si se indica cada cuántos km repetirlo) muestra el asterisco solo entonces.
 - **Grupo:** varios campos con título propio (ej. «Repetir») se separan con una línea de pauta arriba; título en 700 a 16px y una línea de ayuda de 15px en tinta suave.
+- **Check:** casilla de 20px con el texto de 16px a su lado; toda la etiqueta se puede pulsar. Mide 48px de alto, como un campo, para alinearse con el campo de al lado (ej. «Nunca ha pasado la ITV» junto a «Fecha de la última ITV»). Al marcarlo, ese campo se desactiva: fondo hoja-gris, texto tinta suave, vacío y sin asterisco.
+- **Fechas:** las fechas no pueden ser futuras (matriculación, última ITV, mantenimiento); la de la última ITV tampoco puede ser anterior a la matriculación.
 - **Contraseña:** botón de ojo de 44px dentro del campo, a la derecha, en tinta suave (tinta en hover); tachado cuando la contraseña está visible.
 - **Error / Success:** mensaje en bloque con fondo lavado (error-claro o exito-claro), texto de color pleno en 600 a 15px y relleno de 10px 14px.
 
 ### Navigation
 - **Cabecera:** franja de tapa a todo el ancho, 72px de alto. La marca «CoidaCar» a la izquierda en 800, mayúsculas, 0.16em.
 - **Enlaces:** 15px en 600, tapa-texto en reposo; en hover pasan a blanco con una raya inferior blanca al 45 %; la página actual lleva raya blanca plena de 3px. «Cerrar sesión» se separa con una línea blanca al 35 %. El foco en la cabecera es blanco y hacia dentro, para verse sobre el burdeos.
-- **Móvil:** 60px de alto, márgenes de 16px y sin «Añadir vehículo» (la acción ya está en la página).
+- **Móvil:** 60px de alto y márgenes de 16px.
 
 ### Pestañas de vehículo
 La seña del sistema. Cada vehículo es una pestaña de 56px de alto mínimo con el nombre (16px, 700, cortado con «…») y la matrícula debajo (Label de 13px). Cerradas: hoja-gris con borde pauta-fuerte; hover a pauta. Abierta: blanca, borde de tinta, unida a la hoja (sin borde inferior) y con la franja burdeos de 3px arriba. Al entrar en «Mi garaje» no hay ninguna abierta y debajo no se ve hoja: solo la fila de pestañas sobre su raya de tinta (salvo al volver de editar un vehículo o de añadir, editar o cancelar un mantenimiento, que abre la de ese vehículo). Pulsar la pestaña abierta la cierra y vuelve a no verse hoja. Se navegan con las flechas del teclado; solo la abierta (o la primera, si no hay ninguna abierta) entra en el recorrido con Tab. En «Añadir vehículo» una pestaña fija «Nuevo vehículo / Hoja en blanco» ocupa el mismo lugar.
 
 ### Placa de matrícula
-Blanca, borde de tinta de 2px, radio 4px, 24px en 800 con 0.1em y números tabulares.
+Blanca, borde de tinta de 2px, radio 4px, 24px en 800 con 0.1em y números tabulares. Centrada en la ficha.
+
+### Datos de la ficha
+Lista de datos del vehículo: Tipo, Combustible, Matriculación, Última ITV, Próxima ITV y Kilómetros. Cada uno en una línea separada por la pauta, con el nombre a la izquierda en Label y el valor a la derecha en 600. Las fechas en el formato de la web («5 mar 2024»). Última ITV sin fecha: «Nunca ha pasado la ITV». Próxima ITV: si el servidor no da fecha (no hay reglas para ese tipo de vehículo) la línea no aparece; si la fecha ya pasó, va en rojo de error y debajo un triángulo de peligro de 18px con «ITV caducada» en 700 a 15px, también en rojo. Las pestañas no llevan aviso de ITV.
 
 ### Tabla de mantenimientos
-La hoja del vehículo, a la derecha de la ficha. Encima, el título «Revisiones y mantenimientos» (22px, 800) a la izquierda y el botón secundario «Añadir mantenimiento» a la derecha. Solo muestra la fecha y lo que se hizo: columnas Fecha y Trabajo, y una última sin título visible con «Editar» y «Eliminar». Los km, el lugar, el precio y el próximo mantenimiento no se ven en la tabla; se consultan y cambian al editar. Cabecera en Label sobre una regla de tinta de 2px; filas de 52px como mínimo separadas por la pauta, texto a 15px con números tabulares y centrado en vertical. En Trabajo, el título en 700 y debajo la descripción en tinta suave (respeta los saltos de línea). Si hay menos de cinco mantenimientos, se completan filas vacías hasta cinco para que siga pareciendo una hoja pautada. Eliminar pide confirmación con el diálogo del libro y después muestra el aviso flotante. No lleva número de hoja al pie.
+La hoja del vehículo, a la derecha de la ficha. Encima, el título «Revisiones y mantenimientos» (22px, 800) a la izquierda y el botón «Añadir mantenimiento» a la derecha. Solo muestra la fecha y lo que se hizo: columnas Fecha y Trabajo. Los km, el lugar, el precio y el próximo mantenimiento no se ven en la tabla; se consultan y cambian al editar. Cabecera en Label sobre una regla de tinta de 2px; filas de 52px como mínimo separadas por la pauta, texto a 15px con números tabulares y centrado en vertical. En Trabajo, el título en 700; la descripción solo sale en la ventana emergente. Si hay menos de cinco mantenimientos, se completan filas vacías hasta cinco para que siga pareciendo una hoja pautada. Eliminar pide confirmación con el diálogo del libro y después muestra el aviso flotante. No lleva número de hoja al pie.
 
 ### Sello
 El movimiento propio del mundo. Sobre la tabla de mantenimientos vacía y pautada, un sello violeta de doble marco, girado -8°, con el estado en mayúsculas muy espaciadas: «Vacío». Entra en 0.4s con `cubic-bezier(0.16, 1, 0.3, 1)`, desde un 135 % de tamaño hasta asentarse, y se vuelve a estampar al cambiar de pestaña. No recibe eventos de puntero.

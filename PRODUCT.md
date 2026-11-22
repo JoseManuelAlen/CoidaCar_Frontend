@@ -25,6 +25,7 @@ Frente a una libreta o una hoja de cálculo, CoidaCar ofrece:
 
 - Flujo actual: registro → inicio de sesión → «Mi garaje» (lista de vehículos) → añadir vehículo.
 - Datos de cada vehículo: matrícula, marca, modelo, versión, tipo de vehículo, tipo de combustible, fecha de matriculación y kilometraje actual.
+- ITV: el usuario indica la fecha de la última ITV o marca que nunca la ha pasado. El servidor calcula la próxima ITV según el tipo de vehículo y su antigüedad; la ficha muestra las dos fechas y avisa si la ITV está caducada.
 - La aplicación se usa en pantallas de todos los tamaños, desde el móvil hasta un monitor externo.
 
 ## Capabilities and Constraints

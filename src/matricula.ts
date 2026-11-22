@@ -24,5 +24,5 @@ export function formatearMatricula(matricula: string) {
   }
 
   // Unimos los grupos con un guion: "MA - 1234 - AB"
-  return grupos.join(' - ')
+  return grupos.join('-')
 }
