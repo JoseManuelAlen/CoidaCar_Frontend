@@ -35,7 +35,7 @@ type Props = {
 
 // Datos de un vehículo tal como se ven en su hoja: versión, matrícula y datos principales.
 // El nombre (marca y modelo) lo pone cada página, porque el nivel del título cambia.
-// Junto a «Última ITV» hay un botón con un lápiz que abre una ventana para cambiar esa fecha.
+// A la derecha de la fecha de la última ITV hay un botón con un lápiz que abre una ventana para cambiarla.
 function FichaVehiculo({ vehiculo, onAviso }: Props) {
   // La ficha siempre está dentro de la página principal: de ahí sale la función
   // que cambia el vehículo en la lista tras guardar la ITV
@@ -132,9 +132,10 @@ function FichaVehiculo({ vehiculo, onAviso }: Props) {
           <dd>{formatearFecha(vehiculo.fechaMatriculacion)}</dd>
         </div>
         <div>
-          <dt className="garaje-datos-con-boton">
-            Última ITV
-            {/* Botón con un lápiz para cambiar la fecha de la última ITV */}
+          <dt>Última ITV</dt>
+          <dd className="garaje-datos-con-boton">
+            {vehiculo.fechaItv ? formatearFecha(vehiculo.fechaItv) : 'Nunca ha pasado la ITV'}
+            {/* Botón con un lápiz, a la derecha de la fecha, para cambiar la última ITV */}
             <button
               className="garaje-datos-editar"
               type="button"
@@ -143,8 +144,8 @@ function FichaVehiculo({ vehiculo, onAviso }: Props) {
               onClick={abrirEditarItv}
             >
               <svg
-                width="16"
-                height="16"
+                width="14"
+                height="14"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
@@ -157,8 +158,7 @@ function FichaVehiculo({ vehiculo, onAviso }: Props) {
                 <path d="m15 5 4 4" />
               </svg>
             </button>
-          </dt>
-          <dd>{vehiculo.fechaItv ? formatearFecha(vehiculo.fechaItv) : 'Nunca ha pasado la ITV'}</dd>
+          </dd>
         </div>
         {/* Sin fecha de próxima ITV (no hay reglas para su tipo) no se muestra nada */}
         {vehiculo.fechaCaducidadItv && (

@@ -287,23 +287,18 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Nombre del dato con un botón (ej. «Última ITV» con el lápiz).
-   Ocupa todo el hueco hasta la fecha, y el botón queda centrado en ese hueco */
+/* Valor del dato con un botón a su derecha (ej. la fecha de la última ITV con el lápiz) */
 .garaje-datos-con-boton {
-  flex: 1;
   display: flex;
   align-items: center;
-  gap: 8px;
-}
-
-.garaje-datos-con-boton .garaje-datos-editar {
-  margin: 0 auto;
+  justify-content: flex-end;
+  gap: 10px;
 }
 
 /* Botón pequeño con un lápiz: blanco con borde e icono burdeos; en hover se llena de burdeos */
 .garaje-datos-editar {
-  width: 32px;
-  height: 32px;
+  width: 26px;
+  height: 26px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
