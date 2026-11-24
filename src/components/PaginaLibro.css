@@ -96,8 +96,11 @@
     font-size: 32px;
   }
 
+  /* En móvil la hoja ocupa toda la pantalla: lleva el fondo crema de la página,
+     igual que la página principal (en ordenador sigue siendo una hoja blanca) */
   .libro-hoja {
     border-left: none;
     padding: 28px 20px 40px;
+    background-color: var(--color-fondo);
   }
 }
