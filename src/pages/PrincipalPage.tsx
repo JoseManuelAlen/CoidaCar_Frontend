@@ -12,6 +12,9 @@ export type ContextoPrincipal = {
   recargarVehiculos: () => void
   // Quita un vehículo de la lista sin volver a pedirla (tras eliminarlo)
   quitarVehiculo: (idCoche: string) => void
+  // Cambia un vehículo de la lista por su versión nueva, sin volver a pedirla
+  // (tras cambiar la última ITV desde la ficha; así no se cierra la pestaña abierta)
+  actualizarVehiculo: (vehiculo: Vehiculo) => void
 }
 
 // Página principal: el libro de revisiones del usuario.
@@ -53,6 +56,12 @@ function PrincipalPage() {
     setVehiculos(vehiculos.filter((vehiculo) => vehiculo.idCoche !== idCoche))
   }
 
+  function actualizarVehiculo(nuevo: Vehiculo) {
+    setVehiculos(
+      vehiculos.map((vehiculo) => (vehiculo.idCoche === nuevo.idCoche ? nuevo : vehiculo)),
+    )
+  }
+
   // Si no hay sesión iniciada, volvemos al login
   if (!haySesion()) {
     return <Navigate to="/" replace />
@@ -60,7 +69,12 @@ function PrincipalPage() {
 
   // Con los vehículos ya cargados, se muestra la vista de la acción
   if (!cargando && !error) {
-    const contexto: ContextoPrincipal = { vehiculos, recargarVehiculos, quitarVehiculo }
+    const contexto: ContextoPrincipal = {
+      vehiculos,
+      recargarVehiculos,
+      quitarVehiculo,
+      actualizarVehiculo,
+    }
     return (
       <main className="garaje">
         <Outlet context={contexto} />

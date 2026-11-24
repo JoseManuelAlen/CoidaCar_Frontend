@@ -1,4 +1,5 @@
 import { BrowserRouter, Routes, Route } from 'react-router'
+import Footer from './components/Footer'
 import Header from './components/Header'
 import LoginForm from './components/LoginForm'
 import RegisterForm from './components/RegisterForm'
@@ -10,7 +11,7 @@ import VistaEditarVehiculo from './vistas/VistaEditarVehiculo'
 import VistaNuevoMantenimiento from './vistas/VistaNuevoMantenimiento'
 import VistaEditarMantenimiento from './vistas/VistaEditarMantenimiento'
 
-// Componente principal: muestra la cabecera y la página que toca según la URL.
+// Componente principal: muestra la cabecera, la página que toca según la URL y el pie.
 // Solo hay dos páginas. Cada una carga dentro (en su <Outlet />) el componente
 // de la ruta hija que coincide con la dirección.
 function App() {
@@ -40,6 +41,8 @@ function App() {
           />
         </Route>
       </Routes>
+      {/* Pie de página, el mismo en todas las páginas */}
+      <Footer />
     </BrowserRouter>
   )
 }

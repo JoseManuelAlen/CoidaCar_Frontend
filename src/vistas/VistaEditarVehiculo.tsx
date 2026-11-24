@@ -50,7 +50,13 @@ function VistaEditarVehiculo() {
             {/* A la derecha, el formulario relleno con los mismos datos.
                 Al guardar, la página principal vuelve a pedir los vehículos */}
             <div className="garaje-hoja-formulario">
-              <VehiculoForm vehiculo={vehiculo} onGuardado={recargarVehiculos} />
+              {/* "key" con la ITV: si se cambia desde el lápiz de la ficha, el formulario
+                  se vuelve a crear con la fecha nueva (si no, al guardar la devolvería a la antigua) */}
+              <VehiculoForm
+                key={vehiculo.fechaItv ?? 'nunca'}
+                vehiculo={vehiculo}
+                onGuardado={recargarVehiculos}
+              />
             </div>
           </section>
         </>

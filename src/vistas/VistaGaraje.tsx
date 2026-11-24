@@ -247,7 +247,7 @@ function VistaGaraje() {
               <h3 className="garaje-ficha-nombre">
                 {activo.marca} {activo.modelo}
               </h3>
-              <FichaVehiculo vehiculo={activo} />
+              <FichaVehiculo vehiculo={activo} onAviso={setAviso} />
 
               {/* Botones burdeos, como todos los de la web */}
               <div className="garaje-ficha-acciones">

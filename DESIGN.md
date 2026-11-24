@@ -12,6 +12,7 @@ colors:
   hoja: "#ffffff"
   hoja-gris: "#f4f2ee"
   pauta: "#d9d6cf"
+  antracita: "#383e42"
   pauta-fuerte: "#a8a399"
   sello: "#433a8f"
   sello-claro: "#ecebf6"
@@ -283,12 +284,13 @@ Una paleta de libro impreso: un burdeos de tapa, blanco y gris piedra de papel, 
 - **Violeta lavado** (sello-claro): fondo del texto seleccionado.
 
 ### Neutral
+- **Gris antracita** (antracita): fondo del pie de página.
 - **Tinta** (tinta): texto principal, bordes estructurales del libro (contorno, lomo, hoja, diálogo, placa), botón secundario, fondo del aviso flotante.
 - **Tinta suave** (tinta-suave): textos secundarios, etiquetas de campo, cabeceras de tabla, pestañas en reposo.
 - **Fondo** (fondo): crema muy suave (#f8f4ea), solo para el fondo de la página, la mesa sobre la que se apoya el libro. Nunca para hojas ni campos.
 - **Hoja** (hoja): fondo de las hojas (la del garaje, los estados, el libro vacío, la del acceso, la pestaña abierta, los campos y el diálogo), texto sobre la tapa. Se usa también como blanco translúcido sobre la tapa y sobre la tinta (filete de la portada al 30 %, separador del menú al 35 %, hover del menú al 45 %, borde interior del aviso al 25 %, fondo de las letras del sello al 85 %).
 - **Hoja gris** (hoja-gris): pestañas en reposo y hover del botón secundario.
-- **Pauta** (pauta): las líneas de la hoja (filas de la tabla, filas de datos, líneas de carga) y el hover de las pestañas.
+- **Pauta** (pauta): las líneas de la hoja (filas de la tabla, filas de datos, líneas de carga), el hover de las pestañas y el texto del pie de página.
 - **Pauta fuerte** (pauta-fuerte): borde de los campos de formulario y de las pestañas cerradas.
 - **Máscara** (mascara): solo como canal alfa en el `mask-image` que difumina la fila de pestañas en móvil. Nunca es un color visible.
 
@@ -388,6 +390,9 @@ Rectos y firmes, de 48px de alto.
 - **Enlaces:** 15px en 600, tapa-texto en reposo; en hover pasan a blanco con una raya inferior blanca al 45 %; la página actual lleva raya blanca plena de 3px. «Cerrar sesión» se separa con una línea blanca al 35 %. El foco en la cabecera es blanco y hacia dentro, para verse sobre el burdeos.
 - **Móvil:** 60px de alto y márgenes de 16px.
 
+### Pie de página
+En todas las páginas, franja gris antracita a todo el ancho. Contenido con el mismo ancho máximo que la cabecera (1200px), relleno de 20px 24px y texto de 14px en pauta (gris claro). A la izquierda «© año CoidaCar · Tu libro de mantenimientos»; a la derecha «Aviso legal · Privacidad · Contacto» (de momento texto sin enlace). Si la página es corta, baja hasta el borde inferior de la ventana. Por debajo de 768px, todo centrado y en dos líneas, con relleno de 16px.
+
 ### Pestañas de vehículo
 La seña del sistema. Cada vehículo es una pestaña de 56px de alto mínimo con el nombre (16px, 700, cortado con «…») y la matrícula debajo (Label de 13px). Cerradas: hoja-gris con borde pauta-fuerte; hover a pauta. Abierta: blanca, borde de tinta, unida a la hoja (sin borde inferior) y con la franja burdeos de 3px arriba. Al entrar en «Mi garaje» no hay ninguna abierta y debajo no se ve hoja: solo la fila de pestañas sobre su raya de tinta (salvo al volver de editar un vehículo o de añadir, editar o cancelar un mantenimiento, que abre la de ese vehículo). Pulsar la pestaña abierta la cierra y vuelve a no verse hoja. Se navegan con las flechas del teclado; solo la abierta (o la primera, si no hay ninguna abierta) entra en el recorrido con Tab. En «Añadir vehículo» una pestaña fija «Nuevo vehículo / Hoja en blanco» ocupa el mismo lugar.
 
@@ -395,7 +400,7 @@ La seña del sistema. Cada vehículo es una pestaña de 56px de alto mínimo con
 Blanca, borde de tinta de 2px, radio 4px, 24px en 800 con 0.1em y números tabulares. Centrada en la ficha.
 
 ### Datos de la ficha
-Lista de datos del vehículo: Tipo, Combustible, Matriculación, Última ITV, Próxima ITV y Kilómetros. Cada uno en una línea separada por la pauta, con el nombre a la izquierda en Label y el valor a la derecha en 600. Las fechas en el formato de la web («5 mar 2024»). Última ITV sin fecha: «Nunca ha pasado la ITV». Próxima ITV: si el servidor no da fecha (no hay reglas para ese tipo de vehículo) la línea no aparece; si la fecha ya pasó, va en rojo de error y debajo un triángulo de peligro de 18px con «ITV caducada» en 700 a 15px, también en rojo. Las pestañas no llevan aviso de ITV.
+Lista de datos del vehículo: Tipo, Combustible, Matriculación, Última ITV, Próxima ITV y Kilómetros. Cada uno en una línea separada por la pauta, con el nombre a la izquierda en Label y el valor a la derecha en 600. Las fechas en el formato de la web («5 mar 2024»). Última ITV sin fecha: «Nunca ha pasado la ITV». Próxima ITV: si el servidor no da fecha (no hay reglas para ese tipo de vehículo) la línea no aparece; si la fecha ya pasó, va en rojo de error y debajo un triángulo de peligro de 18px con «ITV caducada» en 700 a 15px, también en rojo. Las pestañas no llevan aviso de ITV. Junto a «Última ITV», centrado en el hueco entre el nombre y la fecha, un botón cuadrado de 32px con un lápiz de 16px: blanco con borde de 2px e icono burdeos; en hover se llena de burdeos con el icono blanco. Sale en todas las páginas con ficha. Abre el diálogo «Fecha de la última ITV» con el campo de fecha (a todo el ancho; no futura ni anterior a la matriculación) y el check «Nunca ha pasado la ITV», y los botones «Cancelar» y «Guardar». Los errores salen dentro del diálogo; al guardar se cierra, la ficha se actualiza y en «Mi garaje» sale el aviso flotante.
 
 ### Tabla de mantenimientos
 La hoja del vehículo, a la derecha de la ficha. Encima, el título «Revisiones y mantenimientos» (22px, 800) a la izquierda y el botón «Añadir mantenimiento» a la derecha. Solo muestra la fecha y lo que se hizo: columnas Fecha y Trabajo. Los km, el lugar, el precio y el próximo mantenimiento no se ven en la tabla; se consultan y cambian al editar. Cabecera en Label sobre una regla de tinta de 2px; filas de 52px como mínimo separadas por la pauta, texto a 15px con números tabulares y centrado en vertical. En Trabajo, el título en 700; la descripción solo sale en la ventana emergente. Si hay menos de cinco mantenimientos, se completan filas vacías hasta cinco para que siga pareciendo una hoja pautada. Eliminar pide confirmación con el diálogo del libro y después muestra el aviso flotante. No lleva número de hoja al pie.
@@ -407,7 +412,7 @@ El movimiento propio del mundo. Sobre la tabla de mantenimientos vacía y pautad
 Elemento `<dialog>` nativo de hasta 460px: hoja blanca con borde de tinta, título de 24px subrayado por una regla de tinta de 2px, botones abajo a la derecha («Cancelar» primero y con el foco, luego el botón burdeos que confirma). Fondo burdeos noche al 45 %. Entra en 0.2s subiendo 8px. En móvil los botones se reparten el ancho.
 
 ### Aviso flotante
-Abajo en el centro, a 24px del borde: fondo de tinta, texto blanco en 600, radio 4px, borde interior blanco al 25 %. Entra en 0.25s subiendo 12px y se va solo a los 5 segundos. Confirma lo que se acaba de hacer en «Mi garaje»: eliminar un vehículo o un mantenimiento, editar un vehículo y añadir o editar un mantenimiento (estos tres vuelven enseguida al garaje con la pestaña del vehículo abierta, sin mensaje verde en el formulario).
+Abajo en el centro, a 24px del borde: fondo de tinta, texto blanco en 600, radio 4px, borde interior blanco al 25 %. Entra en 0.25s subiendo 12px y se va solo a los 5 segundos. Confirma lo que se acaba de hacer en «Mi garaje»: eliminar un vehículo o un mantenimiento, cambiar la última ITV desde la ficha, editar un vehículo y añadir o editar un mantenimiento (estos tres vuelven enseguida al garaje con la pestaña del vehículo abierta, sin mensaje verde en el formulario).
 
 ### Carga
 La hoja traza su pauta: cuatro líneas de 44px de alto que se dibujan de izquierda a derecha una tras otra (2.4s, en bucle, 0.2s de desfase), bajo el texto «Abriendo tu libro...».

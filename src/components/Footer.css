@@ -1,0 +1,50 @@
+/* Pie de página: franja gris antracita a todo el ancho */
+.pie {
+  /* Empuja el pie abajo del todo cuando la página es corta
+     (#root es una columna flex que ocupa al menos todo el alto de la ventana) */
+  margin-top: auto;
+  background-color: var(--color-antracita);
+}
+
+/* Mismo ancho máximo que la cabecera y las páginas */
+.pie-contenido {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  font-size: 14px;
+  /* Gris claro de la pauta: se lee bien sobre el antracita */
+  color: var(--color-pauta);
+}
+
+/* Textos legales en una línea, separados por un punto medio */
+.pie-legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 0;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.pie-legal li + li::before {
+  content: '·';
+  margin: 0 10px;
+}
+
+/* En móvil: márgenes más cortos y todo centrado, una cosa debajo de otra */
+@media (max-width: 768px) {
+  .pie-contenido {
+    padding: 16px;
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .pie-legal {
+    justify-content: center;
+  }
+}

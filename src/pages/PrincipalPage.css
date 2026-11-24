@@ -287,6 +287,49 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* Nombre del dato con un botón (ej. «Última ITV» con el lápiz).
+   Ocupa todo el hueco hasta la fecha, y el botón queda centrado en ese hueco */
+.garaje-datos-con-boton {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.garaje-datos-con-boton .garaje-datos-editar {
+  margin: 0 auto;
+}
+
+/* Botón pequeño con un lápiz: blanco con borde e icono burdeos; en hover se llena de burdeos */
+.garaje-datos-editar {
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 2px solid var(--color-tapa);
+  border-radius: 4px;
+  background-color: var(--color-hoja);
+  color: var(--color-tapa);
+  cursor: pointer;
+  transition: background-color 0.15s ease-out, color 0.15s ease-out;
+}
+
+.garaje-datos-editar:hover {
+  background-color: var(--color-tapa);
+  color: var(--color-hoja);
+}
+
+/* Ventana de la ITV: la etiqueta encima del campo y el campo a todo el ancho */
+.dialogo-texto .formulario-etiqueta {
+  display: block;
+}
+
+.garaje-dialogo-fecha {
+  width: 100%;
+}
+
 /* Próxima ITV ya pasada: la fecha en rojo y, debajo, el aviso «ITV caducada» */
 .garaje-datos-caducada {
   color: var(--color-error);

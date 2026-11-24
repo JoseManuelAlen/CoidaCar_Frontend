@@ -115,7 +115,8 @@ export async function obtenerVehiculos(): Promise<Vehiculo[]> {
 // Guarda los cambios de un vehículo del usuario a partir de su identificador.
 // Se envían todos los datos del formulario, igual que al añadirlo.
 // Si el servidor responde con un error, lanza una excepción.
-export async function modificarVehiculo(id: string, vehiculo: NuevoVehiculo): Promise<void> {
+// Devuelve el vehículo ya guardado (con la próxima ITV recalculada por el servidor).
+export async function modificarVehiculo(id: string, vehiculo: NuevoVehiculo): Promise<Vehiculo> {
   const respuesta = await fetch(`${URL_COCHES}/${id}`, {
     method: 'PUT',
     headers: {
@@ -128,6 +129,7 @@ export async function modificarVehiculo(id: string, vehiculo: NuevoVehiculo): Pr
   if (!respuesta.ok) {
     throw new Error(`Error del servidor: ${respuesta.status}`)
   }
+  return respuesta.json()
 }
 
 // ---------- Mantenimientos de un vehículo ----------
