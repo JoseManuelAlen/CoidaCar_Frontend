@@ -193,18 +193,20 @@ function MantenimientoForm({ idCoche, mantenimiento, onGuardado }: Props) {
         onChange={(evento) => setDescripcion(evento.target.value)}
       />
 
-      {/* Cada cuánto toca repetirlo: con esto el servidor calcula el próximo */}
+      {/* Dentro de cuánto toca repetirlo: con esto el servidor calcula el próximo.
+          Más adelante se usará para avisar por correo según los km */}
       <fieldset className="formulario-grupo">
         <legend className="formulario-grupo-titulo">
-          Repetir
+          Próximo mantenimiento
         </legend>
         <p className="formulario-ayuda">
-          Si lo rellenas, en la hoja verás cuándo toca el siguiente.
+          ¿Dentro de cuánto hay que volver a hacerlo? Si lo rellenas, en la hoja
+          verás cuándo toca el siguiente.
         </p>
         <div className="formulario-fila">
           <div className="formulario-campo">
             <label className="formulario-etiqueta" htmlFor="intervalo-km">
-              Cada (km)
+              Dentro de (km)
             </label>
             <input
               className="formulario-input"
@@ -220,7 +222,7 @@ function MantenimientoForm({ idCoche, mantenimiento, onGuardado }: Props) {
 
           <div className="formulario-campo">
             <label className="formulario-etiqueta" htmlFor="intervalo-meses">
-              Cada (meses)
+              Dentro de (meses)
             </label>
             <input
               className="formulario-input"

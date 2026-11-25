@@ -446,20 +446,13 @@
 }
 
 
-/* Filas de mantenimiento: se pulsan para elegirlas */
+/* Filas de mantenimiento: al pasar el ratón se marcan en gris */
 .garaje-tabla-fila {
-  cursor: pointer;
   transition: background-color 0.15s ease-out;
 }
 
 .garaje-tabla-fila:hover {
   background-color: var(--color-hoja-gris);
-}
-
-/* Con el teclado, el contorno violeta se dibuja por dentro de la fila */
-.garaje-tabla-fila:focus-visible {
-  outline: 2px solid var(--color-sello);
-  outline-offset: -2px;
 }
 
 /* La celda del trabajo es la referencia para colocar la ventana emergente */
@@ -493,25 +486,74 @@
   pointer-events: none;
 }
 
-/* Aparece al pasar el ratón por la fila (o al llegar a ella con el teclado) */
-.garaje-tabla-fila:hover .garaje-tabla-detalle,
-.garaje-tabla-fila:focus-visible .garaje-tabla-detalle {
+/* Aparece al pasar el ratón por la fila */
+.garaje-tabla-fila:hover .garaje-tabla-detalle {
   visibility: visible;
   opacity: 1;
   transform: translateY(0);
 }
 
-/* Fila elegida: fondo gris y franja burdeos de 3 px a la izquierda */
-.garaje-tabla-fila-elegida,
-.garaje-tabla-fila-elegida:hover {
+/* Ventana para elegir qué mantenimiento editar o eliminar:
+   una lista con una línea por mantenimiento, como las filas de la hoja.
+   Si hay muchos, la lista se desplaza dentro de la ventana. */
+.garaje-elegir {
+  border: none;
+  padding: 0;
+  margin: 0;
+  max-height: 320px;
+  overflow-y: auto;
+  border-top: 1px solid var(--color-pauta);
+}
+
+/* Cada mantenimiento: el círculo, la fecha y el título. Se puede pulsar toda la línea */
+.garaje-elegir-opcion {
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--color-pauta);
+  color: var(--color-tinta);
+  cursor: pointer;
+  transition: background-color 0.15s ease-out;
+}
+
+.garaje-elegir-opcion:hover {
   background-color: var(--color-hoja-gris);
 }
 
-.garaje-tabla-fila-elegida td:first-child {
+/* El marcado: fondo gris y franja burdeos a la izquierda */
+.garaje-elegir-opcion:has(input:checked) {
+  background-color: var(--color-hoja-gris);
   box-shadow: inset 3px 0 0 var(--color-tapa);
 }
 
-/* Debajo de la tabla: «Editar» y «Eliminar» para el mantenimiento elegido */
+.garaje-elegir-opcion input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  flex-shrink: 0;
+  accent-color: var(--color-tapa);
+  cursor: pointer;
+}
+
+.garaje-elegir-fecha {
+  flex-shrink: 0;
+  font-size: 15px;
+  color: var(--color-tinta-suave);
+}
+
+.garaje-elegir-titulo {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+/* Aviso de que eliminar no se puede deshacer */
+.garaje-elegir-aviso {
+  margin-top: 16px;
+}
+
+/* Debajo de la tabla: «Editar» y «Eliminar» */
 .garaje-revisiones-acciones {
   display: flex;
   /* Centrados en la hoja de mantenimientos */
@@ -519,11 +561,6 @@
   flex-wrap: wrap;
   gap: 12px;
   margin-top: 20px;
-}
-
-/* Desactivados mientras no haya ninguno elegido: cursor de «no permitido» */
-.garaje-revisiones-acciones .boton:disabled {
-  cursor: not-allowed;
 }
 
 /* Botón cuadrado con solo un icono en el centro.

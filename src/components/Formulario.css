@@ -72,7 +72,7 @@ select.formulario-input {
   color: var(--color-tinta-suave);
 }
 
-/* Grupo de campos con título propio (ej. «Repetir»), separado por la pauta */
+/* Grupo de campos con título propio (ej. «Próximo mantenimiento»), separado por la pauta */
 .formulario-grupo {
   margin: 4px 0 0;
   padding: 20px 0 0;
