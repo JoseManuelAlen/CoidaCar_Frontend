@@ -59,6 +59,21 @@ body {
   accent-color: var(--color-tapa);
 }
 
+/* Imagen de fondo de todas las páginas.
+   Va en una capa fija detrás de todo, que ocupa la ventana entera:
+   la imagen no se mueve al hacer scroll y se recorta para cubrir cualquier pantalla.
+   (No se usa "background-attachment: fixed" porque en el iPhone no funciona.)
+   Mientras carga, se ve el color crema del body. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image: url('./assets/Fondo_CoidaCar.jpeg');
+  background-size: cover;
+  background-position: center;
+}
+
 /* La app ocupa al menos todo el alto de la ventana.
    Cabecera arriba y la página debajo, ocupando el espacio que sobra
    (así las páginas pueden centrar su contenido en vertical). */
