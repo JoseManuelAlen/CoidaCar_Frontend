@@ -5,10 +5,12 @@
 /* Colores y fuentes que usamos en toda la app */
 :root {
   /* Tapa del libro: cabecera, portada y botón principal */
-  --color-tapa: #6e1f2b;
-  --color-tapa-oscura: #561722;
+  /* PRUEBA: azul turquesa en lugar del burdeos.
+     Para volver al burdeos: #6e1f2b, #561722 y #f1dfe2 */
+  --color-tapa: #0e7c86;
+  --color-tapa-oscura: #0a5f67;
   /* Texto claro sobre la tapa (menos blanco que el título) */
-  --color-tapa-texto: #f1dfe2;
+  --color-tapa-texto: #eaf7f8;
 
   /* Tinta: textos */
   --color-tinta: #1b1b1f;
