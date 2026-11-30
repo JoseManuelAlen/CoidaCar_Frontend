@@ -1,6 +1,6 @@
 /* Estilos globales de la aplicación.
    Mundo visual: el libro de revisiones del vehículo.
-   Tapa burdeos, hoja blanca con pauta gris sobre un fondo crema, tinta casi negra y tinta violeta de sello. */
+   Tapa burdeos, hoja blanca con pauta gris sobre un fondo blanco, tinta casi negra y tinta violeta de sello. */
 
 /* Colores y fuentes que usamos en toda la app */
 :root {
@@ -17,8 +17,8 @@
   /* Antracita: fondo del pie de página */
   --color-antracita: #383e42;
 
-  /* Fondo de la página: crema muy suave, la mesa donde se apoya el libro */
-  --color-fondo: #f8f4ea;
+  /* Fondo de la página: blanco, la mesa donde se apoya el libro */
+  --color-fondo: #ffffff;
 
   /* Hoja: fondos de las hojas, campos y diálogos */
   --color-hoja: #ffffff;
@@ -57,21 +57,6 @@ body {
   /* Color del cursor de escritura y de los controles nativos (fechas, listas) */
   caret-color: var(--color-tapa);
   accent-color: var(--color-tapa);
-}
-
-/* Imagen de fondo de todas las páginas.
-   Va en una capa fija detrás de todo, que ocupa la ventana entera:
-   la imagen no se mueve al hacer scroll y se recorta para cubrir cualquier pantalla.
-   (No se usa "background-attachment: fixed" porque en el iPhone no funciona.)
-   Mientras carga, se ve el color crema del body. */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  background-image: url('./assets/Fondo_CoidaCar.jpeg');
-  background-size: cover;
-  background-position: center;
 }
 
 /* La app ocupa al menos todo el alto de la ventana.

@@ -8,7 +8,7 @@ colors:
   tapa-noche: "#360e15"
   tinta: "#1b1b1f"
   tinta-suave: "#4a4a52"
-  fondo: "#f8f4ea"
+  fondo: "#ffffff"
   hoja: "#ffffff"
   hoja-gris: "#f4f2ee"
   pauta: "#d9d6cf"
@@ -262,7 +262,7 @@ El sistema es plano y de papel: la profundidad se dibuja con reglas de tinta de 
 Compromisos de marca que limitan el sistema: el único elemento fijo es el nombre CoidaCar; toda la interfaz está en español; el resultado no debe parecer infantil. La rejilla de tarjetas de SaaS y la foto de coche como decorado quedan rechazadas: el mundo anterior («El garaje bien cuidado», crema y verde con foto) está retirado.
 
 **Key Characteristics:**
-- Tapa burdeos para la cabecera, la portada y la acción principal; hoja blanca para el contenido, sobre un fondo de página crema muy suave.
+- Tapa burdeos para la cabecera, la portada y la acción principal; hoja blanca para el contenido, sobre un fondo de página blanco.
 - Reglas de tinta de 1 px en lugar de sombras; pauta gris piedra para separar filas.
 - Tinta violeta de sello solo para estados: «Vacío», «Próximamente», el foco del teclado y la selección de texto.
 - Una sola familia (Libre Franklin 400 a 800), títulos en 800 con tracking negativo y etiquetas en mayúsculas espaciadas.
@@ -287,7 +287,7 @@ Una paleta de libro impreso: un burdeos de tapa, blanco y gris piedra de papel, 
 - **Gris antracita** (antracita): fondo del pie de página.
 - **Tinta** (tinta): texto principal, bordes estructurales del libro (contorno, lomo, hoja, diálogo, placa), botón secundario, fondo del aviso flotante.
 - **Tinta suave** (tinta-suave): textos secundarios, etiquetas de campo, cabeceras de tabla, pestañas en reposo.
-- **Fondo** (fondo): crema muy suave (#f8f4ea), solo para el fondo de la página, la mesa sobre la que se apoya el libro. Nunca para hojas ni campos.
+- **Fondo** (fondo): blanco (#ffffff), solo para el fondo de la página, la mesa sobre la que se apoya el libro. Las hojas también son blancas, así que se separan del fondo por su borde de tinta.
 - **Hoja** (hoja): fondo de las hojas (la del garaje, los estados, el libro vacío, la del acceso, la pestaña abierta, los campos y el diálogo), texto sobre la tapa. Se usa también como blanco translúcido sobre la tapa y sobre la tinta (filete de la portada al 30 %, separador del menú al 35 %, hover del menú al 45 %, borde interior del aviso al 25 %, fondo de las letras del sello al 85 %).
 - **Hoja gris** (hoja-gris): pestañas en reposo y hover del botón secundario.
 - **Pauta** (pauta): las líneas de la hoja (filas de la tabla, filas de datos, líneas de carga), el hover de las pestañas y el texto del pie de página.
@@ -328,7 +328,7 @@ Una paleta de libro impreso: un burdeos de tapa, blanco y gris piedra de papel, 
 
 ## Layout
 
-El contenido vive en un contenedor de 1200px centrado, con 24px de margen lateral (16px en móvil). La cabecera mide 72px de alto (60px en móvil). «Mi garaje» y las páginas de añadir o editar un vehículo o un mantenimiento comparten la misma estructura: cabecera de página con el título a la izquierda y la acción a la derecha, debajo la fila de pestañas y la hoja. En las páginas de editar y de mantenimientos hay una sola pestaña fija (la del vehículo), con su ficha a la izquierda y el formulario a la derecha. La hoja se divide en ficha (340px) y contenido; por debajo de 960px se apila. Las páginas de acceso son un libro abierto centrado de 1040px como máximo, con portada y hoja en proporción 5:7 (1:1.6 por debajo de 960px); por debajo de 680px la portada se convierte en una franja encima de la hoja, sin contorno, y la hoja toma el fondo crema de la página (como la página principal).
+El contenido vive en un contenedor de 1200px centrado, con 24px de margen lateral (16px en móvil). La cabecera mide 72px de alto (60px en móvil). «Mi garaje» y las páginas de añadir o editar un vehículo o un mantenimiento comparten la misma estructura: cabecera de página con el título a la izquierda y la acción a la derecha, debajo la fila de pestañas y la hoja. En las páginas de editar y de mantenimientos hay una sola pestaña fija (la del vehículo), con su ficha a la izquierda y el formulario a la derecha. La hoja se divide en ficha (340px) y contenido; por debajo de 960px se apila. Las páginas de acceso son un libro abierto centrado de 1040px como máximo, con portada y hoja en proporción 5:7 (1:1.6 por debajo de 960px); por debajo de 680px la portada pasa a estar encima de la hoja, pero el libro mantiene su contorno, las esquinas, el filete de la portada y la hoja blanca; el lomo pasa a ser una línea horizontal entre portada y hoja.
 
 Ritmo de espaciado observado: 4, 8, 14, 16, 24, 32 y 44px dentro de los componentes; 56px de relleno vertical en la página del libro y 48/72px arriba y abajo en el garaje. Puntos de corte: 960px (la hoja se apila), 768px (cabecera y garaje compactos), 680px (el libro de acceso se apila), 480px (filas de formulario en columna y botones del diálogo a todo el ancho).
 
@@ -361,15 +361,16 @@ Rectos y firmes, de 48px de alto.
 - **Secondary:** hoja con borde de tinta de 1px; hover a hoja-gris. Solo para «Cancelar» del diálogo, para que no se confunda con la acción que confirma.
 - **Hover / Focus:** cambio de color en 0.15s ease-out; foco con contorno violeta de 2px separado 2px. Desactivado: opacidad 0.6 y cursor de espera.
 - **Botones de la ficha:** «Editar datos» y «Eliminar vehículo», uno encima de otro a todo el ancho de la ficha, separados 10px.
-- **Elegir un mantenimiento:** las filas de la tabla no llevan botones. Se pulsa una fila (o Intro / Espacio con el teclado) para elegirla: fondo hoja-gris y franja burdeos de 3px a la izquierda; pulsarla otra vez la deja sin elegir. Debajo de la tabla, centrados y separados 12px, dos botones cuadrados de 48px con los colores invertidos (fondo blanco, borde de 2px e icono de 22px en burdeos; en hover se llenan de burdeos con el icono blanco): lápiz para «Editar» y papelera para «Eliminar» (con `aria-label` y `title`). Actúan sobre la elegida y están desactivados (opacidad 0.6, cursor de no permitido) mientras no haya ninguna. Si la hoja está vacía no se muestran.
-- **Ventana emergente de descripción:** al pasar el ratón por una fila (o llegar a ella con el teclado), si el mantenimiento tiene descripción aparece justo debajo del trabajo una nota blanca con borde de tinta de 1px, radio 4px, relleno 10px 14px, texto de 15px y hasta 320px de ancho. Entra en 0.15s bajando 4px. En la fila no se ve la descripción: solo la fecha y el título.
+- **Elegir un mantenimiento:** las filas de la tabla no llevan botones ni se pueden elegir; al pasar el ratón se marcan en hoja-gris. Debajo de la tabla, centrados y separados 12px, dos botones cuadrados de 48px con los colores invertidos (fondo blanco, borde de 2px e icono de 22px en burdeos; en hover se llenan de burdeos con el icono blanco): lápiz para «Editar» y papelera para «Eliminar» (con `aria-label` y `title`). Siempre están activos; si la hoja está vacía no se muestran. Cada uno abre el diálogo del libro con la pregunta «¿Qué mantenimiento quieres editar?» o «¿Qué mantenimiento quieres eliminar?» y la lista de mantenimientos para marcar uno (ver «Diálogo para elegir un mantenimiento»).
+- **Diálogo para elegir un mantenimiento:** una línea por mantenimiento, separadas por la pauta (también encima de la primera), de 48px de alto como mínimo y relleno de 8px 10px: un círculo (radio) de 20px en burdeos, la fecha a 15px en tinta suave y el título en 700. Se puede pulsar toda la línea; en hover, fondo hoja-gris; la marcada lleva fondo hoja-gris y franja burdeos de 3px a la izquierda. Si hay muchos, la lista se desplaza dentro del diálogo (320px de alto como máximo). Al abrir no hay ninguno marcado; si se confirma sin marcar, sale el error «Elige un mantenimiento de la lista.». «Editar» lleva a la página de ese mantenimiento. Al eliminar, debajo de la lista va «Desaparecerá de la hoja. Esta acción no se puede deshacer.» y el botón «Eliminar» lo borra en el mismo diálogo y después muestra el aviso flotante.
+- **Ventana emergente de descripción:** al pasar el ratón por una fila, si el mantenimiento tiene descripción aparece justo debajo del trabajo una nota blanca con borde de tinta de 1px, radio 4px, relleno 10px 14px, texto de 15px y hasta 320px de ancho. Entra en 0.15s bajando 4px. En la fila no se ve la descripción: solo la fecha y el título.
 - **«Añadir mantenimiento»:** junto al título de la tabla; a todo el ancho por debajo de 480px.
 
 ### Chips
 - **«Próximamente»:** borde violeta de sello de 1px, radio de 2px, 11px en 800 y mayúsculas espaciadas. Acompaña a una acción que aún no existe: la acción se queda en tinta suave, sin subrayado, con `aria-disabled` y sigue siendo enfocable; al pulsarla aparece un aviso flotante.
 
 ### Cards / Containers
-- **La hoja:** borde de tinta de 1px, radio 4px, sin sombra, fondo blanco (hoja) sobre el crema de la página; ficha de 340px separada por un lomo de tinta y relleno de 32px (22px 18px en móvil).
+- **La hoja:** borde de tinta de 1px, radio 4px, sin sombra, fondo blanco (hoja) sobre el blanco de la página; ficha de 340px separada por un lomo de tinta y relleno de 32px (22px 18px en móvil).
 - **Estados (cargando, error, vacío):** misma hoja con borde de tinta (rojo de error para el estado de error). El libro vacío se centra con 64px 32px de relleno.
 - **Libro de acceso:** portada burdeos y hoja blanca unidas por un lomo de tinta, todo dentro de un contorno de tinta de 1px.
 
@@ -403,7 +404,7 @@ Blanca, borde de tinta de 2px, radio 4px, 24px en 800 con 0.1em y números tabul
 Lista de datos del vehículo: Tipo, Combustible, Matriculación, Última ITV, Próxima ITV y Kilómetros. Cada uno en una línea separada por la pauta, con el nombre a la izquierda en Label y el valor a la derecha en 600. Las fechas en el formato de la web («5 mar 2024»). Última ITV sin fecha: «Nunca ha pasado la ITV». Próxima ITV: si el servidor no da fecha (no hay reglas para ese tipo de vehículo) la línea no aparece; si la fecha ya pasó, va en rojo de error y debajo un triángulo de peligro de 18px con «ITV caducada» en 700 a 15px, también en rojo. Las pestañas no llevan aviso de ITV. A la derecha de la fecha de la última ITV (separado 10px), un botón cuadrado de 26px con un lápiz de 14px: blanco con borde de 2px e icono burdeos; en hover se llena de burdeos con el icono blanco. Sale en todas las páginas con ficha. Abre el diálogo «Fecha de la última ITV» con el campo de fecha (a todo el ancho; no futura ni anterior a la matriculación) y el check «Nunca ha pasado la ITV», y los botones «Cancelar» y «Guardar». Los errores salen dentro del diálogo; al guardar se cierra, la ficha se actualiza y en «Mi garaje» sale el aviso flotante.
 
 ### Tabla de mantenimientos
-La hoja del vehículo, a la derecha de la ficha. Encima, el título «Revisiones y mantenimientos» (22px, 800) a la izquierda y el botón «Añadir mantenimiento» a la derecha. Solo muestra la fecha y lo que se hizo: columnas Fecha y Trabajo. Los km, el lugar, el precio y el próximo mantenimiento no se ven en la tabla; se consultan y cambian al editar. Cabecera en Label sobre una regla de tinta de 2px; filas de 52px como mínimo separadas por la pauta, texto a 15px con números tabulares y centrado en vertical. En Trabajo, el título en 700; la descripción solo sale en la ventana emergente. Si hay menos de cinco mantenimientos, se completan filas vacías hasta cinco para que siga pareciendo una hoja pautada. Eliminar pide confirmación con el diálogo del libro y después muestra el aviso flotante. No lleva número de hoja al pie.
+La hoja del vehículo, a la derecha de la ficha. Encima, el título «Revisiones y mantenimientos» (22px, 800) a la izquierda y el botón «Añadir mantenimiento» a la derecha. Solo muestra la fecha y lo que se hizo: columnas Fecha y Trabajo. Los km, el lugar, el precio y el próximo mantenimiento no se ven en la tabla; se consultan y cambian al editar. Cabecera en Label sobre una regla de tinta de 2px; filas de 52px como mínimo separadas por la pauta, texto a 15px con números tabulares y centrado en vertical. En Trabajo, el título en 700; la descripción solo sale en la ventana emergente. Si hay menos de cinco mantenimientos, se completan filas vacías hasta cinco para que siga pareciendo una hoja pautada. Editar y eliminar se hacen desde el diálogo para elegir un mantenimiento; al eliminar, después se muestra el aviso flotante. No lleva número de hoja al pie.
 
 ### Sello
 El movimiento propio del mundo. Sobre la tabla de mantenimientos vacía y pautada, un sello violeta de doble marco, girado -8°, con el estado en mayúsculas muy espaciadas: «Vacío». Entra en 0.4s con `cubic-bezier(0.16, 1, 0.3, 1)`, desde un 135 % de tamaño hasta asentarse, y se vuelve a estampar al cambiar de pestaña. No recibe eventos de puntero.
