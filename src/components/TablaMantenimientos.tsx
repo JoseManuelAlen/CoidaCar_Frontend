@@ -46,54 +46,41 @@ function TablaMantenimientos({ idCoche, onAviso }: Props) {
     setIntento(intento + 1)
   }
 
-  // Ventana para elegir el mantenimiento: qué botón la abrió ('editar' o 'eliminar'),
-  // o null si está cerrada
-  const [accion, setAccion] = useState<'editar' | 'eliminar' | null>(null)
-  // Id del mantenimiento marcado en la ventana ('' si todavía no se ha marcado ninguno)
-  const [idElegido, setIdElegido] = useState('')
+  // Mantenimiento que el usuario quiere eliminar (null si el diálogo está cerrado)
+  const [aEliminar, setAEliminar] = useState<Mantenimiento | null>(null)
   const [eliminando, setEliminando] = useState(false)
-  const [errorDialogo, setErrorDialogo] = useState('')
+  const [errorEliminar, setErrorEliminar] = useState('')
 
   // Título de la tabla, al que vuelve el foco tras eliminar
   // (la fila borrada desaparece y quien usa el teclado no debe saltar al principio)
   const tituloTabla = useRef<HTMLHeadingElement>(null)
 
-  // Abre la ventana sin ningún mantenimiento marcado
-  function abrirDialogo(nuevaAccion: 'editar' | 'eliminar') {
-    setIdElegido('')
-    setErrorDialogo('')
-    setAccion(nuevaAccion)
+  // Botón papelera de una fila: abre el diálogo para confirmar
+  function pedirEliminar(mantenimiento: Mantenimiento) {
+    setErrorEliminar('')
+    setAEliminar(mantenimiento)
   }
 
-  // Botón «Editar» o «Eliminar» de la ventana
-  async function confirmarDialogo() {
-    const elegido = mantenimientos.find((otro) => otro.idMantenimiento === idElegido)
-    if (!elegido) {
-      setErrorDialogo('Elige un mantenimiento de la lista.')
+  // Botón «Eliminar» del diálogo: lo borra en el servidor y lo quita de la tabla
+  async function confirmarEliminar() {
+    if (!aEliminar) {
       return
     }
 
-    // Editar: va a la página del formulario de ese mantenimiento
-    if (accion === 'editar') {
-      navigate(`/garaje/${idCoche}/editar-mantenimiento/${elegido.idMantenimiento}`)
-      return
-    }
-
-    // Eliminar: lo borra en el servidor y lo quita de la tabla
     setEliminando(true)
-    setErrorDialogo('')
+    setErrorEliminar('')
 
     try {
-      await eliminarMantenimiento(idCoche, elegido.idMantenimiento)
+      await eliminarMantenimiento(idCoche, aEliminar.idMantenimiento)
       setMantenimientos(
-        mantenimientos.filter((otro) => otro.idMantenimiento !== elegido.idMantenimiento),
+        mantenimientos.filter((otro) => otro.idMantenimiento !== aEliminar.idMantenimiento),
       )
-      onAviso(`«${elegido.titulo}» se ha eliminado de la hoja.`)
-      setAccion(null)
+      onAviso(`«${aEliminar.titulo}» se ha eliminado de la hoja.`)
+      setAEliminar(null)
       setTimeout(() => tituloTabla.current?.focus(), 0)
     } catch (excepcion) {
       console.error(excepcion)
-      setErrorDialogo('No se ha podido eliminar. Comprueba tu conexión e inténtalo de nuevo.')
+      setErrorEliminar('No se ha podido eliminar. Comprueba tu conexión e inténtalo de nuevo.')
     } finally {
       setEliminando(false)
     }
@@ -145,6 +132,10 @@ function TablaMantenimientos({ idCoche, onAviso }: Props) {
             {/* Solo la fecha y lo que se hizo; el resto de datos se ve al editar */}
             <th scope="col">Fecha</th>
             <th scope="col">Trabajo</th>
+            {/* Columna de los botones: sin texto visible, solo para el lector de pantalla */}
+            <th scope="col">
+              <span className="garaje-oculto">Acciones</span>
+            </th>
           </tr>
         </thead>
         <tbody>
@@ -152,7 +143,7 @@ function TablaMantenimientos({ idCoche, onAviso }: Props) {
             return (
               <tr key={mantenimiento.idMantenimiento} className="garaje-tabla-fila">
                 <td className="garaje-tabla-fecha">{formatearFecha(mantenimiento.fecha)}</td>
-                <td>
+                <td className="garaje-tabla-celda-trabajo">
                   <span className="garaje-tabla-trabajo">{mantenimiento.titulo}</span>
                   {/* La descripción no se ve en la fila: solo en la ventana emergente.
                       Este texto oculto es para que el lector de pantalla la lea igualmente. */}
@@ -167,6 +158,66 @@ function TablaMantenimientos({ idCoche, onAviso }: Props) {
                     </span>
                   )}
                 </td>
+                {/* Botones de esta fila: actúan solo sobre este mantenimiento.
+                    "aria-label" dice al lector de pantalla cuál es (ej. «Editar Cambio de aceite»)
+                    y "title" muestra el nombre del botón al pasar el ratón */}
+                <td className="garaje-tabla-acciones">
+                  <div className="garaje-tabla-botones">
+                    <button
+                      className="boton boton-principal garaje-boton-icono"
+                      type="button"
+                      aria-label={`Editar ${mantenimiento.titulo}`}
+                      title="Editar"
+                      onClick={() =>
+                        navigate(
+                          `/garaje/${idCoche}/editar-mantenimiento/${mantenimiento.idMantenimiento}`,
+                        )
+                      }
+                    >
+                      {/* Icono de lápiz */}
+                      <svg
+                        width="18"
+                        height="18"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M17 3a2.85 2.85 0 0 1 4 4L7.5 20.5 2 22l1.5-5.5Z" />
+                        <path d="m15 5 4 4" />
+                      </svg>
+                    </button>
+                    <button
+                      className="boton boton-principal garaje-boton-icono"
+                      type="button"
+                      aria-label={`Eliminar ${mantenimiento.titulo}`}
+                      title="Eliminar"
+                      onClick={() => pedirEliminar(mantenimiento)}
+                    >
+                      {/* Icono de papelera */}
+                      <svg
+                        width="18"
+                        height="18"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M3 6h18" />
+                        <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                        <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+                        <path d="M10 11v6" />
+                        <path d="M14 11v6" />
+                      </svg>
+                    </button>
+                  </div>
+                </td>
               </tr>
             )
           })}
@@ -176,68 +227,11 @@ function TablaMantenimientos({ idCoche, onAviso }: Props) {
             <tr key={`vacia-${numero}`} aria-hidden="true">
               <td />
               <td />
+              <td />
             </tr>
           ))}
         </tbody>
       </table>
-
-      {/* Debajo de la tabla: editar o eliminar un mantenimiento.
-          Cada botón abre una ventana para elegir cuál. */}
-      {mantenimientos.length > 0 && (
-        <div className="garaje-revisiones-acciones">
-          {/* Botones de icono: "aria-label" da el nombre al lector de pantalla
-              y "title" lo muestra al pasar el ratón */}
-          <button
-            className="boton boton-principal garaje-boton-icono"
-            type="button"
-            aria-label="Editar"
-            title="Editar"
-            onClick={() => abrirDialogo('editar')}
-          >
-            {/* Icono de lápiz */}
-            <svg
-              width="22"
-              height="22"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M17 3a2.85 2.85 0 0 1 4 4L7.5 20.5 2 22l1.5-5.5Z" />
-              <path d="m15 5 4 4" />
-            </svg>
-          </button>
-          <button
-            className="boton boton-principal garaje-boton-icono"
-            type="button"
-            aria-label="Eliminar"
-            title="Eliminar"
-            onClick={() => abrirDialogo('eliminar')}
-          >
-            {/* Icono de papelera */}
-            <svg
-              width="22"
-              height="22"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M3 6h18" />
-              <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
-              <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
-              <path d="M10 11v6" />
-              <path d="M14 11v6" />
-            </svg>
-          </button>
-        </div>
-      )}
 
       {/* Hoja sin mantenimientos: el sello «Vacío» y una pista para empezar */}
       {listaVacia && (
@@ -251,48 +245,22 @@ function TablaMantenimientos({ idCoche, onAviso }: Props) {
         </>
       )}
 
-      {/* Ventana para elegir el mantenimiento que se quiere editar o eliminar */}
+      {/* Diálogo para confirmar que se quiere eliminar el mantenimiento de esa fila */}
       <DialogoConfirmar
-        abierto={accion !== null}
-        titulo={
-          accion === 'eliminar'
-            ? '¿Qué mantenimiento quieres eliminar?'
-            : '¿Qué mantenimiento quieres editar?'
-        }
-        textoConfirmar={accion === 'eliminar' ? 'Eliminar' : 'Editar'}
+        abierto={aEliminar !== null}
+        titulo={aEliminar ? `¿Eliminar «${aEliminar.titulo}»?` : ''}
+        textoConfirmar="Eliminar"
         textoConfirmando="Eliminando..."
         confirmando={eliminando}
-        error={errorDialogo}
-        onConfirmar={confirmarDialogo}
-        onCancelar={() => setAccion(null)}
+        error={errorEliminar}
+        onConfirmar={confirmarEliminar}
+        onCancelar={() => setAEliminar(null)}
       >
-        {/* Lista con un círculo (radio) por mantenimiento: solo se puede marcar uno */}
-        <fieldset className="garaje-elegir">
-          <legend className="garaje-oculto">Mantenimientos</legend>
-          {mantenimientos.map((mantenimiento) => (
-            <label key={mantenimiento.idMantenimiento} className="garaje-elegir-opcion">
-              <input
-                type="radio"
-                name="mantenimiento-elegido"
-                value={mantenimiento.idMantenimiento}
-                checked={idElegido === mantenimiento.idMantenimiento}
-                disabled={eliminando}
-                onChange={() => {
-                  setIdElegido(mantenimiento.idMantenimiento)
-                  setErrorDialogo('')
-                }}
-              />
-              <span className="garaje-elegir-fecha">{formatearFecha(mantenimiento.fecha)}</span>
-              <span className="garaje-elegir-titulo">{mantenimiento.titulo}</span>
-            </label>
-          ))}
-        </fieldset>
-
-        {accion === 'eliminar' && (
-          <p className="garaje-elegir-aviso">
-            Desaparecerá de la hoja. Esta acción no se puede deshacer.
-          </p>
-        )}
+        <p>
+          El mantenimiento del{' '}
+          <strong>{aEliminar && formatearFecha(aEliminar.fecha)}</strong> desaparecerá de la hoja.
+          Esta acción no se puede deshacer.
+        </p>
       </DialogoConfirmar>
     </div>
   )
