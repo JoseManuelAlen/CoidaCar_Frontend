@@ -4,13 +4,18 @@ import { eliminarVehiculo, type Vehiculo } from '../api'
 import { formatearMatricula } from '../matricula'
 import DialogoConfirmar from '../components/DialogoConfirmar'
 import FichaVehiculo from '../components/FichaVehiculo'
+import IconoVehiculo from '../components/IconoVehiculo'
 import TablaMantenimientos from '../components/TablaMantenimientos'
 import type { ContextoPrincipal } from '../pages/PrincipalPage'
+import { useEsMovil } from '../useEsMovil'
 
 // Vista "Mi garaje": cada vehículo es una pestaña; la pestaña elegida muestra su hoja.
+// En móvil, en vez de pestañas, son tarjetas una debajo de otra y la hoja
+// se abre justo debajo de la tarjeta pulsada.
 // Los vehículos los pide la página principal y llegan con useOutletContext.
 function VistaGaraje() {
   const navigate = useNavigate()
+  const esMovil = useEsMovil()
   const { vehiculos, quitarVehiculo } = useOutletContext<ContextoPrincipal>()
 
   // Al volver de editar un vehículo o de un mantenimiento, esa vista nos dice (con "state")
@@ -59,7 +64,8 @@ function VistaGaraje() {
   }, [aviso])
 
   // Cuando cambia la pestaña abierta, la desplazamos a la vista
-  // (en móvil las pestañas se desplazan en horizontal y la elegida podría quedar fuera)
+  // (si hay muchas pestañas se desplazan en horizontal y la elegida podría quedar fuera;
+  // en móvil, la tarjeta pulsada podría quedar por encima de la pantalla)
   useEffect(() => {
     if (idActivo !== null) {
       pestanas.current.get(idActivo)?.scrollIntoView({ block: 'nearest', inline: 'center' })
@@ -138,6 +144,55 @@ function VistaGaraje() {
   // Texto del contador: "1 vehículo" o "N vehículos"
   const textoContador = vehiculos.length === 1 ? '1 vehículo' : `${vehiculos.length} vehículos`
 
+  // Hoja de un vehículo: su ficha a la izquierda y sus mantenimientos a la derecha.
+  // Se usa en las dos versiones: debajo de las pestañas (ordenador)
+  // y debajo de su tarjeta (móvil). "esPestana" indica si va con las pestañas.
+  // La "key" hace que el sello se vuelva a estampar (se repita la animación)
+  // cada vez que se cambia de vehículo.
+  function dibujarHoja(vehiculo: Vehiculo, idHoja: string, esPestana: boolean) {
+    return (
+      <section
+        className={esPestana ? 'garaje-hoja' : 'garaje-hoja garaje-hoja-acordeon'}
+        id={idHoja}
+        role={esPestana ? 'tabpanel' : 'region'}
+        aria-labelledby={`pestana-${vehiculo.idCoche}`}
+        key={vehiculo.idCoche}
+      >
+        {/* Ficha del vehículo, a la izquierda */}
+        <div className="garaje-ficha">
+          <h3 className="garaje-ficha-nombre">
+            {vehiculo.marca} {vehiculo.modelo}
+          </h3>
+          <FichaVehiculo vehiculo={vehiculo} onAviso={setAviso} />
+
+          {/* Botones burdeos, como todos los de la web */}
+          <div className="garaje-ficha-acciones">
+            <button
+              className="boton boton-principal"
+              type="button"
+              onClick={() => navigate(`/garaje/editar-vehiculo/${vehiculo.idCoche}`)}
+            >
+              Editar datos
+            </button>
+            <button
+              className="boton boton-principal"
+              type="button"
+              onClick={() => {
+                setErrorEliminar('')
+                setAEliminar(vehiculo)
+              }}
+            >
+              Eliminar vehículo
+            </button>
+          </div>
+        </div>
+
+        {/* Hoja de mantenimientos, a la derecha */}
+        <TablaMantenimientos idCoche={vehiculo.idCoche} onAviso={setAviso} />
+      </section>
+    )
+  }
+
   return (
     <>
       <div className="garaje-cabecera">
@@ -183,8 +238,48 @@ function VistaGaraje() {
         </div>
       )}
 
-      {/* Libro con vehículos: pestañas arriba y, si se ha elegido uno, su hoja debajo */}
-      {!garajeVacio && (
+      {/* Móvil: tarjetas una debajo de otra; la hoja se abre justo debajo de la tarjeta pulsada
+          (como un acordeón). Cada tarjeta es un botón que abre o cierra su hoja. */}
+      {!garajeVacio && esMovil && (
+        <div className="garaje-acordeon">
+          {vehiculos.map((vehiculo) => {
+            const elegido = vehiculo.idCoche === activo?.idCoche
+            return (
+              <div key={vehiculo.idCoche} className="garaje-acordeon-elemento">
+                <button
+                  ref={(boton) => {
+                    // Guardamos el botón para poder darle el foco más tarde
+                    if (boton) pestanas.current.set(vehiculo.idCoche, boton)
+                    else pestanas.current.delete(vehiculo.idCoche)
+                  }}
+                  className="garaje-tarjeta"
+                  type="button"
+                  id={`pestana-${vehiculo.idCoche}`}
+                  aria-expanded={elegido}
+                  aria-controls={`hoja-${vehiculo.idCoche}`}
+                  onClick={() => setIdActivo(elegido ? null : vehiculo.idCoche)}
+                >
+                  {/* Icono a la izquierda; a su derecha, el nombre y la matrícula */}
+                  <IconoVehiculo tipo={vehiculo.tipoVehiculo} className="garaje-tarjeta-icono" />
+                  <span className="garaje-tarjeta-textos">
+                    <span className="garaje-pestana-nombre">
+                      {vehiculo.marca} {vehiculo.modelo}
+                    </span>
+                    <span className="garaje-pestana-matricula">
+                      {formatearMatricula(vehiculo.matricula)}
+                    </span>
+                  </span>
+                </button>
+
+                {elegido && dibujarHoja(vehiculo, `hoja-${vehiculo.idCoche}`, false)}
+              </div>
+            )
+          })}
+        </div>
+      )}
+
+      {/* Ordenador: pestañas arriba y, si se ha elegido una, su hoja debajo */}
+      {!garajeVacio && !esMovil && (
         <div className="garaje-libro">
           <div
             ref={(fila) => {
@@ -211,7 +306,7 @@ function VistaGaraje() {
                     if (boton) pestanas.current.set(vehiculo.idCoche, boton)
                     else pestanas.current.delete(vehiculo.idCoche)
                   }}
-                  className="garaje-pestana"
+                  className="garaje-pestana garaje-pestana-tarjeta"
                   type="button"
                   role="tab"
                   id={`pestana-${vehiculo.idCoche}`}
@@ -222,6 +317,8 @@ function VistaGaraje() {
                   // si no, se abre la de este vehículo
                   onClick={() => setIdActivo(elegido ? null : vehiculo.idCoche)}
                 >
+                  {/* Icono del vehículo arriba; debajo, el nombre y la matrícula */}
+                  <IconoVehiculo tipo={vehiculo.tipoVehiculo} className="garaje-pestana-icono" />
                   <span className="garaje-pestana-nombre">
                     {vehiculo.marca} {vehiculo.modelo}
                   </span>
@@ -231,53 +328,8 @@ function VistaGaraje() {
             })}
           </div>
 
-          {/* La hoja del vehículo abierto (solo si se ha pulsado una pestaña).
-              La "key" hace que el sello se vuelva a estampar
-              (se repita la animación) cada vez que se cambia de pestaña. */}
-          {activo && (
-          <section
-            className="garaje-hoja"
-            id="hoja-vehiculo"
-            role="tabpanel"
-            aria-labelledby={`pestana-${activo.idCoche}`}
-            key={activo.idCoche}
-          >
-            {/* Ficha del vehículo, a la izquierda */}
-            <div className="garaje-ficha">
-              <h3 className="garaje-ficha-nombre">
-                {activo.marca} {activo.modelo}
-              </h3>
-              <FichaVehiculo vehiculo={activo} onAviso={setAviso} />
-
-              {/* Botones burdeos, como todos los de la web */}
-              <div className="garaje-ficha-acciones">
-                <button
-                  className="boton boton-principal"
-                  type="button"
-                  onClick={() => navigate(`/garaje/editar-vehiculo/${activo.idCoche}`)}
-                >
-                  Editar datos
-                </button>
-                <button
-                  className="boton boton-principal"
-                  type="button"
-                  onClick={() => {
-                    setErrorEliminar('')
-                    setAEliminar(activo)
-                  }}
-                >
-                  Eliminar vehículo
-                </button>
-              </div>
-            </div>
-
-            {/* Hoja de mantenimientos, a la derecha */}
-            <TablaMantenimientos
-              idCoche={activo.idCoche}
-              onAviso={setAviso}
-            />
-          </section>
-          )}
+          {/* La hoja del vehículo abierto (solo si se ha pulsado una pestaña) */}
+          {activo && dibujarHoja(activo, 'hoja-vehiculo', true)}
         </div>
       )}
 

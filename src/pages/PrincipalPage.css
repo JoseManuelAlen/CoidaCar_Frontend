@@ -212,6 +212,111 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* Pestañas de «Mi garaje»: más grandes, como tarjetas,
+   con el icono del coche arriba y el nombre y la matrícula debajo.
+   (Las pestañas fijas de las otras vistas siguen siendo pequeñas.) */
+.garaje-pestana-tarjeta {
+  width: 200px;
+  padding: 16px 18px 14px;
+}
+
+/* El nombre ocupa el ancho de la tarjeta y se corta con «…» si no cabe */
+.garaje-pestana-tarjeta .garaje-pestana-nombre {
+  max-width: 100%;
+}
+
+/* Icono del coche: centrado arriba, en tinta suave
+   (en burdeos cuando la pestaña está abierta) */
+.garaje-pestana-icono {
+  width: 80px;
+  height: 40px;
+  align-self: center;
+  margin-bottom: 12px;
+  color: var(--color-tinta-suave);
+  transition: color 0.15s ease-out;
+}
+
+.garaje-pestana-tarjeta[aria-selected='true'] .garaje-pestana-icono {
+  color: var(--color-tapa);
+}
+
+/* ---------- Móvil: tarjetas en vertical (acordeón) ---------- */
+/* Solo se dibujan en móvil (lo decide VistaGaraje con useEsMovil) */
+
+/* Las tarjetas, una debajo de otra */
+.garaje-acordeon {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Tarjeta de un vehículo: todo el ancho, con el icono a la izquierda
+   y el nombre y la matrícula a su derecha. Cerrada, gris como las pestañas */
+.garaje-tarjeta {
+  width: 100%;
+  min-height: 72px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border: 1px solid var(--color-pauta-fuerte);
+  border-radius: 4px;
+  background-color: var(--color-hoja-gris);
+  font-family: var(--fuente);
+  color: var(--color-tinta-suave);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.15s ease-out, color 0.15s ease-out;
+}
+
+.garaje-tarjeta:hover {
+  color: var(--color-tinta);
+  background-color: var(--color-pauta);
+}
+
+/* Tarjeta abierta: blanca, unida a su hoja (sin borde abajo) y con la franja burdeos arriba */
+.garaje-tarjeta[aria-expanded='true'] {
+  background-color: var(--color-hoja);
+  color: var(--color-tinta);
+  border-color: var(--color-tinta);
+  border-bottom: none;
+  border-radius: 4px 4px 0 0;
+  box-shadow: inset 0 3px 0 var(--color-tapa);
+}
+
+.garaje-tarjeta:focus-visible {
+  outline-offset: -4px;
+}
+
+.garaje-tarjeta-icono {
+  width: 64px;
+  height: 32px;
+  flex-shrink: 0;
+  color: var(--color-tinta-suave);
+  transition: color 0.15s ease-out;
+}
+
+.garaje-tarjeta[aria-expanded='true'] .garaje-tarjeta-icono {
+  color: var(--color-tapa);
+}
+
+/* Nombre y matrícula, uno debajo del otro.
+   "min-width: 0" deja que el nombre largo se corte con «…» en vez de ensanchar la tarjeta */
+.garaje-tarjeta-textos {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.garaje-tarjeta .garaje-pestana-nombre {
+  max-width: 100%;
+}
+
+/* La hoja, pegada debajo de su tarjeta: sin esquinas redondeadas arriba */
+.garaje-hoja-acordeon {
+  border-radius: 0 0 4px 4px;
+}
+
 /* ---------- La hoja del vehículo ---------- */
 
 .garaje-hoja {
