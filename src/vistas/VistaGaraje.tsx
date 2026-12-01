@@ -20,13 +20,15 @@ function VistaGaraje() {
 
   // Al volver de editar un vehículo o de un mantenimiento, esa vista nos dice (con "state")
   // qué vehículo abrir y qué aviso mostrar (ver VehiculoForm y MantenimientoForm).
-  // En los demás casos no se abre ninguno.
+  // En los demás casos no se abre ninguno, salvo que el usuario tenga un solo vehículo:
+  // entonces se abre ese directamente.
   const location = useLocation()
   const idAbrir: string | undefined = location.state?.idAbrir
   const avisoAlVolver: string | undefined = location.state?.aviso
+  const idUnico = vehiculos.length === 1 ? vehiculos[0].idCoche : null
 
   // Identificador del vehículo cuya pestaña está abierta (null si no hay ninguna)
-  const [idActivo, setIdActivo] = useState<string | null>(idAbrir ?? null)
+  const [idActivo, setIdActivo] = useState<string | null>(idAbrir ?? idUnico)
 
   // Vehículo que el usuario quiere eliminar (null si el diálogo está cerrado)
   const [aEliminar, setAEliminar] = useState<Vehiculo | null>(null)
@@ -120,10 +122,10 @@ function VistaGaraje() {
       setAviso(`${aEliminar.marca} ${aEliminar.modelo} se ha eliminado de tu garaje.`)
       setAEliminar(null)
 
-      // No queda ninguna pestaña abierta. Llevamos el foco a la primera pestaña
-      // (o al título si no queda ninguna) para que quien usa el teclado no salte
-      // al principio de la página
-      setIdActivo(null)
+      // Si solo queda un vehículo, abrimos su hoja; si quedan varios, ninguna.
+      // Llevamos el foco a la primera pestaña (o al título si no queda ninguna)
+      // para que quien usa el teclado no salte al principio de la página
+      setIdActivo(restantes.length === 1 ? restantes[0].idCoche : null)
       if (restantes.length > 0) {
         setTimeout(() => pestanas.current.get(restantes[0].idCoche)?.focus(), 0)
       } else {
