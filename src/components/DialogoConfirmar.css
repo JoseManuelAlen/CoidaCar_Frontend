@@ -11,10 +11,9 @@
   color: var(--color-tinta);
 }
 
-/* Fondo oscurecido detrás de la ventana: color de la tapa muy oscuro, no negro.
-   PRUEBA: turquesa muy oscuro. Para volver al burdeos: rgba(54, 14, 21, 0.45) */
+/* Fondo oscurecido detrás de la ventana: burdeos muy oscuro, no negro */
 .dialogo::backdrop {
-  background-color: rgba(6, 47, 51, 0.45);
+  background-color: rgba(54, 14, 21, 0.45);
 }
 
 /* Entrada suave: aparece y sube un poco */
