@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 import './Footer.css'
 
 // El año se calcula solo al cargar la web, así no hay que cambiarlo cada enero.
@@ -15,11 +16,15 @@ function Footer() {
         </p>
 
         {/* Las páginas legales todavía no existen: por ahora son solo texto.
-            Cuando se creen, cada <li> llevará un <Link to="..."> */}
+            Cuando se creen, cada <li> llevará un <Link to="...">, como «Contacto» */}
         <ul className="pie-legal">
           <li>Aviso legal</li>
           <li>Privacidad</li>
-          <li>Contacto</li>
+          <li>
+            <Link className="pie-enlace" to="/contacto">
+              Contacto
+            </Link>
+          </li>
         </ul>
       </div>
     </footer>

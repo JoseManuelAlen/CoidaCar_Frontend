@@ -268,3 +268,37 @@ export async function eliminarVehiculo(id: string): Promise<void> {
     throw new Error(`Error del servidor: ${respuesta.status}`)
   }
 }
+
+// ---------- Contacto ----------
+
+// Datos del formulario de contacto.
+export type MensajeContacto = {
+  nombre: string
+  apellidos: string
+  email: string
+  asunto: string
+  mensaje: string
+}
+
+// El servidor todavía no sabe enviar correos y aún no hay dirección de destino.
+// Mientras sea false, el formulario de contacto avisa de que el envío no está disponible
+// y no llama a enviarContacto. Cuando el servidor tenga la ruta, se cambia a true
+// (y se comprueba que URL_CONTACTO y los datos coinciden con lo que espera).
+export const CONTACTO_DISPONIBLE = false
+
+// Ruta prevista (todavía no existe en el servidor)
+const URL_CONTACTO = 'https://coidacar-frmo.onrender.com/contacto'
+
+// Envía el mensaje de contacto en formato JSON. No necesita sesión.
+// Si el servidor responde con un error, lanza una excepción.
+export async function enviarContacto(mensaje: MensajeContacto): Promise<void> {
+  const respuesta = await fetch(URL_CONTACTO, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(mensaje),
+  })
+
+  if (!respuesta.ok) {
+    throw new Error(`Error del servidor: ${respuesta.status}`)
+  }
+}

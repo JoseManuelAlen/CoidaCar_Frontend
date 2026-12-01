@@ -1,4 +1,5 @@
 import { BrowserRouter, Routes, Route } from 'react-router'
+import ContactoForm from './components/ContactoForm'
 import Footer from './components/Footer'
 import Header from './components/Header'
 import LoginForm from './components/LoginForm'
@@ -23,6 +24,8 @@ function App() {
         <Route element={<LoginPage />}>
           <Route path="/" element={<LoginForm />} />
           <Route path="/registro" element={<RegisterForm />} />
+          {/* Contacto: lo puede usar cualquiera, con sesión o sin ella */}
+          <Route path="/contacto" element={<ContactoForm />} />
         </Route>
 
         {/* Página principal: pide los vehículos y carga la vista de cada acción */}

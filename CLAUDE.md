@@ -40,6 +40,7 @@ La navegación usa **React Router** (paquete `react-router`). Solo hay **dos pá
 | --- | --- | --- | --- |
 | `/` | `LoginPage` | `LoginForm` | Inicio de sesión |
 | `/registro` | `LoginPage` | `RegisterForm` | Crear cuenta |
+| `/contacto` | `LoginPage` | `ContactoForm` | Formulario de contacto. Lo puede usar cualquiera, con sesión o sin ella; se llega desde «Contacto» del pie |
 | `/garaje` | `PrincipalPage` | `VistaGaraje` | «Mi garaje»: una pestaña por vehículo. Al entrar no hay ninguna abierta (salvo al volver de editar un vehículo o de las vistas de mantenimiento, que piden abrir la de su vehículo); al pulsar una se abre (y al pulsarla otra vez se cierra); su hoja muestra su ficha, los botones «Editar datos» y «Eliminar vehículo» y la tabla de mantenimientos |
 | `/garaje/nuevo-vehiculo` | `PrincipalPage` | `VistaNuevoVehiculo` | Añadir un vehículo |
 | `/garaje/editar-vehiculo/:id` | `PrincipalPage` | `VistaEditarVehiculo` | Corregir un vehículo: datos actuales a la izquierda, formulario relleno a la derecha |
@@ -67,6 +68,7 @@ Para enlazar páginas se usa `<Link to="...">`, no `<a href>`. Si el enlace debe
 | `obtenerMantenimiento` | `GET /coches/{idCoche}/mantenimientos/{idMantenimiento}` | Uno solo, para rellenar el formulario de editar |
 | `modificarMantenimiento` | `PUT /coches/{idCoche}/mantenimientos/{idMantenimiento}` | Mismo cuerpo que al añadir; reemplaza todos los campos. También puede subir los km del coche |
 | `eliminarMantenimiento` | `DELETE /coches/{idCoche}/mantenimientos/{idMantenimiento}` | Responde 204. Los km del coche no bajan |
+| `enviarContacto` | `POST /contacto` | Tipo `MensajeContacto`. **La ruta todavía no existe en el servidor** y aún no hay dirección de destino: mientras `CONTACTO_DISPONIBLE` sea `false`, `ContactoForm` no la llama y avisa de que el envío no está disponible |
 
 - Un mantenimiento lleva `titulo`, `fecha` (no futura) y `lugar` (`CASA` o `TALLER`) obligatorios; `descripcion`, `kilometraje`, `precio`, `intervaloKm` e `intervaloMeses` son opcionales (se envía `null`). `kilometraje` es obligatorio si hay `intervaloKm`. El servidor devuelve además `idMantenimiento` (UUID), `idCoche`, `kmProximo` y `fechaProxima`, que calcula con los intervalos.
 - Solo el propietario del coche puede añadir, editar o borrar mantenimientos (si no, 403).
@@ -87,12 +89,13 @@ Para enlazar páginas se usa `<Link to="...">`, no `<a href>`. Si el enlace debe
 - `src/sesion.ts` guarda en `localStorage` el email y el token que devuelve el login (`guardarSesion`, `obtenerToken`, `haySesion`, `cerrarSesion`).
 - En local (`npm run dev`) también se puede entrar con `admin@admin.com` / `admin` sin pasar por el servidor (comprobado en `LoginForm.tsx` con `import.meta.env.DEV`). Ese acceso no tiene token, así que las llamadas a `/coches` fallarán.
 - `PrincipalPage` comprueba `haySesion()` y, si no hay sesión, redirige a `/` con `<Navigate>` (las vistas no necesitan comprobarlo).
-- El `Header` muestra «Mi garaje» y «Cerrar sesión» solo cuando hay sesión y no se está en `/` ni en `/registro` (puede quedar una sesión antigua en `localStorage`); usa `useLocation()` para volver a dibujarse al cambiar de página.
+- El `Header` muestra «Mi garaje» y «Cerrar sesión» solo cuando hay sesión y no se está en `/` ni en `/registro` (en `/contacto` sí se muestran) (puede quedar una sesión antigua en `localStorage`); usa `useLocation()` para volver a dibujarse al cambiar de página.
 
 ### Componentes (`src/components/`)
 
 - `PaginaLibro`: plantilla de `LoginPage`. Libro abierto con la portada burdeos (título y subtítulo) a la izquierda y la hoja blanca con el formulario (`children`) a la derecha.
 - `LoginForm`, `RegisterForm`: formularios de esas páginas.
+- `ContactoForm`: formulario de contacto (nombre, apellidos, email, asunto y mensaje, todos obligatorios). Si `CONTACTO_DISPONIBLE` es `false` muestra un error diciendo que el envío no está disponible todavía. Abajo, «Volver a Mi garaje» o «Volver al inicio de sesión» según haya sesión.
 - `Obligatorio`: el asterisco (*) en burdeos que va al final de la etiqueta de cada campo obligatorio (`Email<Obligatorio />`). Se oculta al lector de pantalla porque el campo ya lleva `required`. Al final de cada formulario, antes de los mensajes y del botón, va la nota «Los campos con * son obligatorios.»; los campos opcionales no llevan ninguna marca. El login no lleva ni asteriscos ni nota.
 - `CampoContrasena`: campo de contraseña con un botón de ojo para mostrar u ocultar lo escrito. La `<label>` la pone el formulario.
 - `VehiculoForm`: formulario de vehículo. Sin `vehiculo` sirve para añadir; con la propiedad `vehiculo` empieza relleno y guarda los cambios. Al añadir, muestra el mensaje de éxito y a los 2 segundos vuelve a «Mi garaje» sin pestaña abierta. Al editar, vuelve enseguida con `state: { idAbrir, aviso }`, igual que `MantenimientoForm`; su «Volver a Mi garaje» también pasa `idAbrir`. Al guardar llama a `onGuardado` antes de volver.
@@ -101,7 +104,7 @@ Para enlazar páginas se usa `<Link to="...">`, no `<a href>`. Si el enlace debe
 - `MantenimientoForm`: formulario de mantenimiento. Sin `mantenimiento` sirve para añadir; con él empieza relleno y guarda los cambios. Al guardar llama a `onGuardado` y vuelve enseguida a «Mi garaje» (sin mensaje de éxito en el formulario) con `state: { idAbrir, aviso }`: `VistaGaraje` abre la pestaña de ese vehículo y muestra el aviso flotante. «Volver a Mi garaje» solo pasa `idAbrir`.
 - `DialogoConfirmar`: ventana de confirmación (con `<dialog>`) para acciones peligrosas, como eliminar. También sirve de ventana con campos: su contenido (`children`) puede llevar un formulario pequeño, como el de la ITV de `FichaVehiculo`.
 - `Header`: cabecera superior.
-- `Footer`: pie de página de todas las páginas (en `App.tsx`, después de `<Routes>`). «© año CoidaCar · Tu libro de mantenimientos» y los textos «Aviso legal», «Privacidad» y «Contacto», que todavía no son enlaces porque esas páginas no existen. Se queda abajo del todo con `margin-top: auto` (el `#root` es una columna flex).
+- `Footer`: pie de página de todas las páginas (en `App.tsx`, después de `<Routes>`). «© año CoidaCar · Tu libro de mantenimientos» y los textos «Aviso legal», «Privacidad» y «Contacto». «Contacto» es un enlace (`pie-enlace`) a `/contacto`; los otros dos todavía son solo texto porque esas páginas no existen. Se queda abajo del todo con `margin-top: auto` (el `#root` es una columna flex).
 
 ### Vistas (`src/vistas/`)
 
