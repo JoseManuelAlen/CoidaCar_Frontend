@@ -47,10 +47,7 @@ function VistaNuevoMantenimiento() {
                 {vehiculo.marca} {vehiculo.modelo}
               </h2>
               <FichaVehiculo vehiculo={vehiculo} />
-              <p className="garaje-alta-texto">
-                Si los kilómetros del mantenimiento son más que los de la ficha, la ficha se
-                actualiza sola.
-              </p>
+              
             </div>
 
             {/* A la derecha, el formulario del mantenimiento. Al guardar, la página
