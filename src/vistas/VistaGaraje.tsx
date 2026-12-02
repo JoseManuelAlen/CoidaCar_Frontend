@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useLocation, useNavigate, useOutletContext } from 'react-router'
 import { eliminarVehiculo, type Vehiculo } from '../api'
 import { formatearMatricula } from '../matricula'
@@ -7,15 +7,12 @@ import FichaVehiculo from '../components/FichaVehiculo'
 import IconoVehiculo from '../components/IconoVehiculo'
 import TablaMantenimientos from '../components/TablaMantenimientos'
 import type { ContextoPrincipal } from '../pages/PrincipalPage'
-import { useEsMovil } from '../useEsMovil'
 
-// Vista "Mi garaje": cada vehículo es una pestaña; la pestaña elegida muestra su hoja.
-// En móvil, en vez de pestañas, son tarjetas una debajo de otra y la hoja
-// se abre justo debajo de la tarjeta pulsada.
+// Vista "Mi garaje": cada vehículo es una tarjeta, una debajo de otra (en ordenador y en móvil).
+// Al pulsar una tarjeta, la hoja del vehículo se abre justo debajo (como un acordeón).
 // Los vehículos los pide la página principal y llegan con useOutletContext.
 function VistaGaraje() {
   const navigate = useNavigate()
-  const esMovil = useEsMovil()
   const { vehiculos, quitarVehiculo } = useOutletContext<ContextoPrincipal>()
 
   // Al volver de editar un vehículo o de un mantenimiento, esa vista nos dice (con "state")
@@ -27,7 +24,7 @@ function VistaGaraje() {
   const avisoAlVolver: string | undefined = location.state?.aviso
   const idUnico = vehiculos.length === 1 ? vehiculos[0].idCoche : null
 
-  // Identificador del vehículo cuya pestaña está abierta (null si no hay ninguna)
+  // Identificador del vehículo cuya tarjeta está abierta (null si no hay ninguna)
   const [idActivo, setIdActivo] = useState<string | null>(idAbrir ?? idUnico)
 
   // Vehículo que el usuario quiere eliminar (null si el diálogo está cerrado)
@@ -38,19 +35,8 @@ function VistaGaraje() {
   // Mensaje breve que aparece abajo tras una acción
   const [aviso, setAviso] = useState(avisoAlVolver ?? '')
 
-  // Referencias a los botones de las pestañas, para mover el foco con el teclado
-  const pestanas = useRef<Map<string, HTMLButtonElement>>(new Map())
-  // Fila de pestañas y si quedan pestañas por ver a la derecha (para difuminar el borde)
-  const filaPestanas = useRef<HTMLDivElement>(null)
-  const [hayMasPestanas, setHayMasPestanas] = useState(false)
-
-  // Comprueba si la fila de pestañas puede desplazarse más a la derecha
-  function comprobarMasPestanas() {
-    const fila = filaPestanas.current
-    if (fila) {
-      setHayMasPestanas(fila.scrollLeft + fila.clientWidth < fila.scrollWidth - 1)
-    }
-  }
+  // Referencias a los botones de las tarjetas, para darles el foco más tarde
+  const tarjetas = useRef<Map<string, HTMLButtonElement>>(new Map())
 
   // Título "Tus vehículos", al que vuelve el foco si se borra el último
   const tituloLista = useRef<HTMLHeadingElement>(null)
@@ -65,45 +51,13 @@ function VistaGaraje() {
     return () => clearTimeout(temporizador)
   }, [aviso])
 
-  // Cuando cambia la pestaña abierta, la desplazamos a la vista
-  // (si hay muchas pestañas se desplazan en horizontal y la elegida podría quedar fuera;
-  // en móvil, la tarjeta pulsada podría quedar por encima de la pantalla)
+  // Cuando se abre una tarjeta, la desplazamos a la vista
+  // (podría quedar por encima de la pantalla)
   useEffect(() => {
     if (idActivo !== null) {
-      pestanas.current.get(idActivo)?.scrollIntoView({ block: 'nearest', inline: 'center' })
+      tarjetas.current.get(idActivo)?.scrollIntoView({ block: 'nearest' })
     }
   }, [idActivo])
-
-  // Al cambiar el tamaño de la ventana puede que ya quepan (o no) todas las pestañas
-  useEffect(() => {
-    window.addEventListener('resize', comprobarMasPestanas)
-    return () => window.removeEventListener('resize', comprobarMasPestanas)
-  }, [])
-
-  // Abre una pestaña y le pone el foco
-  function abrirPestana(id: string) {
-    setIdActivo(id)
-    pestanas.current.get(id)?.focus()
-  }
-
-  // Flechas izquierda y derecha para moverse entre pestañas (patrón estándar de pestañas)
-  function teclaEnPestanas(evento: KeyboardEvent<HTMLDivElement>) {
-    if (evento.key !== 'ArrowRight' && evento.key !== 'ArrowLeft') {
-      return
-    }
-    const posicion = vehiculos.findIndex((v) => v.idCoche === idActivo)
-    const paso = evento.key === 'ArrowRight' ? 1 : -1
-    let siguiente
-    if (posicion === -1) {
-      // Ninguna abierta todavía: la derecha abre la primera y la izquierda la última
-      siguiente = paso === 1 ? 0 : vehiculos.length - 1
-    } else {
-      // El % hace que al pasar del último se vuelva al primero (y al revés)
-      siguiente = (posicion + paso + vehiculos.length) % vehiculos.length
-    }
-    abrirPestana(vehiculos[siguiente].idCoche)
-    evento.preventDefault()
-  }
 
   // Borra en el servidor el vehículo elegido y lo quita de la lista
   async function confirmarEliminar() {
@@ -123,11 +77,11 @@ function VistaGaraje() {
       setAEliminar(null)
 
       // Si solo queda un vehículo, abrimos su hoja; si quedan varios, ninguna.
-      // Llevamos el foco a la primera pestaña (o al título si no queda ninguna)
+      // Llevamos el foco a la primera tarjeta (o al título si no queda ninguna)
       // para que quien usa el teclado no salte al principio de la página
       setIdActivo(restantes.length === 1 ? restantes[0].idCoche : null)
       if (restantes.length > 0) {
-        setTimeout(() => pestanas.current.get(restantes[0].idCoche)?.focus(), 0)
+        setTimeout(() => tarjetas.current.get(restantes[0].idCoche)?.focus(), 0)
       } else {
         setTimeout(() => tituloLista.current?.focus(), 0)
       }
@@ -140,24 +94,23 @@ function VistaGaraje() {
   }
 
   const garajeVacio = vehiculos.length === 0
-  // Si el vehículo pedido ya no existe, no queda ninguna pestaña abierta
+  // Si el vehículo pedido ya no existe, no queda ninguna tarjeta abierta
   const activo = vehiculos.find((v) => v.idCoche === idActivo) ?? null
 
   // Texto del contador: "1 vehículo" o "N vehículos"
   const textoContador = vehiculos.length === 1 ? '1 vehículo' : `${vehiculos.length} vehículos`
 
-  // Hoja de un vehículo: su ficha a la izquierda y sus mantenimientos a la derecha.
-  // Se usa en las dos versiones: debajo de las pestañas (ordenador)
-  // y debajo de su tarjeta (móvil). "esPestana" indica si va con las pestañas.
+  // Hoja de un vehículo, debajo de su tarjeta: su ficha a la izquierda
+  // y sus mantenimientos a la derecha (en móvil, uno debajo del otro).
   // La "key" hace que el sello se vuelva a estampar (se repita la animación)
   // cada vez que se cambia de vehículo.
-  function dibujarHoja(vehiculo: Vehiculo, idHoja: string, esPestana: boolean) {
+  function dibujarHoja(vehiculo: Vehiculo) {
     return (
       <section
-        className={esPestana ? 'garaje-hoja' : 'garaje-hoja garaje-hoja-acordeon'}
-        id={idHoja}
-        role={esPestana ? 'tabpanel' : 'region'}
-        aria-labelledby={`pestana-${vehiculo.idCoche}`}
+        className="garaje-hoja garaje-hoja-acordeon"
+        id={`hoja-${vehiculo.idCoche}`}
+        role="region"
+        aria-labelledby={`tarjeta-${vehiculo.idCoche}`}
         key={vehiculo.idCoche}
       >
         {/* Ficha del vehículo, a la izquierda */}
@@ -240,9 +193,9 @@ function VistaGaraje() {
         </div>
       )}
 
-      {/* Móvil: tarjetas una debajo de otra; la hoja se abre justo debajo de la tarjeta pulsada
+      {/* Tarjetas una debajo de otra; la hoja se abre justo debajo de la tarjeta pulsada
           (como un acordeón). Cada tarjeta es un botón que abre o cierra su hoja. */}
-      {!garajeVacio && esMovil && (
+      {!garajeVacio && (
         <div className="garaje-acordeon">
           {vehiculos.map((vehiculo) => {
             const elegido = vehiculo.idCoche === activo?.idCoche
@@ -251,14 +204,15 @@ function VistaGaraje() {
                 <button
                   ref={(boton) => {
                     // Guardamos el botón para poder darle el foco más tarde
-                    if (boton) pestanas.current.set(vehiculo.idCoche, boton)
-                    else pestanas.current.delete(vehiculo.idCoche)
+                    if (boton) tarjetas.current.set(vehiculo.idCoche, boton)
+                    else tarjetas.current.delete(vehiculo.idCoche)
                   }}
                   className="garaje-tarjeta"
                   type="button"
-                  id={`pestana-${vehiculo.idCoche}`}
+                  id={`tarjeta-${vehiculo.idCoche}`}
                   aria-expanded={elegido}
                   aria-controls={`hoja-${vehiculo.idCoche}`}
+                  // Si la tarjeta ya está abierta, se cierra; si no, se abre la de este vehículo
                   onClick={() => setIdActivo(elegido ? null : vehiculo.idCoche)}
                 >
                   {/* Icono a la izquierda; a su derecha, el nombre y la matrícula */}
@@ -273,65 +227,10 @@ function VistaGaraje() {
                   </span>
                 </button>
 
-                {elegido && dibujarHoja(vehiculo, `hoja-${vehiculo.idCoche}`, false)}
+                {elegido && dibujarHoja(vehiculo)}
               </div>
             )
           })}
-        </div>
-      )}
-
-      {/* Ordenador: pestañas arriba y, si se ha elegido una, su hoja debajo */}
-      {!garajeVacio && !esMovil && (
-        <div className="garaje-libro">
-          <div
-            ref={(fila) => {
-              filaPestanas.current = fila
-              // Al aparecer la fila, miramos si hay pestañas fuera de la vista
-              if (fila) requestAnimationFrame(comprobarMasPestanas)
-            }}
-            className={hayMasPestanas ? 'garaje-pestanas garaje-pestanas-mas' : 'garaje-pestanas'}
-            role="tablist"
-            aria-label="Vehículos"
-            onKeyDown={teclaEnPestanas}
-            onScroll={comprobarMasPestanas}
-          >
-            {vehiculos.map((vehiculo, posicion) => {
-              const elegido = vehiculo.idCoche === activo?.idCoche
-              // Solo una pestaña entra en el recorrido con Tab (las demás, con flechas):
-              // la abierta o, si no hay ninguna abierta, la primera
-              const conTab = activo ? elegido : posicion === 0
-              return (
-                <button
-                  key={vehiculo.idCoche}
-                  ref={(boton) => {
-                    // Guardamos el botón para poder darle el foco más tarde
-                    if (boton) pestanas.current.set(vehiculo.idCoche, boton)
-                    else pestanas.current.delete(vehiculo.idCoche)
-                  }}
-                  className="garaje-pestana garaje-pestana-tarjeta"
-                  type="button"
-                  role="tab"
-                  id={`pestana-${vehiculo.idCoche}`}
-                  aria-selected={elegido}
-                  aria-controls="hoja-vehiculo"
-                  tabIndex={conTab ? 0 : -1}
-                  // Si la pestaña ya está abierta, se cierra (no queda ninguna abierta);
-                  // si no, se abre la de este vehículo
-                  onClick={() => setIdActivo(elegido ? null : vehiculo.idCoche)}
-                >
-                  {/* Icono del vehículo arriba; debajo, el nombre y la matrícula */}
-                  <IconoVehiculo tipo={vehiculo.tipoVehiculo} className="garaje-pestana-icono" />
-                  <span className="garaje-pestana-nombre">
-                    {vehiculo.marca} {vehiculo.modelo}
-                  </span>
-                  <span className="garaje-pestana-matricula">{formatearMatricula(vehiculo.matricula)}</span>
-                </button>
-              )
-            })}
-          </div>
-
-          {/* La hoja del vehículo abierto (solo si se ha pulsado una pestaña) */}
-          {activo && dibujarHoja(activo, 'hoja-vehiculo', true)}
         </div>
       )}
 
