@@ -526,6 +526,29 @@
   font-weight: 700;
 }
 
+/* El trabajo es un botón (abre la ventana con los datos), pero se ve como texto normal */
+button.garaje-tabla-trabajo {
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  font-weight: 700;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* Al pulsarlo con el teclado (Tab) se marca con un contorno burdeos */
+button.garaje-tabla-trabajo:focus-visible {
+  outline: 2px solid var(--color-tapa);
+  outline-offset: 2px;
+}
+
+/* La fecha y el trabajo se pueden pulsar: la mano indica que se abre algo */
+.garaje-tabla-pulsable {
+  cursor: pointer;
+}
+
 
 /* Filas de mantenimiento: al pasar el ratón se marcan en gris */
 .garaje-tabla-fila {

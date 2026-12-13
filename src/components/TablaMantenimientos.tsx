@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router'
 import { eliminarMantenimiento, obtenerMantenimientos, type Mantenimiento } from '../api'
 import { formatearFecha } from '../formato'
 import DialogoConfirmar from './DialogoConfirmar'
+import DialogoMantenimiento from './DialogoMantenimiento'
 // Los estilos (garaje-revisiones, garaje-tabla...) están en la hoja del garaje
 import '../pages/PrincipalPage.css'
 
@@ -50,6 +51,9 @@ function TablaMantenimientos({ idCoche, onAviso }: Props) {
   const [aEliminar, setAEliminar] = useState<Mantenimiento | null>(null)
   const [eliminando, setEliminando] = useState(false)
   const [errorEliminar, setErrorEliminar] = useState('')
+
+  // Mantenimiento cuyos datos se ven en la ventana emergente (null si está cerrada)
+  const [aVer, setAVer] = useState<Mantenimiento | null>(null)
 
   // Título de la tabla, al que vuelve el foco tras eliminar
   // (la fila borrada desaparece y quien usa el teclado no debe saltar al principio)
@@ -142,9 +146,25 @@ function TablaMantenimientos({ idCoche, onAviso }: Props) {
           {mantenimientos.map((mantenimiento) => {
             return (
               <tr key={mantenimiento.idMantenimiento} className="garaje-tabla-fila">
-                <td className="garaje-tabla-fecha">{formatearFecha(mantenimiento.fecha)}</td>
-                <td className="garaje-tabla-celda-trabajo">
-                  <span className="garaje-tabla-trabajo">{mantenimiento.titulo}</span>
+                {/* Al pulsar la fecha o el trabajo se abre la ventana con todos sus datos */}
+                <td
+                  className="garaje-tabla-fecha garaje-tabla-pulsable"
+                  onClick={() => setAVer(mantenimiento)}
+                >
+                  {formatearFecha(mantenimiento.fecha)}
+                </td>
+                <td
+                  className="garaje-tabla-celda-trabajo garaje-tabla-pulsable"
+                  onClick={() => setAVer(mantenimiento)}
+                >
+                  {/* El título es un botón para poder abrir la ventana también con el teclado */}
+                  <button
+                    className="garaje-tabla-trabajo"
+                    type="button"
+                    aria-label={`Ver detalles de ${mantenimiento.titulo}`}
+                  >
+                    {mantenimiento.titulo}
+                  </button>
                   {/* La descripción no se ve en la fila: solo en la ventana emergente.
                       Este texto oculto es para que el lector de pantalla la lea igualmente. */}
                   {mantenimiento.descripcion && (
@@ -244,6 +264,21 @@ function TablaMantenimientos({ idCoche, onAviso }: Props) {
           </p>
         </>
       )}
+
+      {/* Ventana con todos los datos del mantenimiento pulsado */}
+      <DialogoMantenimiento
+        mantenimiento={aVer}
+        onCerrar={() => setAVer(null)}
+        // Editar: va a la página de editar ese mantenimiento
+        onEditar={(elegido) =>
+          navigate(`/garaje/${idCoche}/editar-mantenimiento/${elegido.idMantenimiento}`)
+        }
+        // Eliminar: cierra esta ventana y abre la de confirmar
+        onEliminar={(elegido) => {
+          setAVer(null)
+          pedirEliminar(elegido)
+        }}
+      />
 
       {/* Diálogo para confirmar que se quiere eliminar el mantenimiento de esa fila */}
       <DialogoConfirmar

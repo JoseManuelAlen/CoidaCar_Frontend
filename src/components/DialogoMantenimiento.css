@@ -1,0 +1,31 @@
+/* Ventana con los datos de un mantenimiento.
+   El aspecto general (hoja blanca, título, botones) viene de DialogoConfirmar.css
+   y la lista de datos de .garaje-datos (PrincipalPage.css). */
+
+/* La lista de datos va pegada al título (la ficha del vehículo deja más espacio) */
+.mantenimiento-datos {
+  margin-top: 0;
+}
+
+/* Descripción debajo de los datos */
+.mantenimiento-descripcion {
+  margin-top: 16px;
+  /* Respeta los saltos de línea que escribió el usuario */
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+/* Mismo estilo que los nombres de los datos (FECHA, LUGAR...) */
+.mantenimiento-descripcion-titulo {
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-tinta-suave);
+}
+
+/* Los botones (Cerrar, Editar, Eliminar) centrados; en la ventana de confirmar van a la derecha */
+.mantenimiento-botones {
+  justify-content: center;
+}

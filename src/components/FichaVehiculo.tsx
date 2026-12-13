@@ -13,7 +13,7 @@ import '../pages/PrincipalPage.css'
 const NOMBRES_TIPO: Record<string, string> = {
   TURISMO: 'Coche',
   MOTOCICLETA: 'Moto',
-  FURGONETA: 'Furgoneta',
+  FURGONETA: 'Furgoneta'
 }
 
 const NOMBRES_COMBUSTIBLE: Record<string, string> = {
