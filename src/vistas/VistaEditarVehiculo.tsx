@@ -1,6 +1,6 @@
 import { useOutletContext, useParams } from 'react-router'
-import { formatearMatricula } from '../matricula'
 import FichaVehiculo from '../components/FichaVehiculo'
+import TarjetaVehiculo from '../components/TarjetaVehiculo'
 import VehiculoForm from '../components/VehiculoForm'
 import type { ContextoPrincipal } from '../pages/PrincipalPage'
 import VehiculoNoEncontrado from './VehiculoNoEncontrado'
@@ -28,17 +28,10 @@ function VistaEditarVehiculo() {
 
       {vehiculo && (
         <>
-          {/* Una sola pestaña, la del vehículo que se edita */}
-          <div className="garaje-pestanas">
-            <span className="garaje-pestana garaje-pestana-activa">
-              <span className="garaje-pestana-nombre">
-                {vehiculo.marca} {vehiculo.modelo}
-              </span>
-              <span className="garaje-pestana-matricula">{formatearMatricula(vehiculo.matricula)}</span>
-            </span>
-          </div>
+          {/* La tarjeta del vehículo, abierta como en «Mi garaje» */}
+          <TarjetaVehiculo vehiculo={vehiculo} />
 
-          <section className="garaje-hoja" aria-labelledby="editar-titulo">
+          <section className="garaje-hoja garaje-hoja-acordeon" aria-labelledby="editar-titulo">
             {/* A la izquierda, los datos que hay guardados ahora */}
             <div className="garaje-ficha">
               <h2 className="garaje-ficha-nombre" id="editar-titulo">

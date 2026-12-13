@@ -248,8 +248,11 @@
   background-color: var(--color-pauta);
 }
 
-/* Tarjeta abierta: blanca, unida a su hoja (sin borde abajo) y con la franja burdeos arriba */
-.garaje-tarjeta[aria-expanded='true'] {
+/* Tarjeta abierta: blanca, unida a su hoja (sin borde abajo) y con la franja burdeos arriba.
+   .garaje-tarjeta-abierta es la tarjeta fija de las vistas de editar y de mantenimientos */
+.garaje-tarjeta[aria-expanded='true'],
+.garaje-tarjeta.garaje-tarjeta-abierta {
+  /* Con las dos clases gana al gris de :hover, así la tarjeta fija no cambia con el ratón */
   background-color: var(--color-hoja);
   color: var(--color-tinta);
   border-color: var(--color-tinta);
@@ -270,7 +273,8 @@
   transition: color 0.15s ease-out;
 }
 
-.garaje-tarjeta[aria-expanded='true'] .garaje-tarjeta-icono {
+.garaje-tarjeta[aria-expanded='true'] .garaje-tarjeta-icono,
+.garaje-tarjeta-abierta .garaje-tarjeta-icono {
   color: var(--color-tapa);
 }
 
@@ -286,6 +290,11 @@
 
 .garaje-tarjeta .garaje-pestana-nombre {
   max-width: 100%;
+}
+
+/* La tarjeta fija no se pulsa: sin la mano del ratón */
+.garaje-tarjeta-abierta {
+  cursor: default;
 }
 
 /* La hoja, pegada debajo de su tarjeta: sin esquinas redondeadas arriba */

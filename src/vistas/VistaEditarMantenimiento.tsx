@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
 import { useOutletContext, useParams } from 'react-router'
 import { obtenerMantenimiento, type Mantenimiento } from '../api'
-import { formatearMatricula } from '../matricula'
 import FichaVehiculo from '../components/FichaVehiculo'
+import TarjetaVehiculo from '../components/TarjetaVehiculo'
 import MantenimientoForm from '../components/MantenimientoForm'
 import type { ContextoPrincipal } from '../pages/PrincipalPage'
 import VehiculoNoEncontrado from './VehiculoNoEncontrado'
@@ -95,19 +95,10 @@ function VistaEditarMantenimiento() {
 
       {vehiculo && mantenimiento && (
         <>
-          {/* Una sola pestaña, la del vehículo */}
-          <div className="garaje-pestanas">
-            <span className="garaje-pestana garaje-pestana-activa">
-              <span className="garaje-pestana-nombre">
-                {vehiculo.marca} {vehiculo.modelo}
-              </span>
-              <span className="garaje-pestana-matricula">
-                {formatearMatricula(vehiculo.matricula)}
-              </span>
-            </span>
-          </div>
+          {/* La tarjeta del vehículo, abierta como en «Mi garaje» */}
+          <TarjetaVehiculo vehiculo={vehiculo} />
 
-          <section className="garaje-hoja" aria-labelledby="mantenimiento-titulo">
+          <section className="garaje-hoja garaje-hoja-acordeon" aria-labelledby="mantenimiento-titulo">
             {/* A la izquierda, la ficha del vehículo */}
             <div className="garaje-ficha">
               <h2 className="garaje-ficha-nombre" id="mantenimiento-titulo">
