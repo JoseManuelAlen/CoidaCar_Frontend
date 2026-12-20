@@ -87,7 +87,7 @@ Para enlazar páginas se usa `<Link to="...">`, no `<a href>`. Si el enlace debe
 ### Sesión
 
 - `src/sesion.ts` guarda en `localStorage` el email y el token que devuelve el login (`guardarSesion`, `obtenerToken`, `haySesion`, `cerrarSesion`).
-- En local (`npm run dev`) también se puede entrar con `admin@admin.com` / `admin` sin pasar por el servidor (comprobado en `LoginForm.tsx` con `import.meta.env.DEV`). Ese acceso no tiene token, así que las llamadas a `/coches` fallarán.
+- Solo se puede entrar a través del servidor: no hay ningún acceso de prueba sin conexión.
 - `PrincipalPage` comprueba `haySesion()` y, si no hay sesión, redirige a `/` con `<Navigate>` (las vistas no necesitan comprobarlo).
 - El `Header` muestra «Mi garaje» y «Cerrar sesión» solo cuando hay sesión y no se está en `/` ni en `/registro` (en `/contacto` sí se muestran) (puede quedar una sesión antigua en `localStorage`); usa `useLocation()` para volver a dibujarse al cambiar de página.
 

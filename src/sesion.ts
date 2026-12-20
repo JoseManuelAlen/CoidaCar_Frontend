@@ -6,12 +6,9 @@ const CLAVE_SESION = 'coidacar-sesion'
 const CLAVE_TOKEN = 'coidacar-token'
 
 // Guarda la sesión con el email del usuario y el token que dio el servidor.
-// El token puede faltar (acceso de prueba en local), y entonces no se guarda.
-export function guardarSesion(email: string, token?: string) {
+export function guardarSesion(email: string, token: string) {
   localStorage.setItem(CLAVE_SESION, email)
-  if (token) {
-    localStorage.setItem(CLAVE_TOKEN, token)
-  }
+  localStorage.setItem(CLAVE_TOKEN, token)
 }
 
 // Devuelve el token guardado, o una cadena vacía si no hay.
